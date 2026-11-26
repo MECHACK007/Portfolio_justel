@@ -1,15 +1,25 @@
 {
-  "_note": "Photos placeholder — déposez vos images dans public/images/gallery et adaptez src/w/h. span: row = haute, col = large.",
+  "_note": "Photos et vidéos placeholder — à remplacer. PHOTOS : déposez les fichiers dans public/images/gallery et adaptez src/w/h (span: row = haute, col = large). VIDÉOS : renseignez 'youtubeId' (ex. dQw4w9WgXcQ) OU 'src' (fichier .mp4 dans public/videos), et 'poster' (miniature). Les 3 premières photos s'affichent sur l'accueil.",
   "eyebrow": "Galerie",
   "title": "Instants choisis.",
-  "items": [
+  "cta": "Voir plus de photos et vidéos",
+  "photos": [
     { "src": "/images/gallery/photo-1.svg", "alt": "Do-Justel PIANDA sur scène (exemple)", "w": 800, "h": 1000, "span": "row" },
-    { "src": "/images/gallery/photo-2.svg", "alt": "Atelier de formation (exemple)", "w": 1000, "h": 700, "span": "col" },
+    { "src": "/images/gallery/photo-2.svg", "alt": "Atelier de formation (exemple)", "w": 1000, "h": 750, "span": "col" },
     { "src": "/images/gallery/photo-3.svg", "alt": "Échange avec le public (exemple)", "w": 800, "h": 800, "span": "" },
     { "src": "/images/gallery/photo-4.svg", "alt": "Panel international (exemple)", "w": 1000, "h": 750, "span": "" },
     { "src": "/images/gallery/photo-5.svg", "alt": "Portrait en coulisses (exemple)", "w": 800, "h": 1000, "span": "row" },
     { "src": "/images/gallery/photo-6.svg", "alt": "Remise de certificats (exemple)", "w": 1000, "h": 700, "span": "" },
     { "src": "/images/gallery/photo-7.svg", "alt": "Équipe WomanCode (exemple)", "w": 800, "h": 800, "span": "" },
-    { "src": "/images/gallery/photo-8.svg", "alt": "Keynote (exemple)", "w": 1000, "h": 700, "span": "col" }
+    { "src": "/images/gallery/photo-8.svg", "alt": "Keynote (exemple)", "w": 1000, "h": 700, "span": "col" },
+    { "src": "/images/gallery/photo-9.svg", "alt": "Session de mentorat (exemple)", "w": 800, "h": 1000, "span": "" },
+    { "src": "/images/gallery/photo-10.svg", "alt": "Conférence en Afrique de l'Ouest (exemple)", "w": 1000, "h": 750, "span": "" },
+    { "src": "/images/gallery/photo-11.svg", "alt": "Rencontre avec des étudiantes (exemple)", "w": 800, "h": 800, "span": "" },
+    { "src": "/images/gallery/photo-12.svg", "alt": "Hackathon (exemple)", "w": 1000, "h": 700, "span": "col" }
+  ],
+  "videos": [
+    { "title": "Keynote — Forum Africain du Numérique (exemple)", "poster": "/images/gallery/video-1.svg", "youtubeId": "", "src": "" },
+    { "title": "Témoignages d'apprenantes WomanCode (exemple)", "poster": "/images/gallery/video-2.svg", "youtubeId": "", "src": "" },
+    { "title": "Interview — Women Techmakers (exemple)", "poster": "/images/gallery/video-3.svg", "youtubeId": "", "src": "" }
   ]
 }

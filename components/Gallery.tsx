@@ -1,14 +1,24 @@
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import data from "@/data/gallery.json";
 import Section from "./Section";
 
 // Galerie + lightbox chargées à part (sous la ligne de flottaison)
-const GalleryGrid = dynamic(() => import("./GalleryGrid"));
+const MediaGallery = dynamic(() => import("./MediaGallery"));
 
+/** Galerie (accueil) : seulement 3 photos + bouton vers la page complète photos & vidéos. */
 export default function Gallery() {
   return (
     <Section id="galerie" eyebrow={data.eyebrow} title={data.title}>
-      <GalleryGrid items={data.items} />
+      <MediaGallery photos={data.photos} layout="preview" />
+      <div className="mt-10 flex justify-center">
+        <Link href="/galerie" className="btn btn-primary shadow-lg shadow-rose-deep/30">
+          {data.cta} <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+      <p className="mt-3 text-center text-sm text-plum/60">
+        {data.photos.length} photos · {data.videos.length} vidéos
+      </p>
     </Section>
   );
 }

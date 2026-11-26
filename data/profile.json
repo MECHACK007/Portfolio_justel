@@ -12,29 +12,107 @@
   "quote": "Le numérique n'a de valeur que lorsqu'il crée des opportunités et transforme des vies.",
   "tagline": "Technologie, communication et transmission au service des femmes et de la jeunesse africaine.",
   "nav": [
-    { "label": "À propos", "href": "#apropos" },
-    { "label": "Univers", "href": "#univers" },
-    { "label": "Conférences", "href": "#conferences" },
-    { "label": "Impact", "href": "#impact" },
-    { "label": "Contact", "href": "#contact" }
+    {
+      "label": "À propos",
+      "href": "#apropos"
+    },
+    {
+      "label": "Mon histoire",
+      "href": "#parcours"
+    },
+    {
+      "label": "Univers",
+      "href": "#univers"
+    },
+    {
+      "label": "Conférences",
+      "href": "#conferences"
+    },
+    {
+      "label": "Impact",
+      "href": "#impact"
+    }
   ],
   "hero": {
     "primaryCta": "Me contacter",
     "secondaryCta": "Découvrir mon parcours",
-    "secondaryHref": "#apropos",
+    "secondaryHref": "#parcours",
     "photo": "/images/portrait-placeholder.svg",
-    "photoAlt": "Portrait de Do-Justel PIANDA"
+    "photoAlt": "Portrait de Do-Justel PIANDA",
+    "badge": "Conférencière internationale · Brazzaville · ",
+    "chips": [
+      {
+        "label": "Présidente WomanCode"
+      },
+      {
+        "label": "Google Women Techmakers"
+      }
+    ],
+    "keywords": [
+      "Femmes & Tech",
+      "Leadership",
+      "Communication",
+      "Formation",
+      "Impact",
+      "Afrique"
+    ]
   },
   "about": {
     "eyebrow": "À propos",
-    "title": "Une conviction : le numérique doit servir les gens.",
+    "title": "Faire du numérique un levier pour les femmes et les jeunes.",
     "paragraphs": [
-      "Née et installée à Brazzaville, Do-Justel a fait de la technologie un outil d'émancipation. (Texte d'exemple — à remplacer par votre récit.)",
-      "À la tête de WomanCode et de Lamuka Communication, elle accompagne des femmes, des jeunes et des organisations pour transformer une idée en opportunité concrète. (Texte d'exemple.)",
-      "Sur scène comme en salle de formation, elle partage une même énergie : rendre le savoir accessible et donner envie d'agir. (Texte d'exemple.)"
+      "Do-Justel Pianda est une entrepreneure tech, experte en transformation numérique et en entrepreneuriat social. À la croisée du numérique, de l'innovation, de l'entrepreneuriat et de la formation, elle développe et pilote des initiatives qui renforcent les compétences numériques des femmes et des jeunes et favorisent leur accès aux opportunités technologiques.",
+      "Co-fondatrice et présidente de WomanCode, elle a formé plus de 1 500 femmes aux métiers du numérique dans 8 localités du Congo. Promotrice de Lamuka Communication depuis 2018, elle enseigne aussi le marketing digital à l'ESGAE depuis 2020.",
+      "Ambassadrice Google Women Techmakers et membre G100 (Digital Media & E-Commerce, République du Congo), elle anime conférences, webinaires et ateliers sur l'entrepreneuriat féminin, l'innovation digitale et la transformation numérique."
     ],
     "photo": "/images/portrait-placeholder.svg",
-    "photoAlt": "Do-Justel PIANDA en conférence"
+    "photoAlt": "Do-Justel PIANDA",
+    "pillars": [
+      "Gestion de projets",
+      "Communication stratégique",
+      "Innovation digitale",
+      "Formation & leadership"
+    ],
+    "badge": {
+      "value": "1 500+",
+      "label": "femmes formées"
+    },
+    "distinctionsTitle": "Prix & distinctions",
+    "distinctions": [
+      {
+        "year": "2020",
+        "title": "Lauréate du Prix de l'Innovation Numérique",
+        "org": "DSN · Ambassade des États-Unis"
+      },
+      {
+        "year": "2019",
+        "title": "2ᵉ Prix SMART CODEUSE (AgriTech)",
+        "org": "Société Générale"
+      },
+      {
+        "year": "2018",
+        "title": "Diplôme d'Honneur",
+        "org": "AJP"
+      },
+      {
+        "year": "2017",
+        "title": "1ᵉʳ Prix HACK4WORK 2017",
+        "org": "PNUD · Yekolab"
+      },
+      {
+        "year": "2016",
+        "title": "3ᵉ Prix du Hackathon Santé Hack",
+        "org": ""
+      }
+    ],
+    "languagesLabel": "Langues",
+    "languages": [
+      "Français",
+      "Lingala",
+      "Kikongo",
+      "Anglais"
+    ],
+    "cvLabel": "Télécharger mon CV (PDF)"
   },
   "ui": {
     "navCta": "Contacter",
@@ -43,5 +121,10 @@
     "menuCall": "Appeler",
     "menuEmail": "Email",
     "menuLinkedin": "LinkedIn"
+  },
+  "credit": {
+    "label": "Conçu par",
+    "name": "MB-ROSCA",
+    "url": ""
   }
 }

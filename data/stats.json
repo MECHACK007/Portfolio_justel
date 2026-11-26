@@ -1,10 +1,26 @@
 {
-  "_note": "Chiffres d'exemple — à remplacer.",
+  "_note": "Chiffres tirés du CV (1 500 femmes, 8 localités, 5 prix, Lamuka depuis 2018).",
   "title": "Quelques chiffres",
   "items": [
-    { "value": 5000, "suffix": "+", "label": "Femmes formées" },
-    { "value": 60, "suffix": "+", "label": "Conférences" },
-    { "value": 15, "suffix": "", "label": "Pays" },
-    { "value": 10, "suffix": " ans", "label": "d'expérience" }
+    {
+      "value": 1500,
+      "suffix": "+",
+      "label": "Femmes formées"
+    },
+    {
+      "value": 8,
+      "suffix": "",
+      "label": "Localités du Congo"
+    },
+    {
+      "value": 5,
+      "suffix": "",
+      "label": "Prix & distinctions"
+    },
+    {
+      "value": 8,
+      "suffix": " ans",
+      "label": "à la tête de Lamuka"
+    }
   ]
 }

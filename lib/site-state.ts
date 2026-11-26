@@ -35,7 +35,13 @@ export function onContactOpen(cb: () => void) {
 const REASON_EVENT = "contact:reason";
 
 /** Présélectionne un motif dans le formulaire de contact (ex. « Invitation conférence »). */
+export const REASON_KEY = "djp:reason";
+
 export function selectContactReason(reason: string) {
+  // Mémorisé pour le cas où le formulaire n'est pas sur la page courante (navigation vers l'accueil)
+  try {
+    sessionStorage.setItem(REASON_KEY, reason);
+  } catch {}
   window.dispatchEvent(new CustomEvent(REASON_EVENT, { detail: reason }));
 }
 

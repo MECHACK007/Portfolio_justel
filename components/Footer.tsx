@@ -1,15 +1,21 @@
 import { links, profile } from "@/lib/profile";
+import Image from "next/image";
+import { findCv } from "@/lib/cv";
+import { findCreditLogo } from "@/lib/logo";
 import Logo from "./Logo";
 
 /** Pied de page : logo, liens, réseaux, citation. */
 export default function Footer() {
+  const cv = findCv();
+  const creditLogo = findCreditLogo();
+  const { credit } = profile;
   const socials = [
     { label: "WhatsApp", href: links.whatsapp },
     { label: "LinkedIn", href: links.linkedin },
     { label: "Facebook", href: links.facebook },
   ];
   return (
-    <footer className="bg-plum pb-28 pt-16 text-blush sm:pb-16">
+    <footer className="bg-plum pb-28 pt-16 text-blush">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
@@ -19,7 +25,7 @@ export default function Footer() {
           <nav aria-label="Pied de page">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-rose-soft">Navigation</p>
             <ul className="space-y-2">
-              {profile.nav.map((l) => (
+              {[...profile.nav.map((l) => ({ ...l, href: "/" + l.href })), { label: "Contact", href: "/#contact" }, { label: "Conférences & formations", href: "/conferences-formations" }, { label: "Galerie photos & vidéos", href: "/galerie" }, { label: "Laisser un avis", href: "/avis" }, ...(cv ? [{ label: "Télécharger mon CV", href: cv }] : [])].map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="hover:text-rose-soft">{l.label}</a>
                 </li>
@@ -37,9 +43,27 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <p className="mt-12 border-t border-blush/15 pt-6 text-sm text-blush/60">
-          © {new Date().getFullYear()} {profile.name} · {profile.location}
-        </p>
+        <div className="mt-12 flex flex-col gap-3 border-t border-blush/15 pt-6 text-sm text-blush/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {profile.name} · {profile.location}
+          </p>
+          {/* Crédit : le logo s'affiche automatiquement si /public/mb-rosca.svg|png existe */}
+          <p className="flex items-center gap-2 sm:justify-end">
+            {credit.label}
+            {creditLogo && (
+              <span className="rounded-md bg-blush/95 px-2 py-1">
+                <Image src={creditLogo.publicPath} alt="" width={96} height={24} style={{ height: 20, width: "auto" }} className="object-contain" />
+              </span>
+            )}
+            {credit.url ? (
+              <a href={credit.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-blush hover:text-rose-soft">
+                {credit.name}
+              </a>
+            ) : (
+              <span className="font-semibold text-blush">{credit.name}</span>
+            )}
+          </p>
+        </div>
       </div>
     </footer>
   );

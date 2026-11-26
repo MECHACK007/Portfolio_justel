@@ -2,7 +2,9 @@
 
 import { useRef } from "react";
 
-type Item = { quote: string; name: string; role: string };
+import Stars from "./Stars";
+
+type Item = { quote: string; name: string; role: string; rating?: number };
 
 /**
  * Carrousel léger : défilement horizontal natif (scroll-snap) + boutons.
@@ -28,6 +30,7 @@ export default function TestimonialsCarousel({ items }: { items: Item[] }) {
         {items.map((t, i) => (
           <li key={i} className="w-[85%] shrink-0 snap-start sm:w-[26rem]">
             <figure className="flex h-full flex-col justify-between rounded-3xl bg-blush p-7 shadow-lg shadow-rose-deep/5 ring-1 ring-rose-soft/40">
+              {t.rating ? <Stars value={t.rating} className="mb-3 text-xl" /> : null}
               <blockquote className="font-display text-xl leading-relaxed">« {t.quote} »</blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
                 <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-petal text-sm font-bold text-rose-deep">

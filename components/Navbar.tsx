@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { profile } from "@/lib/profile";
 import ContactTrigger from "./ContactTrigger";
 
 /** Barre de navigation : transparente en haut, floue + rose translucide après scroll. */
 export default function Navbar({ logo }: { logo: React.ReactNode }) {
+  // Sur les sous-pages, les ancres pointent vers l'accueil (/#section)
+  const base = usePathname() === "/" ? "" : "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -29,7 +32,7 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
       {/* Fond : on anime uniquement son opacité */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 border-b border-rose-soft/30 bg-blush/70 backdrop-blur-md transition-opacity duration-300 ${
+        className={`absolute inset-0 border-b border-rose-soft/30 bg-blush/90 backdrop-blur-md transition-opacity duration-300 ${
           scrolled || open ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -37,14 +40,14 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
         aria-label="Navigation principale"
         className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8"
       >
-        <a href="#top" aria-label={`${profile.name}, accueil`}>
+        <a href={base + "#top"} aria-label={`${profile.name}, accueil`}>
           {logo}
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
           {profile.nav.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-sm font-medium transition-colors hover:text-rose-deep">
+              <a href={base + l.href} className="text-sm font-medium transition-colors hover:text-rose-deep">
                 {l.label}
               </a>
             </li>
@@ -76,7 +79,7 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
         <ul id="mobile-nav" className="relative border-t border-rose-soft/30 px-5 pb-5 pt-2 md:hidden">
           {profile.nav.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={() => setOpen(false)} className="block py-3 text-lg font-medium">
+              <a href={base + l.href} onClick={() => setOpen(false)} className="block py-3 text-lg font-medium">
                 {l.label}
               </a>
             </li>

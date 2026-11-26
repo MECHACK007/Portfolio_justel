@@ -1,5 +1,5 @@
 {
-  "_note": "Aperçu des 3 univers. URLs des sites dédiés = placeholders. Chiffres d'exemple.",
+  "_note": "Aperçu des 3 univers (chiffres tirés du CV). URLs des sites dédiés = placeholders.",
   "eyebrow": "Mes univers",
   "title": "Trois mondes, une même mission.",
   "cta": "Découvrir le site",
@@ -11,25 +11,52 @@
       "hook": "Former et propulser les femmes dans les métiers du numérique.",
       "logo": "/images/universes/womancode.svg",
       "url": "https://womancode.example.com",
-      "stats": [ { "value": "5 000+", "label": "femmes formées" }, { "value": "12", "label": "programmes" } ]
+      "stats": [
+        {
+          "value": "1 500+",
+          "label": "femmes formées"
+        },
+        {
+          "value": "8",
+          "label": "localités du Congo"
+        }
+      ]
     },
     {
       "id": "lamuka",
       "name": "Lamuka Communication",
       "role": "CEO",
-      "hook": "Une agence qui donne une voix, une image et un impact aux marques.",
+      "hook": "Une agence de communication stratégique et digitale, fondée par Do-Justel.",
       "logo": "/images/universes/lamuka.svg",
       "url": "https://lamuka.example.com",
-      "stats": [ { "value": "100+", "label": "projets livrés" }, { "value": "8", "label": "ans d'activité" } ]
+      "stats": [
+        {
+          "value": "2018",
+          "label": "année de création"
+        },
+        {
+          "value": "8 ans",
+          "label": "d'activité"
+        }
+      ]
     },
     {
       "id": "formations",
       "name": "Formations",
       "role": "Formatrice",
-      "hook": "Des formations pratiques en compétences numériques et leadership.",
+      "hook": "Marketing numérique, community management, design graphique, e-réputation et innovation digitale.",
       "logo": "/images/universes/formations.svg",
       "url": "https://formations.example.com",
-      "stats": [ { "value": "40+", "label": "sessions" }, { "value": "2 000+", "label": "apprenants" } ]
+      "stats": [
+        {
+          "value": "2020",
+          "label": "enseigne à l'ESGAE"
+        },
+        {
+          "value": "5",
+          "label": "domaines de formation"
+        }
+      ]
     }
   ]
 }

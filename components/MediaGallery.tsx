@@ -1,0 +1,166 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
+
+export type Photo = { src: string; alt: string; w: number; h: number; span: string };
+export type Video = { title: string; poster: string; youtubeId: string; src: string };
+type Current = { kind: "photo"; item: Photo } | { kind: "video"; item: Video } | null;
+
+/**
+ * Galerie photo + vidéo avec lightbox (<dialog> natif : Échap, focus géré par le navigateur).
+ * layout "preview" : 3 photos pour l'accueil. layout "full" : onglets Photos / Vidéos.
+ * Les vidéos YouTube ne se chargent qu'au clic (youtube-nocookie) ; sinon fichier .mp4 local.
+ */
+export default function MediaGallery({
+  photos,
+  videos = [],
+  layout = "full",
+}: {
+  photos: Photo[];
+  videos?: Video[];
+  layout?: "preview" | "full";
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [current, setCurrent] = useState<Current>(null);
+  const [tab, setTab] = useState<"photos" | "videos">("photos");
+
+  const open = (c: NonNullable<Current>) => {
+    setCurrent(c);
+    dialog.current?.showModal();
+  };
+
+  const preview = layout === "preview";
+  const list = preview ? photos.slice(0, 3) : photos;
+
+  const photoGrid = (
+    <ul
+      className={
+        preview
+          ? "grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:auto-rows-[15rem] lg:grid-cols-3"
+          : "grid grid-flow-dense auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:gap-4 lg:grid-cols-4"
+      }
+    >
+      {list.map((it, i) => {
+        const span = preview
+          ? i === 0
+            ? "col-span-2 row-span-2"
+            : ""
+          : `${it.span === "row" ? "row-span-2" : ""} ${it.span === "col" ? "col-span-2" : ""}`;
+        return (
+          <li key={it.src} className={span}>
+            <button
+              type="button"
+              onClick={() => open({ kind: "photo", item: it })}
+              aria-label={`Agrandir : ${it.alt}`}
+              className="group relative block h-full w-full overflow-hidden rounded-2xl bg-petal shadow-md shadow-rose-deep/10"
+            >
+              <Image
+                src={it.src}
+                alt={it.alt}
+                width={it.w}
+                height={it.h}
+                loading="lazy"
+                sizes={preview ? "(min-width: 1024px) 40vw, 50vw" : "(min-width: 1024px) 25vw, 50vw"}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  const videoGrid = (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {videos.map((v) => (
+        <li key={v.title}>
+          <button type="button" onClick={() => open({ kind: "video", item: v })} className="group block w-full text-left" aria-label={`Lire la vidéo : ${v.title}`}>
+            <span className="relative block aspect-video overflow-hidden rounded-2xl bg-plum shadow-md shadow-rose-deep/10">
+              <Image src={v.poster} alt="" width={1280} height={720} loading="lazy" sizes="(min-width: 1024px) 33vw, 100vw" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-rose-deep pl-1 text-2xl text-white shadow-xl transition-transform duration-300 group-hover:scale-110">▶</span>
+              </span>
+            </span>
+            <span className="mt-3 block font-semibold">{v.title}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <>
+      {!preview && videos.length > 0 && (
+        <div role="tablist" aria-label="Type de média" className="mb-8 inline-flex rounded-full bg-petal p-1">
+          {(["photos", "videos"] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={tab === k}
+              onClick={() => setTab(k)}
+              className={`rounded-full px-6 py-2 text-sm font-semibold transition-colors ${tab === k ? "bg-rose-deep text-white shadow" : "text-plum hover:bg-blush"}`}
+            >
+              {k === "photos" ? `Photos (${photos.length})` : `Vidéos (${videos.length})`}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div role={preview ? undefined : "tabpanel"}>{preview || tab === "photos" ? photoGrid : videoGrid}</div>
+
+      <dialog
+        ref={dialog}
+        aria-label={current ? (current.kind === "photo" ? current.item.alt : current.item.title) : "Média agrandi"}
+        onClick={(e) => e.target === dialog.current && dialog.current?.close()}
+        onClose={() => setCurrent(null)}
+        className="m-auto max-h-[92vh] max-w-[92vw] overflow-visible rounded-2xl bg-transparent p-0 backdrop:bg-plum/85"
+      >
+        {current && (
+          <div className="relative">
+            {current.kind === "photo" ? (
+              <>
+                <Image src={current.item.src} alt={current.item.alt} width={current.item.w} height={current.item.h} sizes="92vw" className="max-h-[82vh] w-auto rounded-2xl object-contain" />
+                <p className="mt-3 text-center text-sm text-blush">{current.item.alt}</p>
+              </>
+            ) : (
+              <div className="w-[min(92vw,60rem)]">
+                <div className="aspect-video overflow-hidden rounded-2xl bg-plum">
+                  {current.item.src ? (
+                    <video src={current.item.src} poster={current.item.poster} controls autoPlay playsInline className="h-full w-full" />
+                  ) : current.item.youtubeId ? (
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${current.item.youtubeId}?autoplay=1&rel=0`}
+                      title={current.item.title}
+                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                      allowFullScreen
+                      className="h-full w-full"
+                    />
+                  ) : (
+                    <div className="grid h-full place-items-center p-8 text-center text-blush">
+                      <p>
+                        Vidéo à venir.
+                        <br />
+                        <span className="text-sm text-blush/70">Ajoutez un « youtubeId » ou un fichier « src » dans data/gallery.json.</span>
+                      </p>
+                    </div>
+                  )}
+                </div>
+                <p className="mt-3 text-center text-sm text-blush">{current.item.title}</p>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              aria-label="Fermer"
+              className="absolute -right-3 -top-3 grid h-10 w-10 place-items-center rounded-full bg-blush text-plum shadow-lg"
+            >
+              ✕
+            </button>
+          </div>
+        )}
+      </dialog>
+    </>
+  );
+}

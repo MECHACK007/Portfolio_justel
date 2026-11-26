@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Journey from "@/components/Journey";
 import Stats from "@/components/Stats";
 import Universes from "@/components/Universes";
 import Techmakers from "@/components/Techmakers";
@@ -29,6 +30,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
       <About />
+      <Journey />
       <Stats />
       <Universes />
       <Techmakers />

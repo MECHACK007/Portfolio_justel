@@ -68,3 +68,9 @@ Le projet utilise `output: "standalone"` : le build produit un serveur autonome 
    PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
    ```
 5. Pointer le domaine vers l'application et activer le SSL. Pour l'email pro, utiliser le SMTP Hostinger (voir `.env.example`).
+
+## Avis des visiteurs
+
+Page `/avis` : formulaire (note en étoiles + texte), reçu par email pour modération. Pour publier un avis, copier le bloc JSON
+de l'email dans `data/testimonials.json`. Le stockage est isolé dans `lib/reviews/` et prêt pour une base de données :
+voir [docs/avis-base-de-donnees.md](docs/avis-base-de-donnees.md) (variable `REVIEWS_DRIVER`).

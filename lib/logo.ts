@@ -24,3 +24,6 @@ export function logoDataUrl(file: LogoFile): string {
   const mime = file.ext === "svg" ? "image/svg+xml" : "image/png";
   return `data:${mime};base64,${fs.readFileSync(file.absPath).toString("base64")}`;
 }
+
+/** Logo du créateur du site (footer). Déposez /public/mb-rosca.svg (ou .png) : il apparaît tout seul. */
+export const findCreditLogo = () => find("mb-rosca");

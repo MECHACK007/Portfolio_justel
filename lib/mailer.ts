@@ -62,3 +62,26 @@ export async function sendContactEmails(d: ContactInput) {
     });
   }
 }
+
+/** Avis d'un visiteur : envoyé par email à Do-Justel pour MODÉRATION (rien n'est publié automatiquement). */
+export async function sendReviewForModeration(r: { name: string; role?: string; rating: number; message: string }) {
+  const t = transporter();
+  const stars = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+  const role = r.role || "—";
+  const snippet = JSON.stringify({ quote: r.message, name: r.name, role: r.role || "", rating: r.rating }, null, 2);
+
+  await t.sendMail({
+    from: process.env.MAIL_FROM!,
+    to: process.env.MAIL_TO!,
+    subject: `[Avis à modérer] ${stars} — ${r.name}`,
+    text: `Nouvel avis reçu depuis le site (NON publié)\n\nNote : ${stars} (${r.rating}/5)\nNom : ${r.name}\nFonction : ${role}\n\n${r.message}\n\n--- Pour le publier, ajoutez ce bloc dans data/testimonials.json (liste "items") :\n${snippet}\n`,
+    html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#2B1B24">
+      <h2 style="color:#D6336C;margin:0 0 4px">Nouvel avis à modérer</h2>
+      <p style="margin:0 0 12px;color:#777">Il n'est PAS publié sur le site.</p>
+      <p style="font-size:22px;color:#C9A24D;margin:0">${stars}</p>
+      <p><strong>${esc(r.name)}</strong><br><span style="color:#777">${esc(role)}</span></p>
+      <div style="padding:16px;background:#FFF5F7;border-radius:12px;white-space:pre-wrap;line-height:1.6">${esc(r.message)}</div>
+      <p style="margin-top:18px;color:#555;font-size:13px">Pour le publier, ajoutez ce bloc dans <code>data/testimonials.json</code> (liste <code>items</code>) :</p>
+      <pre style="background:#f4f4f4;padding:12px;border-radius:8px;font-size:12px;white-space:pre-wrap">${esc(snippet)}</pre></div>`,
+  });
+}

@@ -1,0 +1,107 @@
+{
+  "_note": "Formations d'EXEMPLE : domaines tirés du CV (marketing numérique, community management, design graphique, e-réputation, innovation numérique, leadership) ; durées, tarifs et dates à remplacer.",
+  "eyebrow": "Formations",
+  "title": "Apprendre, pratiquer, se lancer.",
+  "intro": "Des formations concrètes, à taille humaine, pensées pour passer rapidement de la théorie à l'action.",
+  "labels": {
+    "duration": "Durée",
+    "format": "Format",
+    "level": "Niveau",
+    "audience": "Public",
+    "price": "Tarif",
+    "session": "Prochaine session",
+    "topics": "Au programme",
+    "outcomes": "Vous repartez avec"
+  },
+  "cta": "Demander les détails",
+  "items": [
+    {
+      "id": "numerique-femmes",
+      "title": "Initiation au numérique pour femmes",
+      "tagline": "Les bases solides pour entrer dans le monde digital.",
+      "duration": "4 semaines · 2 séances par semaine",
+      "format": "Présentiel à Brazzaville + replays",
+      "level": "Débutante",
+      "audience": "Femmes et jeunes filles dès 16 ans",
+      "price": "Sur demande · places limitées",
+      "session": "À confirmer",
+      "topics": [
+        "Outils numériques du quotidien",
+        "Internet, email et sécurité",
+        "Créer sa présence en ligne",
+        "Premiers pas dans le code"
+      ],
+      "outcomes": [
+        "Un portfolio en ligne",
+        "Une attestation de formation",
+        "L'accès à la communauté WomanCode"
+      ]
+    },
+    {
+      "id": "marketing-digital",
+      "title": "Marketing digital & community management",
+      "tagline": "Se faire connaître, se faire choisir, se faire respecter en ligne.",
+      "duration": "3 jours intensifs",
+      "format": "Présentiel ou en ligne",
+      "level": "Intermédiaire",
+      "audience": "Entrepreneures, responsables communication, associations",
+      "price": "Sur demande",
+      "session": "À confirmer",
+      "topics": [
+        "Stratégie de marketing numérique",
+        "Community management",
+        "Design graphique de base",
+        "E-réputation et image de marque"
+      ],
+      "outcomes": [
+        "Un plan de communication à 90 jours",
+        "Un calendrier éditorial prêt à l'emploi",
+        "Des modèles de visuels et de contenus"
+      ]
+    },
+    {
+      "id": "leadership-prise-de-parole",
+      "title": "Leadership féminin & prise de parole",
+      "tagline": "Oser, convaincre, inspirer.",
+      "duration": "2 jours",
+      "format": "Présentiel, ateliers pratiques",
+      "level": "Tous niveaux",
+      "audience": "Cadres, étudiantes, porteuses de projet",
+      "price": "Sur demande",
+      "session": "À confirmer",
+      "topics": [
+        "Confiance et posture",
+        "Structurer un discours percutant",
+        "Gérer le trac et les questions",
+        "Négocier et s'affirmer"
+      ],
+      "outcomes": [
+        "Un pitch de 3 minutes travaillé",
+        "Des retours personnalisés",
+        "Un plan de progression"
+      ]
+    },
+    {
+      "id": "sur-mesure",
+      "title": "Formation sur mesure pour votre organisation",
+      "tagline": "Un programme construit autour de vos objectifs.",
+      "duration": "Selon vos besoins",
+      "format": "Dans vos locaux ou en ligne",
+      "level": "Adapté",
+      "audience": "Entreprises, ONG, institutions, écoles",
+      "price": "Devis personnalisé",
+      "session": "Dates à convenir",
+      "topics": [
+        "Audit rapide de vos besoins",
+        "Contenu adapté à votre secteur",
+        "Ateliers et cas pratiques",
+        "Suivi après formation"
+      ],
+      "outcomes": [
+        "Des équipes opérationnelles",
+        "Des supports remis à vos équipes",
+        "Un bilan d'impact"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "_note": "Étapes tirées du CV de Do-Justel (dates et faits du CV). Ajustez les textes librement.",
+  "eyebrow": "Mon histoire · Parcours",
+  "title": "Une trajectoire, sept étapes, un seul fil : transmettre.",
+  "intro": "Faites défiler pour entrer dans l'histoire. Chaque étape vient à vous.",
+  "hint": "Défilez pour avancer",
+  "items": [
+    {
+      "year": "2014",
+      "tag": "Les débuts",
+      "title": "Le web, par la pratique",
+      "text": "Certificat en web design et développement web au centre de formation YEKOLAB (2014-2015) : le premier pas dans le numérique."
+    },
+    {
+      "year": "2016",
+      "tag": "Premier podium",
+      "title": "Entreprendre et innover",
+      "text": "3ᵉ Prix du Hackathon Santé Hack, puis attestation en entrepreneuriat et gestion de projet (Fondation Sounga)."
+    },
+    {
+      "year": "2017",
+      "tag": "Révélation",
+      "title": "1ᵉʳ Prix HACK4WORK",
+      "text": "Victoire à la compétition HACK4WORK 2017 du PNUD et de Yekolab, début d'un engagement durable avec le PNUD."
+    },
+    {
+      "year": "2018",
+      "tag": "Entrepreneuriat",
+      "title": "Naissance de Lamuka Communication",
+      "text": "Promotrice de l'agence dès 2018. La même année : Master en management public, certificats en marketing digital, stage au PNUD-Congo et Diplôme d'Honneur AJP."
+    },
+    {
+      "year": "2019",
+      "tag": "Innovation",
+      "title": "Consultante en innovation digitale",
+      "text": "Consultante en digital innovation au PNUD-Congo (12 mois), 2ᵉ Prix SMART CODEUSE (AgriTech, Société Générale) et formation en communication et développement communautaire."
+    },
+    {
+      "year": "2020",
+      "tag": "Reconnaissance",
+      "title": "Prix de l'Innovation Numérique",
+      "text": "Lauréate du Prix de l'Innovation Numérique (Ambassade des États-Unis), elle devient aussi professeure de marketing digital à l'ESGAE."
+    },
+    {
+      "year": "Aujourd'hui",
+      "tag": "Et la suite",
+      "title": "WomanCode, Women Techmakers, leadership",
+      "text": "Co-fondatrice et présidente de WomanCode (1 500+ femmes formées), ambassadrice Google Women Techmakers, formée au leadership au CRL YALI de Dakar en 2024.",
+      "cta": "Travaillons ensemble"
+    }
+  ]
+}

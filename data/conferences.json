@@ -1,53 +1,128 @@
 {
-  "_note": "Données d'exemple — événements, villes, chiffres et logos à remplacer. Codes pays = ISO 3166-1 alpha-2 (la carte les illumine).",
-  "eyebrow": "Conférences internationales",
+  "_note": "Basé sur le CV : aucun événement précis n'y figure, donc 'events' est vide (à remplir avec de vrais événements : year, name, city, country, role, attendees, theme, summary). Thèmes = sujets de conférence cités dans le CV. Pays = lieux du CV (Congo, Dakar 2024, Lagos 2022).",
+  "eyebrow": "Conférences & formations",
   "title": "Une voix qui voyage.",
-  "intro": "Des scènes d'Afrique et d'ailleurs, un même message : le numérique au service de l'humain.",
+  "intro": "Animation de conférences, webinaires et ateliers sur l'entrepreneuriat féminin, l'innovation digitale et la transformation numérique.",
   "stats": [
-    { "value": 60, "suffix": "+", "label": "Conférences" },
-    { "value": 15, "suffix": "", "label": "Pays" },
-    { "value": 20000, "suffix": "+", "label": "Personnes touchées" }
+    {
+      "value": 1500,
+      "suffix": "+",
+      "label": "Femmes formées"
+    },
+    {
+      "value": 8,
+      "suffix": "",
+      "label": "Localités du Congo"
+    },
+    {
+      "value": 5,
+      "suffix": "",
+      "label": "Prix & distinctions"
+    }
   ],
   "countries": [
-    { "code": "CG", "name": "Congo" },
-    { "code": "FR", "name": "France" },
-    { "code": "RW", "name": "Rwanda" },
-    { "code": "KE", "name": "Kenya" },
-    { "code": "SN", "name": "Sénégal" },
-    { "code": "MA", "name": "Maroc" },
-    { "code": "CI", "name": "Côte d'Ivoire" },
-    { "code": "NG", "name": "Nigéria" },
-    { "code": "GA", "name": "Gabon" },
-    { "code": "CM", "name": "Cameroun" },
-    { "code": "BE", "name": "Belgique" },
-    { "code": "US", "name": "États-Unis" }
+    {
+      "code": "CG",
+      "name": "Congo"
+    },
+    {
+      "code": "SN",
+      "name": "Sénégal"
+    },
+    {
+      "code": "NG",
+      "name": "Nigéria"
+    }
   ],
-  "eventsTitle": "Quelques scènes",
-  "events": [
-    { "year": "2025", "name": "Forum Africain du Numérique", "city": "Kigali", "country": "Rwanda", "theme": "L'IA au service des femmes entrepreneures", "role": "Keynote" },
-    { "year": "2024", "name": "Sommet Tech & Impact", "city": "Paris", "country": "France", "theme": "Tech inclusive : former la prochaine génération", "role": "Conférencière" },
-    { "year": "2024", "name": "Women in Tech Summit", "city": "Nairobi", "country": "Kenya", "theme": "Leadership féminin et innovation", "role": "Panéliste" },
-    { "year": "2023", "name": "Digital Africa Days", "city": "Dakar", "country": "Sénégal", "theme": "Communication digitale et souveraineté", "role": "Intervenante" },
-    { "year": "2023", "name": "Rencontres Jeunesse & Numérique", "city": "Brazzaville", "country": "Congo", "theme": "Compétences numériques pour l'emploi", "role": "Keynote" },
-    { "year": "2022", "name": "Women Techmakers Africa", "city": "Casablanca", "country": "Maroc", "theme": "Communautés tech et mentorat", "role": "Ambassadrice invitée" }
-  ],
+  "eventsTitle": "Mes interventions",
+  "events": [],
   "themesTitle": "Thèmes de conférence",
   "themes": [
-    { "title": "Femmes & numérique", "text": "Ouvrir les portes de la tech aux femmes et aux filles." },
-    { "title": "Leadership féminin", "text": "Oser, diriger, inspirer : bâtir une carrière à son image." },
-    { "title": "Communication & marque", "text": "Raconter une histoire qui marque et fédère." },
-    { "title": "Jeunesse & emploi", "text": "Des compétences numériques pour entreprendre et travailler." },
-    { "title": "IA & avenir du travail", "text": "Comprendre l'intelligence artificielle pour mieux la saisir." },
-    { "title": "Communautés tech", "text": "Créer et animer des réseaux qui durent." }
+    {
+      "title": "Entrepreneuriat féminin",
+      "text": "Oser entreprendre et bâtir une activité qui dure."
+    },
+    {
+      "title": "Innovation digitale",
+      "text": "Utiliser le numérique pour créer de la valeur et de l'emploi."
+    },
+    {
+      "title": "Transformation numérique",
+      "text": "Accompagner les organisations dans leur passage au digital."
+    },
+    {
+      "title": "Femmes & tech",
+      "text": "Égalité des genres dans la tech et accès aux opportunités."
+    },
+    {
+      "title": "Leadership",
+      "text": "Mobiliser des ressources, fédérer, inspirer."
+    },
+    {
+      "title": "Communication stratégique",
+      "text": "Raconter une histoire qui marque et fédère."
+    }
   ],
   "logos": [
-    { "name": "Forum Africain du Numérique" },
-    { "name": "Tech & Impact" },
-    { "name": "Women in Tech" },
-    { "name": "Digital Africa Days" },
-    { "name": "Women Techmakers" },
-    { "name": "Jeunesse & Numérique" }
+    {
+      "name": "PNUD Congo"
+    },
+    {
+      "name": "Google Women Techmakers"
+    },
+    {
+      "name": "Ambassade des États-Unis"
+    },
+    {
+      "name": "Société Générale"
+    },
+    {
+      "name": "MTN Congo"
+    },
+    {
+      "name": "ESGAE"
+    },
+    {
+      "name": "CRL YALI Dakar"
+    },
+    {
+      "name": "Yekolab"
+    }
   ],
-  "invite": { "label": "Inviter Do-Justel à votre événement", "reason": "Invitation conférence" },
-  "mediaKit": { "label": "Télécharger le kit média (PDF)", "href": "/kit-media.pdf" }
+  "invite": {
+    "label": "Inviter Do-Justel à votre événement",
+    "reason": "Invitation conférence"
+  },
+  "mediaKit": {
+    "label": "Télécharger le kit média (PDF)",
+    "href": "/kit-media.pdf"
+  },
+  "teaser": {
+    "title": "Conférences & formations",
+    "intro": "Conférences, webinaires, ateliers et formations : un même objectif, rendre le numérique utile aux femmes et aux jeunes.",
+    "eventsCount": 3,
+    "cta": {
+      "label": "Voir toutes les conférences et formations",
+      "href": "/conferences-formations"
+    }
+  },
+  "page": {
+    "title": "Conférences & formations",
+    "intro": "Toutes les scènes, tous les programmes : de quoi inviter Do-Justel ou vous former avec elle.",
+    "tabs": [
+      {
+        "label": "Conférences",
+        "href": "#conferences"
+      },
+      {
+        "label": "Formations",
+        "href": "#formations"
+      }
+    ],
+    "back": "← Retour à l'accueil",
+    "footerTitle": "Un événement, une formation, un projet ?",
+    "footerText": "Parlons-en : je réponds rapidement."
+  },
+  "eventsEmpty": "Les prochaines interventions seront annoncées ici. Pour inviter Do-Justel à votre événement, écrivez-lui : elle répond rapidement.",
+  "logosTitle": "Institutions et partenaires"
 }

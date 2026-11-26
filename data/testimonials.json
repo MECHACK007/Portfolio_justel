@@ -1,11 +1,45 @@
 {
-  "_note": "Témoignages d'exemple — à remplacer par de vrais témoignages.",
+  "_note": "Témoignages d'EXEMPLE — à remplacer. Les avis laissés par les visiteurs arrivent par email : copiez le bloc reçu dans 'items' pour le publier (rating = 1 à 5).",
   "eyebrow": "Témoignages",
   "title": "Ils en parlent.",
   "items": [
-    { "quote": "Une intervention inspirante, à la fois profonde et très concrète. La salle est repartie motivée.", "name": "Nom Prénom", "role": "Organisateur·rice d'événement" },
-    { "quote": "Grâce à la formation, j'ai lancé mon activité en ligne en quelques semaines.", "name": "Nom Prénom", "role": "Apprenante WomanCode" },
-    { "quote": "Un sens de la communication rare et un vrai leadership. Un plaisir de collaborer.", "name": "Nom Prénom", "role": "Partenaire" },
-    { "quote": "Elle a su parler à toutes les générations avec simplicité et justesse.", "name": "Nom Prénom", "role": "Directrice d'association" }
-  ]
+    {
+      "quote": "Une intervention inspirante, à la fois profonde et très concrète. La salle est repartie motivée.",
+      "name": "Nom Prénom",
+      "role": "Organisateur·rice d'événement",
+      "rating": 5
+    },
+    {
+      "quote": "Grâce à la formation, j'ai lancé mon activité en ligne en quelques semaines.",
+      "name": "Nom Prénom",
+      "role": "Apprenante WomanCode",
+      "rating": 5
+    },
+    {
+      "quote": "Un sens de la communication rare et un vrai leadership. Un plaisir de collaborer.",
+      "name": "Nom Prénom",
+      "role": "Partenaire",
+      "rating": 5
+    },
+    {
+      "quote": "Elle a su parler à toutes les générations avec simplicité et justesse.",
+      "name": "Nom Prénom",
+      "role": "Directrice d'association",
+      "rating": 5
+    }
+  ],
+  "cta": {
+    "leave": "Laisser un avis",
+    "all": "Voir tous les avis"
+  },
+  "page": {
+    "title": "Laisser un avis",
+    "intro": "Vous avez assisté à une conférence, suivi une formation ou travaillé avec Do-Justel ? Partagez votre expérience en quelques lignes.",
+    "listTitle": "Ce qu'ils en disent",
+    "emptyList": "Soyez la première personne à laisser un avis.",
+    "moderation": "Votre avis sera lu avant d'être publié sur le site.",
+    "consent": "J'accepte que mon avis (nom et fonction) soit publié sur ce site après validation.",
+    "success": "Merci pour votre avis ! Il sera publié après validation.",
+    "back": "← Retour à l'accueil"
+  }
 }

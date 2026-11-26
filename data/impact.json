@@ -1,11 +1,27 @@
 {
-  "_note": "Texte d'exemple — à remplacer.",
+  "_note": "Textes basés sur le CV (Engagement citoyen).",
   "eyebrow": "Impact & engagement",
   "title": "S'engager, c'est agir au quotidien.",
   "items": [
-    { "title": "Activisme pour l'égalité", "text": "Plaidoyer pour l'accès des femmes et des filles aux opportunités numériques.", "tag": "Activisme" },
-    { "title": "Mentorat de jeunes talents", "text": "Accompagnement de jeunes femmes dans leur parcours académique et professionnel.", "tag": "Mentorat" },
-    { "title": "Association partenaire (exemple)", "text": "Soutien d'actions locales : éducation, santé, entrepreneuriat.", "tag": "Associations" },
-    { "title": "Communautés tech", "text": "Animation de rencontres et de hackathons pour fédérer la communauté.", "tag": "Communauté" }
+    {
+      "title": "Entrepreneure sociale & formatrice",
+      "text": "Formatrice auprès de structures académiques et professionnelles.",
+      "tag": "Formation"
+    },
+    {
+      "title": "Égalité des genres dans la tech",
+      "text": "Ambassadrice Google Women Techmakers, au service de l'égalité.",
+      "tag": "Activisme"
+    },
+    {
+      "title": "Jeunesse & développement",
+      "text": "Membre active de plusieurs associations de jeunesse et de développement communautaire.",
+      "tag": "Associations"
+    },
+    {
+      "title": "Insertion & entrepreneuriat numérique",
+      "text": "Accompagnement des jeunes et des femmes vers l'éducation et l'emploi.",
+      "tag": "Accompagnement"
+    }
   ]
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { contactSchema } from "@/lib/contact-schema";
 import { CONTACT_REASONS, links } from "@/lib/profile";
-import { onContactReason } from "@/lib/site-state";
+import { REASON_KEY, onContactReason } from "@/lib/site-state";
 
 type Status = "idle" | "sending" | "success" | "error";
 type Errors = Partial<Record<string, string>>;
@@ -19,7 +19,21 @@ export default function ContactForm() {
   const [serverError, setServerError] = useState("");
 
   // Motif présélectionné depuis « Inviter Do-Justel à votre événement »
-  useEffect(() => onContactReason(setReason), []);
+  useEffect(() => {
+    // Motif choisi sur une autre page (ex. /conferences-formations), lu après le montage
+    const timer = setTimeout(() => {
+      try {
+        const stored = sessionStorage.getItem(REASON_KEY);
+        sessionStorage.removeItem(REASON_KEY);
+        if (stored && (CONTACT_REASONS as readonly string[]).includes(stored)) setReason(stored);
+      } catch {}
+    }, 0);
+    const off = onContactReason(setReason);
+    return () => {
+      clearTimeout(timer);
+      off();
+    };
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -74,7 +88,16 @@ export default function ContactForm() {
     );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-5 rounded-3xl bg-blush p-6 shadow-xl shadow-rose-deep/10 ring-1 ring-rose-soft/40 sm:p-8">
+    <form onSubmit={onSubmit} noValidate onChange={(e) => {
+        const n = (e.target as unknown as HTMLInputElement).name;
+        setErrors((prev) => {
+          if (!prev[n]) return prev;
+          const next = { ...prev };
+          delete next[n];
+          return next;
+        });
+      }}
+       className="grid gap-5 rounded-3xl bg-blush p-6 shadow-xl shadow-rose-deep/10 ring-1 ring-rose-soft/40 sm:p-8">
       {/* Honeypot : invisible pour les humains */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
