@@ -1,0 +1,51 @@
+{
+  "_note": "Textes issus du document « Menu du portfolio » et de la maquette cliente. Photo et URL du site = placeholders à remplacer.",
+  "meta": {
+    "title": "Académie Digitale — Formations professionnelles en numérique et leadership",
+    "description": "L'Académie Digitale de Do-Justel PIANDA : formations professionnelles en marketing digital, IA, community management, graphisme, leadership et entrepreneuriat."
+  },
+  "back": "← Retour à l'accueil",
+  "eyebrow": "Académie Digitale",
+  "title": "Des compétences qui ouvrent des portes.",
+  "intro": "Conçoit et anime des formations professionnelles pour développer les compétences numériques et le leadership.",
+  "photo": "/images/justel/academie-atelier.jpg",
+  "photoAlt": "Atelier de l'Académie Digitale",
+  "photoPos": "50% 50%",
+  "figures": [
+    ["8", "Domaines de formation"],
+    ["2 500+", "Femmes formées (WomanCode)"],
+    ["10+", "Localités couvertes"],
+    ["8+", "Ans d'expérience"]
+  ],
+  "aboutTitle": "Qu'est-ce que l'Académie Digitale ?",
+  "about": [
+    "L'Académie Digitale regroupe les formations professionnelles conçues et animées par Do-Justel PIANDA, formatrice en marketing digital, communication et innovation.",
+    "Ateliers pratiques, programmes sur mesure et sessions pour les organisations : l'objectif est simple, transformer les compétences en opportunités."
+  ],
+  "missionTitle": "Son objectif",
+  "mission": [
+    "Développer des compétences numériques directement utiles.",
+    "Former au leadership et à la prise de parole.",
+    "Accompagner l'entrepreneuriat des participants.",
+    "Proposer des programmes adaptés aux entreprises et aux institutions."
+  ],
+  "doTitle": "Les domaines de formation",
+  "do": [
+    ["Marketing digital", "Stratégie, contenus, publicité et mesure des résultats."],
+    ["Intelligence artificielle", "Comprendre et utiliser l'IA pour gagner en efficacité."],
+    ["Community management", "Animer et faire grandir une communauté en ligne."],
+    ["Création de contenu", "Imaginer, produire et diffuser des contenus qui marquent."],
+    ["Graphisme", "Les bases de la création visuelle pour valoriser une marque."],
+    ["Communication digitale", "Des messages clairs sur les bons canaux numériques."],
+    ["Leadership", "Prendre la parole, fédérer et diriger avec impact."],
+    ["Entrepreneuriat", "Passer de l'idée à l'activité, étape par étape."]
+  ],
+  "domainsTitle": "Pour qui ?",
+  "domains": ["Femmes et jeunes filles", "Jeunes en insertion", "Entrepreneurs", "Entreprises", "Institutions", "Associations"],
+  "ctaTitle": "Se former ou former vos équipes ?",
+  "ctaText": "Programmes ouverts ou sessions sur mesure : écrivez-nous pour construire le format qui vous convient.",
+  "ctaContact": "Demander une formation",
+  "ctaSite": "Visiter le site de l'Académie",
+  "siteUrl": "https://academie.example.com",
+  "reason": "Formation"
+}

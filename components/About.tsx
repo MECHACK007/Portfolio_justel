@@ -2,11 +2,10 @@ import Image from "next/image";
 import { profile } from "@/lib/profile";
 import { findCv } from "@/lib/cv";
 import ScrollReveal from "./ScrollReveal";
-import WordReveal from "./WordReveal";
 
-/** À propos : récit (issu du CV), piliers, langues, CV à télécharger, prix & distinctions, puis citation signature. */
+/** À propos : « Qui suis-je ? », vision, mission, CV à télécharger, puis citation signature. */
 export default function About() {
-  const { about, quote } = profile;
+  const { about } = profile;
   const [first, ...rest] = about.paragraphs;
   const cv = findCv();
 
@@ -50,14 +49,19 @@ export default function About() {
               ))}
             </div>
 
-            <ul className="mt-8 flex flex-wrap gap-3" aria-label="Domaines d'expertise">
-              {about.pillars.map((p) => (
-                <li key={p} className="rounded-full border border-rose-soft bg-blush px-5 py-2 text-sm font-semibold text-plum shadow-sm">
-                  <span aria-hidden="true" className="mr-2 text-gold">✦</span>
-                  {p}
-                </li>
-              ))}
-            </ul>
+            {/* Suite du récit, repliée (HTML natif, accessible) */}
+            <details className="group mt-5">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-rose-deep/40 px-5 py-2 text-sm font-semibold text-rose-deep transition-colors hover:bg-rose-deep hover:text-white [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">{about.moreLabel}</span>
+                <span className="hidden group-open:inline">{about.lessLabel}</span>
+                <span aria-hidden="true" className="transition-transform duration-300 group-open:rotate-180">↓</span>
+              </summary>
+              <div className="mt-5 space-y-5 text-base leading-relaxed text-plum/80 sm:text-lg">
+                {about.more.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </details>
 
             <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-plum/70">
               <span className="font-semibold uppercase tracking-widest text-plum/60">{about.languagesLabel}</span>
@@ -70,51 +74,43 @@ export default function About() {
             </p>
 
             {cv && (
-              <a
-                href={cv}
-                download="CV-Do-Justel-PIANDA.pdf"
-                className="btn btn-primary mt-8 shadow-lg shadow-rose-deep/30"
-              >
+              <a href={cv} download="CV-Do-Justel-PIANDA.pdf" className="btn btn-primary mt-8 shadow-lg shadow-rose-deep/30">
                 {about.cvLabel} <span aria-hidden="true">↓</span>
               </a>
             )}
           </ScrollReveal>
         </div>
 
-        {/* Prix & distinctions (CV) */}
-        <div className="mt-20 sm:mt-28">
-          <ScrollReveal>
-            <h3 className="mb-6 flex items-center gap-3 font-display text-2xl font-semibold sm:text-3xl">
-              <span aria-hidden="true" className="h-px w-10 bg-gold" />
-              {about.distinctionsTitle}
-            </h3>
+        {/* Vision + mission */}
+        <div className="mt-20 grid gap-6 sm:mt-28 lg:grid-cols-[1.1fr_0.9fr]">
+          <ScrollReveal className="h-full">
+            <section aria-labelledby="vision-title" className="relative h-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-plum to-[#2e1640] p-8 text-blush shadow-xl sm:p-10">
+              <span aria-hidden="true" className="pointer-events-none absolute -right-4 -top-8 font-display text-[12rem] leading-none text-gold/10">“</span>
+              <h3 id="vision-title" className="relative flex items-center gap-3 font-display text-2xl font-semibold text-gold sm:text-3xl">
+                <span aria-hidden="true" className="h-px w-8 bg-gold" />
+                {about.visionTitle}
+              </h3>
+              <p className="relative mt-5 font-display text-xl leading-relaxed text-blush/95 sm:text-2xl">{about.vision}</p>
+            </section>
           </ScrollReveal>
-          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {about.distinctions.map((d, i) => (
-              <li key={d.year + d.title}>
-                <ScrollReveal delay={i * 0.06} className="h-full">
-                  <article className="flex h-full flex-col rounded-2xl border border-rose-soft/50 bg-blush p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1">
-                    <p className="font-display text-3xl font-semibold text-rose-deep">{d.year}</p>
-                    <p className="mt-2 text-sm font-semibold leading-snug">{d.title}</p>
-                    {d.org && <p className="mt-auto pt-3 text-xs text-plum/65">{d.org}</p>}
-                  </article>
-                </ScrollReveal>
-              </li>
-            ))}
-          </ol>
-        </div>
 
-        {/* Citation signature : carte dégradée avec guillemets filigranes */}
-        <ScrollReveal className="mt-24 sm:mt-32">
-          <figure className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-petal via-blush to-rose-soft/50 px-6 py-14 text-center shadow-xl shadow-rose-deep/10 sm:px-16 sm:py-20">
-            <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-10 font-display text-[16rem] leading-none text-rose-deep/10 sm:text-[22rem]">“</span>
-            <span aria-hidden="true" className="mx-auto mb-8 block h-px w-16 bg-gold" />
-            <blockquote className="relative">
-              <WordReveal text={quote} className="mx-auto max-w-4xl font-display text-3xl font-medium leading-snug sm:text-5xl lg:text-6xl" />
-            </blockquote>
-            <figcaption className="relative mt-8 text-sm font-semibold uppercase tracking-[0.25em] text-plum/70">— {profile.name}</figcaption>
-          </figure>
-        </ScrollReveal>
+          <ScrollReveal delay={0.1} className="h-full">
+            <section aria-labelledby="mission-title" className="h-full rounded-[2rem] border border-rose-soft/50 bg-blush p-8 shadow-lg shadow-rose-deep/5 sm:p-10">
+              <h3 id="mission-title" className="flex items-center gap-3 font-display text-2xl font-semibold sm:text-3xl">
+                <span aria-hidden="true" className="h-px w-8 bg-gold" />
+                {about.missionTitle}
+              </h3>
+              <ol className="mt-6 space-y-4">
+                {about.mission.map((mi, i) => (
+                  <li key={mi} className="flex gap-4">
+                    <span className="font-display text-lg font-semibold tabular-nums text-rose-deep">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="leading-relaxed text-plum/85">{mi}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </ScrollReveal>
+        </div>
       </div>
     </section>
   );

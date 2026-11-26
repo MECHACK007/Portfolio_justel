@@ -1,23 +1,23 @@
 {
   "_note": "Basé sur le CV : aucun événement précis n'y figure, donc 'events' est vide (à remplir avec de vrais événements : year, name, city, country, role, attendees, theme, summary). Thèmes = sujets de conférence cités dans le CV. Pays = lieux du CV (Congo, Dakar 2024, Lagos 2022).",
-  "eyebrow": "Conférences & formations",
+  "eyebrow": "Conférences & Médias",
   "title": "Une voix qui voyage.",
-  "intro": "Animation de conférences, webinaires et ateliers sur l'entrepreneuriat féminin, l'innovation digitale et la transformation numérique.",
+  "intro": "Conférences, masterclass et ateliers : Do-Justel intervient sur le leadership, la transformation digitale, l'intelligence artificielle, le marketing numérique, l'entrepreneuriat et le développement des compétences.",
   "stats": [
     {
-      "value": 1500,
+      "value": 2500,
       "suffix": "+",
       "label": "Femmes formées"
     },
     {
-      "value": 8,
-      "suffix": "",
-      "label": "Localités du Congo"
+      "value": 10,
+      "suffix": "+",
+      "label": "Localités"
     },
     {
-      "value": 5,
+      "value": 6,
       "suffix": "",
-      "label": "Prix & distinctions"
+      "label": "Distinctions"
     }
   ],
   "countries": [
@@ -98,8 +98,8 @@
     "href": "/kit-media.pdf"
   },
   "teaser": {
-    "title": "Conférences & formations",
-    "intro": "Conférences, webinaires, ateliers et formations : un même objectif, rendre le numérique utile aux femmes et aux jeunes.",
+    "title": "Conférences & médias",
+    "intro": "Des dizaines de conférences, masterclass et ateliers organisés : leadership, transformation digitale, intelligence artificielle, entrepreneuriat.",
     "eventsCount": 3,
     "cta": {
       "label": "Voir toutes les conférences et formations",
@@ -107,15 +107,15 @@
     }
   },
   "page": {
-    "title": "Conférences & formations",
-    "intro": "Toutes les scènes, tous les programmes : de quoi inviter Do-Justel ou vous former avec elle.",
+    "title": "Conférences, médias & Académie Digitale",
+    "intro": "Conférences, masterclass, ateliers et formations : de quoi inviter Do-Justel ou vous former avec elle.",
     "tabs": [
       {
-        "label": "Conférences",
+        "label": "Conférences & Médias",
         "href": "#conferences"
       },
       {
-        "label": "Formations",
+        "label": "Académie Digitale",
         "href": "#formations"
       }
     ],
@@ -124,5 +124,9 @@
     "footerText": "Parlons-en : je réponds rapidement."
   },
   "eventsEmpty": "Les prochaines interventions seront annoncées ici. Pour inviter Do-Justel à votre événement, écrivez-lui : elle répond rapidement.",
-  "logosTitle": "Institutions et partenaires"
+  "logosTitle": "Institutions et partenaires",
+  "media": {
+    "title": "Médias",
+    "empty": "Les passages médias seront ajoutés ici."
+  }
 }

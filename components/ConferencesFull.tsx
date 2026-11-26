@@ -22,7 +22,7 @@ export default function ConferencesFull() {
         <dl className="grid gap-5 sm:grid-cols-3">
           {data.stats.map((s, i) => (
             <ScrollReveal key={s.label} delay={i * 0.08}>
-              <div className="rounded-3xl bg-gradient-to-br from-rose-deep to-[#A8245A] p-7 text-center text-white shadow-lg shadow-rose-deep/20">
+              <div className="rounded-3xl bg-gradient-to-br from-rose-deep to-[#ff5a3c] p-7 text-center text-white shadow-lg shadow-rose-deep/20">
                 <dd className="font-display text-5xl font-semibold">
                   <Counter value={s.value} suffix={s.suffix} />
                 </dd>

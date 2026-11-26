@@ -17,14 +17,14 @@ export default function Footer() {
   return (
     <footer className="bg-plum pb-28 pt-16 text-blush">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.6fr_0.7fr]">
           <div>
             <Logo tone="light" size="md" />
             <p className="mt-6 max-w-md font-display text-xl italic leading-relaxed text-blush/85">«&nbsp;{profile.quote}&nbsp;»</p>
           </div>
           <nav aria-label="Pied de page">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-rose-soft">Navigation</p>
-            <ul className="space-y-2">
+            <ul className="columns-1 gap-8 space-y-2 sm:columns-2 [&>li]:break-inside-avoid">
               {[...profile.nav.map((l) => ({ ...l, href: "/" + l.href })), { label: "Contact", href: "/#contact" }, { label: "Conférences & formations", href: "/conferences-formations" }, { label: "Galerie photos & vidéos", href: "/galerie" }, { label: "Laisser un avis", href: "/avis" }, ...(cv ? [{ label: "Télécharger mon CV", href: cv }] : [])].map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="hover:text-rose-soft">{l.label}</a>

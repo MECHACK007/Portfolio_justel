@@ -1,25 +1,178 @@
 {
-  "_note": "Photos et vidéos placeholder — à remplacer. PHOTOS : déposez les fichiers dans public/images/gallery et adaptez src/w/h (span: row = haute, col = large). VIDÉOS : renseignez 'youtubeId' (ex. dQw4w9WgXcQ) OU 'src' (fichier .mp4 dans public/videos), et 'poster' (miniature). Les 3 premières photos s'affichent sur l'accueil.",
+  "_note": "PHOTOS : déposez les fichiers dans public/images/gallery et ajoutez-les ici (src, alt, w, h ; span: row = haute, col = large). Les 3 premières s'affichent sur l'accueil. VIDÉOS : renseignez 'youtubeId' (ex. dQw4w9WgXcQ) OU 'src' (fichier .mp4 dans public/videos), et 'poster' (miniature). Chaque photo a une catégorie (cat) : evenements, portraits ou affiches — modifiable dans « categories ».",
   "eyebrow": "Galerie",
   "title": "Instants choisis.",
   "cta": "Voir plus de photos et vidéos",
   "photos": [
-    { "src": "/images/gallery/photo-1.svg", "alt": "Do-Justel PIANDA sur scène (exemple)", "w": 800, "h": 1000, "span": "row" },
-    { "src": "/images/gallery/photo-2.svg", "alt": "Atelier de formation (exemple)", "w": 1000, "h": 750, "span": "col" },
-    { "src": "/images/gallery/photo-3.svg", "alt": "Échange avec le public (exemple)", "w": 800, "h": 800, "span": "" },
-    { "src": "/images/gallery/photo-4.svg", "alt": "Panel international (exemple)", "w": 1000, "h": 750, "span": "" },
-    { "src": "/images/gallery/photo-5.svg", "alt": "Portrait en coulisses (exemple)", "w": 800, "h": 1000, "span": "row" },
-    { "src": "/images/gallery/photo-6.svg", "alt": "Remise de certificats (exemple)", "w": 1000, "h": 700, "span": "" },
-    { "src": "/images/gallery/photo-7.svg", "alt": "Équipe WomanCode (exemple)", "w": 800, "h": 800, "span": "" },
-    { "src": "/images/gallery/photo-8.svg", "alt": "Keynote (exemple)", "w": 1000, "h": 700, "span": "col" },
-    { "src": "/images/gallery/photo-9.svg", "alt": "Session de mentorat (exemple)", "w": 800, "h": 1000, "span": "" },
-    { "src": "/images/gallery/photo-10.svg", "alt": "Conférence en Afrique de l'Ouest (exemple)", "w": 1000, "h": 750, "span": "" },
-    { "src": "/images/gallery/photo-11.svg", "alt": "Rencontre avec des étudiantes (exemple)", "w": 800, "h": 800, "span": "" },
-    { "src": "/images/gallery/photo-12.svg", "alt": "Hackathon (exemple)", "w": 1000, "h": 700, "span": "col" }
+    {
+      "src": "/images/gallery/g-01.jpg",
+      "alt": "Portrait assis, en tenue prune",
+      "w": 1067,
+      "h": 1600,
+      "span": "row",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAeABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAYCBAUD/8QAIxAAAgICAQQCAwAAAAAAAAAAAQIDEQAEMQUSIUFRcbHR8f/EABYBAQEBAAAAAAAAAAAAAAAAAAECA//EABcRAQEBAQAAAAAAAAAAAAAAAAABESH/2gAMAwEAAhEDEQA/ALuvEqoLGQ0dyPdjJAAKngG/FYvL1GSR5SJn7SOLoC8hGssEYZXCtXKN5r5/GHGklNUsAL8YYu6+8FjIm2SWv2+GClaTXkjRQ4sEcEUTnDlDF2tV/wBGNTIs0flQT6scHKJ6YRBGO5Q6gWQOcJSwUi1ivmR1PxQ/eGaM/Ti0lllP2MMdRj//2Q==",
+      "pos": "50% 14%",
+      "cat": "portraits"
+    },
+    {
+      "src": "/images/gallery/g-02.jpg",
+      "alt": "Intervenante au pupitre lors d'un événement WomanCode",
+      "w": 1067,
+      "h": 1600,
+      "span": "row",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAeABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAQFBgP/xAAlEAACAgEEAQMFAAAAAAAAAAABAgMRAAQFEiExE1FhFDJxksH/xAAXAQADAQAAAAAAAAAAAAAAAAAAAQIE/8QAHREAAgEEAwAAAAAAAAAAAAAAAAESAhETIQMxUf/aAAwDAQACEQMRAD8AoQS6REAWWIKo8Bh0M4abdNPqpjHxMdryVnIph/MlaDbzrkkUSCPqrqyb9sYOySrK7FwBGGC9feK8/GKOxp6KT/Tlr9WP9hhmbIF4YRJuUdtkWLS8iwJaSioPdVlCWZeEYlkQBLquqv4zJrO3RViOu6FYGT3ycjNFPBftjTkK1Gz+Bhk8yAHxhhJhho9P/9k=",
+      "cat": "evenements"
+    },
+    {
+      "src": "/images/gallery/g-03.jpg",
+      "alt": "Participants posant derrière un cadre photo WomanCode",
+      "w": 1600,
+      "h": 1067,
+      "span": "col",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAANABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAQFAgP/xAAlEAACAQMDAgcAAAAAAAAAAAABAgMABBEhMUEFEhMiI0JhcbH/xAAWAQEBAQAAAAAAAAAAAAAAAAACAQP/xAAbEQACAgMBAAAAAAAAAAAAAAAAARESAiEiMf/aAAwDAQACEQMRAD8ASs5JmihjhUFmGSQu3mxr8U1Zi5lkcsO5UJDnI4PFb6dA3aohlMQKlDgA76515rpbxPY+LHFIWQnUOM/dY8rGWTxEF5ruOR0SWRQGIwpON6KsQyt6mT7z+0U6Tsdj/9k=",
+      "cat": "evenements"
+    },
+    {
+      "src": "/images/gallery/g-04.jpg",
+      "alt": "Participantes assises lors d'une conférence",
+      "w": 1600,
+      "h": 1067,
+      "span": "col",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFA//EACEQAAIBBAAHAAAAAAAAAAAAAAECAwAEERMFEiEiMUFR/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAIDBP/EABgRAAMBAQAAAAAAAAAAAAAAAAAREgEx/9oADAMBAAIRAxEAPwBO7VkY6x3Fqx4fcySSrtYCME5wOnj7TJtTPMqyStnlGSBjP2gaLPkbRtYAnvbIPXHiiVhpldKSa2UEAkH3iipj8WKuVigjRAcKo9Cilkmz/9k=",
+      "cat": "evenements"
+    },
+    {
+      "src": "/images/gallery/g-05.jpg",
+      "alt": "Photo de groupe de l'équipe devant l'entrée du bâtiment",
+      "w": 1600,
+      "h": 1067,
+      "span": "col",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAANABQDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAACBf/EACAQAAEEAgIDAQAAAAAAAAAAAAEAAgMRBEEFIRIUMSL/xAAVAQEBAAAAAAAAAAAAAAAAAAACAf/EABoRAAICAwAAAAAAAAAAAAAAAAARASEiQWH/2gAMAwEAAhEDEQA/AAQNkNH3WsAJ/JOrTWsjY6pMs24dAybT28fizxh0kX3QNfFqTjMJ1+WOCTsk2hRUzkZUDxIPDJ13Tr7sqS5cAxyOEUxa090WgqRxjQ10/9k=",
+      "cat": "evenements"
+    },
+    {
+      "src": "/images/gallery/g-06.jpg",
+      "alt": "Équipe en t-shirts blancs WomanCode, panneaux à la main",
+      "w": 1600,
+      "h": 1067,
+      "span": "col",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAANABQDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAAF/8QAJBAAAgEEAQIHAAAAAAAAAAAAAQIDAAQREiEUMSJBUWFxgfD/xAAWAQEBAQAAAAAAAAAAAAAAAAABAAL/xAAaEQACAgMAAAAAAAAAAAAAAAAAEQECIkFR/9oADAMBAAIRAxEAPwAccVqY9mYQvGdye+cHvS5xbwwBXnJDsRtgHJ9MfdDe0jkeM8gHuP3zTZbFHiRGY+Bts+ZNZUcFvZly2DuwaLV0IGGHG3vVWj08aBVC8KABkmqrIFU//9k=",
+      "cat": "evenements"
+    },
+    {
+      "src": "/images/gallery/g-07.jpg",
+      "alt": "Stand et kakemonos WomanCode lors d'un événement",
+      "w": 1600,
+      "h": 1067,
+      "span": "col",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAANABQDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQCBQb/xAAgEAACAgICAgMAAAAAAAAAAAABAgMRACEEQQUxEiJR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgAB/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQARAiH/2gAMAwEAAhEDEQA/AIwSRQothbNC2aveOyPGYm+qggdnV/mZ2AiXkASgsi7+N6Jx/wAhGIOJGF2srgsDgOsrr1hmjJ2yA9gHvDKTlgJNS6BF+8MY6WJjf//Z",
+      "cat": "evenements"
+    },
+    {
+      "src": "/images/gallery/g-08.jpg",
+      "alt": "Participante tenant un panneau « Transformons nos déchets en ressources »",
+      "w": 1067,
+      "h": 1600,
+      "span": "row",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAeABQDASIAAhEBAxEB/8QAGAABAAMBAAAAAAAAAAAAAAAAAAMEBQb/xAAlEAACAQMDAwUBAAAAAAAAAAABAhEAAwQFEiExMkETI1FhkbH/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAQME/8QAGxEAAgIDAQAAAAAAAAAAAAAAAAECEQMSQSH/2gAMAwEAAhEDEQA/AK9qyABxUjoirLkKPkmtVLaG53E24jZ4rO1DFuFQoQspJUR/aj8EXs6KzY6sZEEGlMWcbHS1khkuLxBB6TSrRLGk52Q2PfsC7t225R2PZzV7DvtvaX9rkKxMwegrlEO5CFJ7TM10mERawbJiUKhSPs06OEeq5np5QUNMIJP7SszU9trNcIOOsHxSspSlZ2wx43FWj//Z",
+      "cat": "evenements"
+    },
+    {
+      "src": "/images/gallery/g-09.jpg",
+      "alt": "Participantes en tenue traditionnelle lors d'une conférence",
+      "w": 1600,
+      "h": 1067,
+      "span": "col",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBf/EACEQAQABAwQCAwAAAAAAAAAAAAECAAMRBBIxQRMhIlFy/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAD/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAERElH/2gAMAwEAAhEDEQA/AMrTamNrRy+A3XgeMfdSRmt2SGRT0dU61thcIyiT3xHL1U7EtXDbwq1RG2VSmOqtxMMZj+aKZ4W4EvImesFFA5XT/9k=",
+      "cat": "evenements"
+    },
+    {
+      "src": "/images/gallery/g-10.jpg",
+      "alt": "Portrait en plein air, en tenue wax",
+      "w": 720,
+      "h": 1080,
+      "span": "row",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAeABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAIEAwX/xAAiEAACAQMFAAMBAAAAAAAAAAABAhEAAxIEEyEiMUFRgeH/xAAVAQEBAAAAAAAAAAAAAAAAAAACAf/EABgRAQEBAQEAAAAAAAAAAAAAAAEAEQIS/9oADAMBAAIRAxEAPwDkv2UHsRlzI9NVaW2HdFfIJGXbgk/VbYAacqGtwHkSZP18UljVWrp2pYN2UkxH9o5mNQ3RqhqSvUWoC8AExxRTKqMAXyLfJgc0U3vqHkpNRky7duFy9aPBSaFE2Gd7Yz55x5FXeEEASD6RRZt7SvAEOZIorMJVdSoMT+UU5uKOMaKWtMv/2Q==",
+      "cat": "portraits"
+    },
+    {
+      "src": "/images/gallery/g-11.jpg",
+      "alt": "Ambassadrice Google Women Techmakers pour le Congo",
+      "w": 1145,
+      "h": 1600,
+      "span": "row",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAcABQDASIAAhEBAxEB/8QAGgAAAgIDAAAAAAAAAAAAAAAAAAMBBAIFBv/EACUQAAICAQMEAQUAAAAAAAAAAAECAxEABBIhBRMxQVIiUWGBkf/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AasPUzrJaimWPe207yAwu758Y2ODqM0EgZ5N6k7e24JzopnV0aM2D4usq9P0z6QuZZRIWYt9IoWav3+MqEaWPUrAqyRyll4t+ScM2obdzVYZFVmUdw8Dz9sNo+K5a2r8R/MxaNSpFAX7GBEYAWhX6GGSBtUAehhgf/9k=",
+      "cat": "affiches"
+    },
+    {
+      "src": "/images/gallery/g-12.jpg",
+      "alt": "Affiche — Formation intensive de l'Académie Digitale, 18 novembre 2024",
+      "w": 1132,
+      "h": 1600,
+      "span": "row",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAcABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQCBQYD/8QAJhAAAgICAgAEBwAAAAAAAAAAAQIAAwQRBRITMUGRITNRYXGB0f/EABcBAAMBAAAAAAAAAAAAAAAAAAABAgP/xAAZEQEBAAMBAAAAAAAAAAAAAAABABIhMUH/2gAMAwEAAhEDEQA/ANNazhiARr0+EUvxVutqsZ1ArJZh+o4/Xudps/ciLZClanNdSg9TrfrJQezF8q7L5XDrvNdqhXQdSFQmEobk5HItawUl9nzUAiEWFWVtXcOEsVj1dQw/BkLLq6W0/iMSN6CMdCcuEXx+HxWdjsJr2JEealX82b3l2ZskbMjBcg2VvsDXyG/kJYqvRQoJ0PqYQjd//9k=",
+      "cat": "affiches"
+    },
+    {
+      "src": "/images/gallery/g-13.jpg",
+      "alt": "Affiche du programme Digi'Elles de WomanCode",
+      "w": 1132,
+      "h": 1600,
+      "span": "row",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAcABQDASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAEGAwIF/8QAIxAAAgEEAgICAwAAAAAAAAAAAQIDABESIQRhMXEFE1GB0f/EABYBAQEBAAAAAAAAAAAAAAAAAAABA//EABsRAQACAgMAAAAAAAAAAAAAAAABEQISITFR/9oADAMBAAIRAxEAPwCmmaUSNiWtfVgay5XyvG4CZcydUF8RYFt/qt5jIGkKodRkqwOr+qledIkn1o8kZib822f7We03UJHavglSeFJYnEiMLhh4NFTkErLEqxCRFUWxFxj1RTbLw5e/IhLnEA+6TYxxl5UjCrsk7tWjxgtlcg9U3jyW2TAdVorseNa9UUlFlAuT2aKD/9k=",
+      "cat": "affiches"
+    },
+    {
+      "src": "/images/gallery/g-14.jpg",
+      "alt": "Affiche — Les services WomanCode",
+      "w": 906,
+      "h": 1280,
+      "span": "row",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAcABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAMBAgQF/8QAIhAAAQQABwEBAQAAAAAAAAAAAQACAxEEBRIhMVFxEyLx/8QAFwEBAQEBAAAAAAAAAAAAAAAAAQIABP/EABgRAQEBAQEAAAAAAAAAAAAAAAABIQIR/9oADAMBAAIRAxEAPwDmRuBY3v1WZDLPNpYx5aNzR3pIaQItjRDrsc36tkeYSxSA6y7at3EgnxS5OZz7p2KzzM4pfmZPhpAAY1gArtCyT4yKaQvmwzZHcatbghY27lIabhLByTdK5Ol7H0fyKsDjpJDi3j+o+jj0PEpDiC4kcIUXe6EB/9k=",
+      "cat": "affiches"
+    },
+    {
+      "src": "/images/gallery/g-15.jpg",
+      "alt": "Affiche — WomanCode, Elle change le monde",
+      "w": 906,
+      "h": 1280,
+      "span": "row",
+      "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAcABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAECAwUE/8QAJhAAAQQBAwMEAwAAAAAAAAAAAQACAxEEEiExE0FRBiIykWFxwf/EABcBAQEBAQAAAAAAAAAAAAAAAAEAAgT/xAAZEQEBAAMBAAAAAAAAAAAAAAAAAQIDETH/2gAMAwEAAhEDEQA/AM1r7jGwJ/acGPJIzMy2sYYsZoJa/uef4qhfSbpO/ewq4srKAnxI5AyKf5gtB7fasZ1za5JWrL6mz5HB0LmQR0KY1oNfaFj6On7LB07WEIFyvfV8ZbTN7OrcXyPCnJIx4AMUTDr3LBRrwucPIA42/CZkceVM9J9azXF7ISJs2hAf/9k=",
+      "cat": "affiches"
+    }
   ],
   "videos": [
-    { "title": "Keynote — Forum Africain du Numérique (exemple)", "poster": "/images/gallery/video-1.svg", "youtubeId": "", "src": "" },
-    { "title": "Témoignages d'apprenantes WomanCode (exemple)", "poster": "/images/gallery/video-2.svg", "youtubeId": "", "src": "" },
-    { "title": "Interview — Women Techmakers (exemple)", "poster": "/images/gallery/video-3.svg", "youtubeId": "", "src": "" }
+    {
+      "title": "Keynote — Forum Africain du Numérique (exemple)",
+      "poster": "/images/gallery/video-1.svg",
+      "youtubeId": "",
+      "src": ""
+    },
+    {
+      "title": "Témoignages d'apprenantes WomanCode (exemple)",
+      "poster": "/images/gallery/video-2.svg",
+      "youtubeId": "",
+      "src": ""
+    },
+    {
+      "title": "Interview — Women Techmakers (exemple)",
+      "poster": "/images/gallery/video-3.svg",
+      "youtubeId": "",
+      "src": ""
+    }
+  ],
+  "categories": [
+    {
+      "id": "evenements",
+      "label": "Événements"
+    },
+    {
+      "id": "portraits",
+      "label": "Portraits"
+    },
+    {
+      "id": "affiches",
+      "label": "Affiches"
+    }
   ]
 }

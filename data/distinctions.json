@@ -1,0 +1,37 @@
+{
+  "_note": "Distinctions du document « Menu du portfolio » ; années tirées du CV (WomanCode : année à préciser).",
+  "eyebrow": "Distinctions",
+  "title": "Des talents reconnus.",
+  "items": [
+    {
+      "year": "2020",
+      "title": "Lauréate du Prix de l'Innovation Numérique",
+      "org": "DSN · Ambassade des États-Unis"
+    },
+    {
+      "year": "2019",
+      "title": "2ᵉ Prix Smart Codeuse",
+      "org": "AgriTech · Société Générale"
+    },
+    {
+      "year": "2017",
+      "title": "1ᵉʳ Prix Hack4Work",
+      "org": "PNUD · Yekolab"
+    },
+    {
+      "year": "2016",
+      "title": "3ᵉ Prix Hackathon Santé Hack",
+      "org": ""
+    },
+    {
+      "year": "2018",
+      "title": "Diplôme d'Honneur AJP",
+      "org": ""
+    },
+    {
+      "year": "",
+      "title": "Diplôme d'Honneur WomanCode",
+      "org": ""
+    }
+  ]
+}

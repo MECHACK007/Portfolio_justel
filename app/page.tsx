@@ -1,11 +1,14 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Journey from "@/components/Journey";
-import Stats from "@/components/Stats";
+import Leadership from "@/components/Leadership";
+import Expertise from "@/components/Expertise";
+import Realisations from "@/components/Realisations";
 import Universes from "@/components/Universes";
 import Techmakers from "@/components/Techmakers";
 import Conferences from "@/components/Conferences";
-import Impact from "@/components/Impact";
+import Distinctions from "@/components/Distinctions";
+import Partenaires from "@/components/Partenaires";
 import Testimonials from "@/components/Testimonials";
 import Gallery from "@/components/Gallery";
 import Contact from "@/components/Contact";
@@ -31,11 +34,14 @@ export default function Home() {
       <Hero />
       <About />
       <Journey />
-      <Stats />
-      <Universes />
+      <Leadership />
       <Techmakers />
+      <Expertise />
+      <Realisations />
+      <Universes />
       <Conferences />
-      <Impact />
+      <Distinctions />
+      <Partenaires />
       <Testimonials />
       <Gallery />
       <Contact />

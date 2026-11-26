@@ -1,0 +1,17 @@
+{
+  "_note": "Domaines tirés du document « Menu du portfolio » (À propos et Parcours) ; descriptions courtes rédigées à partir de ces textes, à valider.",
+  "eyebrow": "Domaines d'expertise",
+  "title": "Là où le numérique rencontre l'impact.",
+  "items": [
+    { "title": "Transformation digitale", "text": "Accompagner entreprises, institutions et organisations dans leur passage au numérique." },
+    { "title": "Marketing numérique", "text": "Stratégie, contenus et visibilité en ligne pour faire grandir une marque." },
+    { "title": "Communication stratégique", "text": "Positionnement, branding et messages qui fédèrent." },
+    { "title": "Innovation sociale", "text": "Des solutions numériques à fort impact pour les communautés." },
+    { "title": "Intelligence artificielle", "text": "Comprendre, utiliser et promouvoir l'IA pour innover." },
+    { "title": "Leadership", "text": "Leadership féminin, mobilisation des ressources, engagement citoyen." },
+    { "title": "Entrepreneuriat", "text": "Accompagner les porteurs de projets, de l'idée à l'activité." },
+    { "title": "Développement des compétences", "text": "Formations, bootcamps et programmes de renforcement des capacités." }
+  ],
+  "alsoTitle": "Également certifiée en",
+  "also": ["Développement web", "Gestion de projets", "Animation numérique", "Communication d'entreprise", "Marketing digital"]
+}

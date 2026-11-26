@@ -1,0 +1,48 @@
+{
+  "_note": "Textes issus du document « Menu du portfolio ». Photo et URL du site = placeholders à remplacer.",
+  "meta": {
+    "title": "Lamuka Communication — Agence de communication et de marketing digital",
+    "description": "Lamuka Communication, fondée en 2018 par Do-Justel PIANDA : stratégie de communication, marketing digital, branding, visibilité et transformation numérique."
+  },
+  "back": "← Retour à l'accueil",
+  "eyebrow": "Lamuka Communication",
+  "title": "Communiquer, convaincre, transformer.",
+  "intro": "Accompagne les entreprises, institutions et organisations dans leur stratégie de communication, leur marketing digital, leur branding, leur visibilité et leur transformation numérique.",
+  "photo": "/images/justel/justel-podium.jpg",
+  "photoAlt": "Do-Justel PIANDA, fondatrice et CEO de Lamuka Communication",
+  "photoPos": "66% 40%",
+  "figures": [
+    ["2018", "Année de création"],
+    ["8+", "Ans d'expérience"],
+    ["5", "Domaines d'intervention"],
+    ["CEO", "Do-Justel PIANDA"]
+  ],
+  "aboutTitle": "Qui est Lamuka ?",
+  "about": [
+    "Lamuka Communication est l'agence fondée en 2018 par Do-Justel PIANDA, qui en est la CEO. Elle met l'expertise acquise en communication, en marketing numérique et en innovation au service de ses clients.",
+    "Entreprises privées, institutions publiques, organisations internationales, associations et entrepreneurs : chacun est accompagné pour gagner en visibilité et réussir sa transformation numérique."
+  ],
+  "missionTitle": "Sa mission",
+  "mission": [
+    "Construire des stratégies de communication claires et efficaces.",
+    "Faire grandir les marques grâce au marketing digital.",
+    "Renforcer la visibilité et l'image des organisations.",
+    "Accompagner la transformation numérique de ses clients."
+  ],
+  "doTitle": "Ce que fait Lamuka",
+  "do": [
+    ["Communication", "Stratégie, messages et plan de communication adaptés à vos objectifs."],
+    ["Marketing digital", "Contenus, réseaux sociaux et campagnes pour atteindre votre public."],
+    ["Branding", "Identité, positionnement et image de marque cohérents."],
+    ["Visibilité", "Présence en ligne et hors ligne pour être vu, reconnu et recommandé."],
+    ["Transformation numérique", "Outils, méthodes et accompagnement pour passer au numérique."]
+  ],
+  "domainsTitle": "Domaines",
+  "domains": ["Communication", "Marketing digital", "Branding", "Visibilité", "Transformation numérique"],
+  "ctaTitle": "Un projet de communication ?",
+  "ctaText": "Stratégie, branding, marketing digital ou transformation numérique : parlons de votre projet.",
+  "ctaContact": "Démarrer un projet",
+  "ctaSite": "Visiter le site de Lamuka",
+  "siteUrl": "https://lamuka.example.com",
+  "reason": "Collaboration / Communication"
+}

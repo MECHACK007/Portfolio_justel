@@ -1,16 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, m } from "framer-motion";
 import { profile } from "@/lib/profile";
-import ContactTrigger from "./ContactTrigger";
 
-/** Barre de navigation : transparente en haut, floue + rose translucide après scroll. */
+/**
+ * Barre de navigation : transparente en haut, floue + rose translucide après scroll.
+ * Quelques liens rapides + un bouton « Menu » qui ouvre le menu plein écran
+ * (les 13 rubriques du portfolio).
+ */
 export default function Navbar({ logo }: { logo: React.ReactNode }) {
   // Sur les sous-pages, les ancres pointent vers l'accueil (/#section)
   const base = usePathname() === "/" ? "" : "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  const quick = profile.nav.filter((l) => profile.navQuick.includes(l.label));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -19,73 +27,129 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Échap ferme le menu mobile
+  // Menu ouvert : Échap ferme, la page derrière ne défile plus, focus sur « Fermer »
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.documentElement.classList.add("menu-open");
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.classList.remove("menu-open");
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40">
-      {/* Fond : on anime uniquement son opacité */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 border-b border-rose-soft/30 bg-blush/90 backdrop-blur-md transition-opacity duration-300 ${
-          scrolled || open ? "opacity-100" : "opacity-0"
-        }`}
-      />
-      <nav
-        aria-label="Navigation principale"
-        className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8"
-      >
-        <a href={base + "#top"} aria-label={`${profile.name}, accueil`}>
-          {logo}
-        </a>
+    <>
+      <header className="fixed inset-x-0 top-0 z-40">
+        {/* Fond : on anime uniquement son opacité */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 border-b border-rose-soft/30 bg-blush/90 backdrop-blur-md transition-opacity duration-300 ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <nav aria-label="Navigation principale" className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8">
+          <a href={base + "#top"} aria-label={`${profile.name}, accueil`}>
+            {logo}
+          </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
-          {profile.nav.map((l) => (
-            <li key={l.href}>
-              <a href={base + l.href} className="text-sm font-medium transition-colors hover:text-rose-deep">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+          <ul className="hidden items-center gap-8 lg:flex">
+            {quick.map((l) => (
+              <li key={l.href}>
+                <a href={base + l.href} className="text-sm font-medium transition-colors hover:text-rose-deep">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-        <div className="flex items-center gap-3">
-          <ContactTrigger className="btn btn-primary !px-5 !py-2.5 !text-sm">
-            {profile.ui.navCta}
-          </ContactTrigger>
-          <button
-            type="button"
-            className="grid h-10 w-10 place-items-center rounded-full md:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-            onClick={() => setOpen((v) => !v)}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              ref={toggleRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              onClick={() => setOpen(true)}
+              className="group flex items-center gap-2 rounded-full border border-plum/20 bg-blush/70 px-4 py-2.5 text-sm font-semibold transition-colors hover:border-rose-deep hover:text-rose-deep"
+            >
+              {profile.menu.open}
+              <span aria-hidden="true" className="flex flex-col gap-[3px]">
+                <span className="block h-0.5 w-4 bg-current" />
+                <span className="block h-0.5 w-4 bg-current transition-transform duration-300 group-hover:translate-x-0.5" />
+              </span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Menu plein écran */}
+      <AnimatePresence>
+        {open && (
+          <m.div
+            id="site-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label={profile.menu.title}
+            data-lenis-prevent
+            className="fixed inset-0 z-[70] overflow-y-auto bg-plum text-blush"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
           >
-            <span className="relative block h-3.5 w-5" aria-hidden="true">
-              <span className={`absolute left-0 h-0.5 w-5 bg-plum transition-transform ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-              <span className={`absolute left-0 top-1.5 h-0.5 w-5 bg-plum transition-opacity ${open ? "opacity-0" : "opacity-100"}`} />
-              <span className={`absolute left-0 h-0.5 w-5 bg-plum transition-transform ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
-            </span>
-          </button>
-        </div>
-      </nav>
+            <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-rose-deep/30 blur-3xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-rose-soft/15 blur-3xl" />
 
-      {open && (
-        <ul id="mobile-nav" className="relative border-t border-rose-soft/30 px-5 pb-5 pt-2 md:hidden">
-          {profile.nav.map((l) => (
-            <li key={l.href}>
-              <a href={base + l.href} onClick={() => setOpen(false)} className="block py-3 text-lg font-medium">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </header>
+            <div className="relative mx-auto flex min-h-full max-w-7xl flex-col px-5 py-6 sm:px-8 sm:py-8">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-rose-soft">{profile.menu.title}</p>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    toggleRef.current?.focus();
+                  }}
+                  className="flex items-center gap-2 rounded-full border border-blush/30 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-blush hover:text-plum"
+                >
+                  {profile.menu.close} <span aria-hidden="true">✕</span>
+                </button>
+              </div>
+
+              <nav aria-label={profile.menu.title} className="my-auto py-10">
+                <ol className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+                  {profile.nav.map((l, i) => (
+                    <m.li
+                      key={l.href}
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: 0.05 + i * 0.035, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <a
+                        href={base + l.href}
+                        onClick={() => setOpen(false)}
+                        className="group flex items-baseline gap-4 border-b border-blush/10 py-4 transition-colors hover:border-gold"
+                      >
+                        <span className="font-display text-sm tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="font-display text-2xl font-semibold leading-tight transition-transform duration-300 group-hover:translate-x-2 group-hover:text-rose-soft sm:text-3xl">
+                          {l.label}
+                        </span>
+                      </a>
+                    </m.li>
+                  ))}
+                </ol>
+              </nav>
+            </div>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

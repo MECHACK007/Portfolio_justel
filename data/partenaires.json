@@ -1,0 +1,55 @@
+{
+  "_note": "Organisations citées dans le CV et le menu (employeurs, missions, prix, formations). À valider : remplacer par les vrais partenaires et ajouter les logos (champ 'logo').",
+  "eyebrow": "Partenaires",
+  "title": "Partenaires & institutions",
+  "intro": "Les organisations avec lesquelles Do-Justel a travaillé, qu'elle a représentées ou qui l'ont distinguée.",
+  "items": [
+    {
+      "name": "PNUD Congo",
+      "relation": "Consultante en innovation digitale",
+      "logo": "/images/partenaires/pnud-logo.png"
+    },
+    {
+      "name": "Google Women Techmakers",
+      "relation": "Ambassadrice",
+      "logo": "/images/partenaires/google-wtm.png"
+    },
+    {
+      "name": "Ambassade des États-Unis",
+      "relation": "Prix de l'Innovation Numérique",
+      "logo": "/images/partenaires/us-embassy-logo.png"
+    },
+    {
+      "name": "Société Générale",
+      "relation": "Prix Smart Codeuse",
+      "logo": "/images/partenaires/societe-generale-logo.png"
+    },
+    {
+      "name": "MTN Congo",
+      "relation": "Community Manager",
+      "logo": "/images/partenaires/mtn-carre.png"
+    },
+    {
+      "name": "KTL Telecom",
+      "relation": "Responsable Communication",
+      "logo": ""
+    },
+    {
+      "name": "ESGAE",
+      "relation": "Professeure de marketing digital",
+      "logo": "/images/partenaires/esgae-logo.png",
+      "logoWide": true
+    },
+    {
+      "name": "CRL YALI Dakar",
+      "relation": "Formation en leadership",
+      "logo": "/images/partenaires/yali-logo.png"
+    },
+    {
+      "name": "Yekolab",
+      "relation": "Formation et Hack4Work",
+      "logo": "/images/partenaires/yekolab-logo.png",
+      "logoWide": true
+    }
+  ]
+}

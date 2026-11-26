@@ -13,7 +13,7 @@ import {
 } from "framer-motion";
 import ReasonLink from "./ReasonLink";
 
-export type JourneyItem = { year: string; tag: string; title: string; text: string; cta?: string };
+export type JourneyItem = { year: string; tag: string; title: string; text: string; roles?: string[]; cta?: string };
 
 /** Distance (px) entre deux étapes sur l'axe Z. */
 const DEPTH = 900;
@@ -34,8 +34,18 @@ function CardBody({ item, index, total }: { item: JourneyItem; index: number; to
       <span aria-hidden="true" className="my-5 block h-px w-12 bg-gold" />
       <h3 className="font-display text-2xl font-semibold leading-snug sm:text-3xl">{item.title}</h3>
       <p className="mt-3 text-base leading-relaxed text-plum/80">{item.text}</p>
+      {item.roles && (
+        <ul className="mt-5 space-y-2 border-t border-plum/10 pt-4" aria-label="Fonctions occupées">
+          {item.roles.map((r) => (
+            <li key={r} className="flex items-start gap-2.5 text-sm font-semibold leading-snug">
+              <span aria-hidden="true" className="mt-0.5 text-gold">✦</span>
+              {r}
+            </li>
+          ))}
+        </ul>
+      )}
       {item.cta && (
-        <ReasonLink reason="Collaboration / Communication" className="btn btn-primary mt-6">
+        <ReasonLink reason="Collaboration / Communication" className="btn btn-primary mt-6 hidden md:inline-flex">
           {item.cta} <span aria-hidden="true">→</span>
         </ReasonLink>
       )}
@@ -81,7 +91,7 @@ function Scenery({ total }: { total: number }) {
         <div
           key={`r${k}`}
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 h-[72vmin] w-[72vmin] rounded-[3rem] border border-rose-soft/25"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[72vmin] w-[72vmin] rounded-[3rem] border border-rose-soft/25"
           style={{ transform: `translate3d(-50%,-50%,${-k * (DEPTH / 2)}px) rotate(${k * 11}deg)` }}
         />
       ))}
@@ -89,7 +99,7 @@ function Scenery({ total }: { total: number }) {
         <span
           key={`d${k}`}
           aria-hidden="true"
-          className={`absolute rounded-full ${k % 5 === 0 ? "bg-gold/70" : "bg-rose-soft/60"}`}
+          className={`pointer-events-none absolute rounded-full ${k % 5 === 0 ? "bg-gold/70" : "bg-rose-soft/60"}`}
           style={{
             left: `${seeded(k + 1) * 100}%`,
             top: `${seeded(k + 50) * 100}%`,

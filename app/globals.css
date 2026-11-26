@@ -5,12 +5,12 @@
  * Palette rose pâle + polices reliées aux variables next/font.
  */
 @theme inline {
-  --color-blush: #fff5f7; /* fond principal */
-  --color-petal: #fadadd; /* rose pâle secondaire */
-  --color-rose-soft: #f4a9b8; /* rose moyen */
-  --color-rose-deep: #d6336c; /* accent (grands textes, boutons) */
-  --color-plum: #2b1b24; /* texte */
-  --color-gold: #c9a24d; /* détails, très rarement */
+  --color-blush: #efe9ec; /* fond principal : crème mauve */
+  --color-petal: #e7dfe4; /* crème secondaire */
+  --color-rose-soft: #ff9cc6; /* rose vif clair */
+  --color-rose-deep: #e0207f; /* accent magenta */
+  --color-plum: #1c0f24; /* aubergine : texte et fonds sombres */
+  --color-gold: #ff7a4d; /* corail : détails, dégradé */
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
@@ -52,11 +52,6 @@ html.lenis body {
 }
 .lenis.lenis-stopped {
   overflow: clip;
-}
-
-/* Preloader déjà vu pendant la session : masqué avant même l'hydratation */
-html[data-seen="1"] #preloader {
-  display: none;
 }
 
 @layer components {
@@ -117,6 +112,48 @@ html[data-seen="1"] #preloader {
   background: var(--color-rose-deep);
   z-index: -1;
   animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* ============ Identité « aubergine / magenta » ============ */
+.grad-text {
+  background: linear-gradient(115deg, #ff2e8b 0%, #ff7a4d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.btn-primary {
+  background: linear-gradient(115deg, #e0207f 0%, #ff5a3c 100%) !important;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.outline-title {
+  -webkit-text-stroke: 1.5px var(--color-plum);
+  color: transparent;
+}
+/* Vitrine 3D du hero : cartes inclinées qui se redressent au survol */
+.showcase {
+  perspective: 1400px;
+}
+.showcase-grid {
+  transform: rotateX(10deg) scale(0.97);
+  transform-origin: 50% 100%;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.showcase:hover .showcase-grid {
+  transform: rotateX(0deg) scale(1);
+}
+.band {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.band-track-rev {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-grid {
+    transform: none;
+  }
 }
 
 /* Respect de prefers-reduced-motion */
@@ -186,14 +223,11 @@ html[data-seen="1"] #preloader {
 
 /* ------------------------------------------------------------------
  * Preloader + apparition du hero : 100 % CSS, démarre au premier affichage
- * (aucune attente du JavaScript). Chronologie : compteur 0,8 s, puis
- * rideau 0,45 s (fin ≈ 1,25 s). Le hero démarre quand le rideau monte (--base).
+ * (aucune attente du JavaScript). Chronologie : compteur 0,9 s, puis
+ * rideau 0,5 s (fin ≈ 1,4 s). Le hero démarre quand le rideau monte (--base).
  * ------------------------------------------------------------------ */
 :root {
-  --base: 0.8s;
-}
-html[data-seen="1"] {
-  --base: 0s;
+  --base: 0.9s;
 }
 
 @property --pct {
@@ -206,30 +240,56 @@ html[data-seen="1"] {
     --pct: 100;
   }
 }
-@keyframes pre-bar {
+@keyframes pre-ring {
   to {
-    transform: scaleX(1);
+    stroke-dashoffset: 0;
   }
 }
+@keyframes pre-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Rideau : se lève en s'arrondissant par le bas */
 @keyframes pre-curtain {
   to {
     transform: translateY(-100%);
+    border-radius: 0 0 50% 50% / 0 0 12vh 12vh;
     visibility: hidden;
   }
 }
 .preloader {
-  animation: pre-curtain 0.45s cubic-bezier(0.76, 0, 0.24, 1) 0.8s both;
+  animation: pre-curtain 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.9s both;
 }
-.pre-bar {
-  transform: scaleX(0);
-  animation: pre-bar 0.8s cubic-bezier(0.25, 1, 0.5, 1) both;
+.pre-ring {
+  animation: pre-ring 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
+  filter: drop-shadow(0 0 6px rgba(255, 46, 139, 0.55));
+}
+.pre-fade {
+  animation: pre-fade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+.pre-letter {
+  animation: pre-fade 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.15s + var(--i, 0) * 0.035s) both;
 }
 .pre-count {
   counter-reset: pct var(--pct);
-  animation: pre-count 0.8s cubic-bezier(0.25, 1, 0.5, 1) both;
+  animation: pre-count 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
 }
 .pre-count::after {
   content: counter(pct) " %";
+}
+
+/* Tant que la première image n'est pas affichée, les animations d'ouverture attendent (voir preloaderGate) */
+html.pre-wait .preloader,
+html.pre-wait .preloader *,
+html.pre-wait .reveal,
+html.pre-wait .word {
+  animation-play-state: paused !important;
 }
 
 @keyframes reveal-up {
@@ -259,9 +319,6 @@ html[data-seen="1"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .preloader {
-    display: none;
-  }
   .reveal,
   .word {
     animation: none;
@@ -319,4 +376,9 @@ html[data-seen="1"] {
   .pin-ring {
     display: none;
   }
+}
+
+/* Menu plein écran ouvert : la page derrière ne défile plus */
+html.menu-open {
+  overflow: hidden;
 }

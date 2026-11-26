@@ -21,7 +21,7 @@ export default function ConferencesFormationsPage() {
       <Formations />
 
       <section aria-label="Contact" className="px-5 py-16 sm:px-8 sm:py-24">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-plum to-[#4A2438] px-6 py-14 text-center text-blush sm:px-16">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-plum to-[#2e1640] px-6 py-14 text-center text-blush sm:px-16">
           <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-rose-deep/30 blur-3xl" />
           <h2 className="relative font-display text-3xl font-semibold sm:text-5xl">{page.footerTitle}</h2>
           <p className="relative mt-4 text-blush/80">{page.footerText}</p>

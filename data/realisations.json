@@ -1,0 +1,35 @@
+{
+  "_note": "Chiffres et réalisations du document « Menu du portfolio ». « Top School » non repris (sans précision).",
+  "eyebrow": "Mes réalisations",
+  "title": "Des résultats concrets.",
+  "stats": [
+    {
+      "value": 2500,
+      "suffix": "+",
+      "label": "Femmes formées"
+    },
+    {
+      "value": 10,
+      "suffix": "+",
+      "label": "Localités couvertes"
+    },
+    {
+      "value": 6,
+      "suffix": "",
+      "label": "Distinctions"
+    },
+    {
+      "value": 8,
+      "suffix": "+",
+      "label": "Ans d'expérience"
+    }
+  ],
+  "items": [
+    "Plus de 2 500 femmes formées aux métiers du numérique.",
+    "Plus de dix localités couvertes par les programmes de WomanCode.",
+    "Des centaines de jeunes accompagnés vers l'emploi et l'entrepreneuriat.",
+    "Des dizaines de conférences, masterclass et ateliers organisés.",
+    "Des missions de conseil pour des entreprises, des institutions publiques et des organisations internationales.",
+    "La création et le développement de plusieurs initiatives à fort impact social et numérique."
+  ]
+}

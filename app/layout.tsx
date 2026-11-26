@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import "./globals.css";
 import { profile, siteUrl } from "@/lib/profile";
-import { earlyScript } from "@/lib/site-state";
 import Logo from "@/components/Logo";
 import Preloader from "@/components/Preloader";
+import RouteProgress from "@/components/RouteProgress";
+import { preloaderGate } from "@/lib/site-state";
 import LenisProvider from "@/components/LenisProvider";
 import Navbar from "@/components/Navbar";
 import FloatingContact from "@/components/FloatingContact";
@@ -12,8 +13,8 @@ import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 
 // Polices auto-hébergées par next/font (aucune requête externe)
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
+const fraunces = Bricolage_Grotesque({ variable: "--font-fraunces", subsets: ["latin"], display: "swap", weight: ["600","700","800"] });
+const jakarta = Manrope({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
 
 const title = `${profile.name} — ${profile.titles[0]} · ${profile.titles[1]}`;
 const description = `${profile.name} : ${profile.titles.join(", ")}. Basée à ${profile.location}.`;
@@ -27,14 +28,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#FFF5F7", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#efe9ec", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${fraunces.variable} ${jakarta.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: earlyScript }} />
-      </head>
       <body className="min-h-svh antialiased">
         <a
           href="#main"
@@ -42,7 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Aller au contenu
         </a>
-        <Preloader logo={<Logo size="lg" />} />
+        <Preloader logo={<Logo size="lg" tone="light" />} name={profile.name} subtitle="Leader du numérique · Entrepreneure sociale" />
+        <script dangerouslySetInnerHTML={{ __html: preloaderGate }} />
+        <RouteProgress />
         <LenisProvider />
         <MotionProvider>
         <Navbar logo={<Logo size="sm" />} />

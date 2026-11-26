@@ -3,27 +3,32 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 
-export type Photo = { src: string; alt: string; w: number; h: number; span: string };
+export type Photo = { src: string; alt: string; w: number; h: number; span: string; blur?: string; pos?: string; cat?: string };
+export type Category = { id: string; label: string };
 export type Video = { title: string; poster: string; youtubeId: string; src: string };
 type Current = { kind: "photo"; item: Photo } | { kind: "video"; item: Video } | null;
 
 /**
  * Galerie photo + vidéo avec lightbox (<dialog> natif : Échap, focus géré par le navigateur).
- * layout "preview" : 3 photos pour l'accueil. layout "full" : onglets Photos / Vidéos.
+ * layout "preview" : 3 photos pour l'accueil. layout "full" : onglets Photos / Vidéos, filtres par
+ * catégorie, colonnes au ratio naturel des images, visionneuse avec flèches (← →).
  * Les vidéos YouTube ne se chargent qu'au clic (youtube-nocookie) ; sinon fichier .mp4 local.
  */
 export default function MediaGallery({
   photos,
   videos = [],
+  categories = [],
   layout = "full",
 }: {
   photos: Photo[];
   videos?: Video[];
+  categories?: Category[];
   layout?: "preview" | "full";
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<Current>(null);
   const [tab, setTab] = useState<"photos" | "videos">("photos");
+  const [cat, setCat] = useState<string>("all");
 
   const open = (c: NonNullable<Current>) => {
     setCurrent(c);
@@ -31,43 +36,71 @@ export default function MediaGallery({
   };
 
   const preview = layout === "preview";
-  const list = preview ? photos.slice(0, 3) : photos;
+  const list = preview ? photos.slice(0, 3) : cat === "all" ? photos : photos.filter((p) => p.cat === cat);
+  const labelOf = (id?: string) => categories.find((c) => c.id === id)?.label;
 
-  const photoGrid = (
-    <ul
-      className={
-        preview
-          ? "grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:auto-rows-[15rem] lg:grid-cols-3"
-          : "grid grid-flow-dense auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:gap-4 lg:grid-cols-4"
-      }
-    >
-      {list.map((it, i) => {
-        const span = preview
-          ? i === 0
-            ? "col-span-2 row-span-2"
-            : ""
-          : `${it.span === "row" ? "row-span-2" : ""} ${it.span === "col" ? "col-span-2" : ""}`;
-        return (
-          <li key={it.src} className={span}>
-            <button
-              type="button"
-              onClick={() => open({ kind: "photo", item: it })}
-              aria-label={`Agrandir : ${it.alt}`}
-              className="group relative block h-full w-full overflow-hidden rounded-2xl bg-petal shadow-md shadow-rose-deep/10"
-            >
-              <Image
-                src={it.src}
-                alt={it.alt}
-                width={it.w}
-                height={it.h}
-                loading="lazy"
-                sizes={preview ? "(min-width: 1024px) 40vw, 50vw" : "(min-width: 1024px) 25vw, 50vw"}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </button>
-          </li>
-        );
-      })}
+  // Navigation précédente / suivante dans la visionneuse (photos de la sélection courante)
+  const step = (d: number) => {
+    if (current?.kind !== "photo") return;
+    const i = list.findIndex((p) => p.src === current.item.src);
+    if (i < 0) return;
+    setCurrent({ kind: "photo", item: list[(i + d + list.length) % list.length] });
+  };
+
+  const photoGrid = preview ? (
+    <ul className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:auto-rows-[15rem] lg:grid-cols-3">
+      {list.map((it, i) => (
+        <li key={it.src} className={i === 0 ? "col-span-2 row-span-2" : ""}>
+          <button
+            type="button"
+            onClick={() => open({ kind: "photo", item: it })}
+            aria-label={`Agrandir : ${it.alt}`}
+            className="group relative block h-full w-full overflow-hidden rounded-2xl bg-petal shadow-md shadow-rose-deep/10"
+          >
+            <Image
+              src={it.src}
+              alt={it.alt}
+              width={it.w}
+              height={it.h}
+              loading="lazy"
+              {...(it.blur ? { placeholder: "blur" as const, blurDataURL: it.blur } : {})}
+              style={it.pos ? { objectPosition: it.pos } : undefined}
+              sizes="(min-width: 1024px) 40vw, 50vw"
+              className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${it.h > it.w ? "object-[50%_15%]" : "object-center"}`}
+            />
+          </button>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul className="columns-2 gap-3 sm:gap-4 lg:columns-3 [&>li]:mb-3 sm:[&>li]:mb-4">
+      {list.map((it) => (
+        <li key={it.src} className="break-inside-avoid">
+          <button
+            type="button"
+            onClick={() => open({ kind: "photo", item: it })}
+            aria-label={`Agrandir : ${it.alt}`}
+            className="group relative block w-full overflow-hidden rounded-2xl bg-petal shadow-md shadow-rose-deep/10"
+          >
+            <Image
+              src={it.src}
+              alt={it.alt}
+              width={it.w}
+              height={it.h}
+              loading="lazy"
+              {...(it.blur ? { placeholder: "blur" as const, blurDataURL: it.blur } : {})}
+              sizes="(min-width: 1024px) 33vw, 50vw"
+              className="h-auto w-full transition-transform duration-700 group-hover:scale-105"
+            />
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-plum/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+            {labelOf(it.cat) && (
+              <span className="absolute bottom-3 left-3 rounded-full bg-blush/90 px-3 py-1 text-xs font-bold text-plum opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:translate-y-2 sm:group-hover:translate-y-0">
+                {labelOf(it.cat)}
+              </span>
+            )}
+          </button>
+        </li>
+      ))}
     </ul>
   );
 
@@ -108,6 +141,25 @@ export default function MediaGallery({
         </div>
       )}
 
+      {!preview && tab === "photos" && categories.length > 0 && (
+        <div role="group" aria-label="Filtrer par catégorie" className="mb-8 flex flex-wrap gap-2">
+          {[{ id: "all", label: "Toutes" }, ...categories].map((c) => {
+            const n = c.id === "all" ? photos.length : photos.filter((p) => p.cat === c.id).length;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={cat === c.id}
+                onClick={() => setCat(c.id)}
+                className={`rounded-full border px-5 py-2 text-sm font-semibold transition-colors ${cat === c.id ? "border-transparent bg-plum text-blush shadow" : "border-plum/20 bg-white/40 text-plum hover:border-rose-deep hover:text-rose-deep"}`}
+              >
+                {c.label} <span className={cat === c.id ? "text-gold" : "text-plum/50"}>{n}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div role={preview ? undefined : "tabpanel"}>{preview || tab === "photos" ? photoGrid : videoGrid}</div>
 
       <dialog
@@ -115,6 +167,10 @@ export default function MediaGallery({
         aria-label={current ? (current.kind === "photo" ? current.item.alt : current.item.title) : "Média agrandi"}
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
         onClose={() => setCurrent(null)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") step(1);
+          if (e.key === "ArrowLeft") step(-1);
+        }}
         className="m-auto max-h-[92vh] max-w-[92vw] overflow-visible rounded-2xl bg-transparent p-0 backdrop:bg-plum/85"
       >
         {current && (
@@ -123,6 +179,16 @@ export default function MediaGallery({
               <>
                 <Image src={current.item.src} alt={current.item.alt} width={current.item.w} height={current.item.h} sizes="92vw" className="max-h-[82vh] w-auto rounded-2xl object-contain" />
                 <p className="mt-3 text-center text-sm text-blush">{current.item.alt}</p>
+                {list.length > 1 && (
+                  <>
+                    <button type="button" onClick={() => step(-1)} aria-label="Photo précédente" className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-blush/90 text-xl text-plum shadow-lg hover:bg-white">
+                      ‹
+                    </button>
+                    <button type="button" onClick={() => step(1)} aria-label="Photo suivante" className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-blush/90 text-xl text-plum shadow-lg hover:bg-white">
+                      ›
+                    </button>
+                  </>
+                )}
               </>
             ) : (
               <div className="w-[min(92vw,60rem)]">

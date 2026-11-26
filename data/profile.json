@@ -3,107 +3,171 @@
   "name": "Do-Justel PIANDA",
   "location": "Brazzaville, Congo",
   "titles": [
-    "Présidente WomanCode",
-    "CEO Lamuka Communication",
+    "Leader du Numérique",
+    "Entrepreneure Sociale",
     "Ambassadrice Google Women Techmakers",
+    "Présidente de WomanCode",
+    "CEO de Lamuka Communication",
     "Conférencière Internationale",
+    "Experte en Transformation Digitale",
     "Formatrice"
   ],
-  "quote": "Le numérique n'a de valeur que lorsqu'il crée des opportunités et transforme des vies.",
-  "tagline": "Technologie, communication et transmission au service des femmes et de la jeunesse africaine.",
+  "quote": "Mon engagement dépasse la technologie : je crois en un leadership qui transforme les communautés, crée des opportunités et prépare la jeunesse africaine aux défis du futur.",
+  "tagline": "Transformer les compétences en opportunités, les idées en impact et le numérique en levier de développement pour les femmes, les jeunes et les organisations africaines.",
   "nav": [
+    {
+      "label": "Accueil",
+      "href": "#top"
+    },
     {
       "label": "À propos",
       "href": "#apropos"
     },
     {
-      "label": "Mon histoire",
+      "label": "Mon parcours",
       "href": "#parcours"
     },
     {
-      "label": "Univers",
-      "href": "#univers"
+      "label": "Leadership & Engagement",
+      "href": "#leadership"
     },
     {
-      "label": "Conférences",
+      "label": "Domaines d'expertise",
+      "href": "#expertise"
+    },
+    {
+      "label": "Mes réalisations",
+      "href": "#realisations"
+    },
+    {
+      "label": "WomanCode",
+      "href": "#womancode"
+    },
+    {
+      "label": "Lamuka Communication",
+      "href": "#lamuka"
+    },
+    {
+      "label": "Académie Digitale",
+      "href": "#academie"
+    },
+    {
+      "label": "Conférences & Médias",
       "href": "#conferences"
     },
     {
-      "label": "Impact",
-      "href": "#impact"
+      "label": "Distinctions",
+      "href": "#distinctions"
+    },
+    {
+      "label": "Partenaires",
+      "href": "#partenaires"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
     }
   ],
   "hero": {
     "primaryCta": "Me contacter",
     "secondaryCta": "Découvrir mon parcours",
     "secondaryHref": "#parcours",
-    "photo": "/images/portrait-placeholder.svg",
+    "photo": "/images/justel/justel-podium.jpg",
     "photoAlt": "Portrait de Do-Justel PIANDA",
     "badge": "Conférencière internationale · Brazzaville · ",
     "chips": [
       {
-        "label": "Présidente WomanCode"
+        "label": "Présidente de WomanCode"
       },
       {
         "label": "Google Women Techmakers"
       }
     ],
     "keywords": [
-      "Femmes & Tech",
       "Leadership",
-      "Communication",
+      "Transformation digitale",
+      "Entrepreneuriat social",
       "Formation",
-      "Impact",
+      "Innovation",
       "Afrique"
+    ],
+    "trustPrefix": "Approuvée par",
+    "trustValue": "2 500+",
+    "trustSuffix": "femmes.",
+    "bands": [
+      "2 500+ femmes formées",
+      "10+ localités",
+      "8 ans d’impact",
+      "Présente au Togo"
+    ],
+    "showcase": [
+      {
+        "label": "WomanCode Academy",
+        "img": "womancode-break.jpg",
+        "alt": "WomanCode Academy",
+        "pos": "50% 40%"
+      },
+      {
+        "label": "Conférences & Médias",
+        "img": "justel-podium.jpg",
+        "alt": "Do-Justel PIANDA lors d’une conférence",
+        "pos": "68% 30%"
+      },
+      {
+        "label": "Digi’Elle",
+        "img": "digielles.jpg",
+        "alt": "Programme Digi’Elle",
+        "pos": "50% 50%"
+      },
+      {
+        "label": "Académie Digitale",
+        "img": "academie-atelier.jpg",
+        "alt": "Atelier de l’Académie Digitale",
+        "pos": "50% 50%"
+      },
+      {
+        "label": "Google Women Techmakers",
+        "img": "wtm-ambassador.jpg",
+        "alt": "Ambassadrice Google Women Techmakers",
+        "pos": "50% 30%"
+      },
+      {
+        "label": "Nana Digital Tour",
+        "img": "justel-podium.jpg",
+        "alt": "Nana Digital Tour",
+        "pos": "60% 40%"
+      }
     ]
   },
   "about": {
     "eyebrow": "À propos",
-    "title": "Faire du numérique un levier pour les femmes et les jeunes.",
+    "title": "Qui suis-je ?",
     "paragraphs": [
-      "Do-Justel Pianda est une entrepreneure tech, experte en transformation numérique et en entrepreneuriat social. À la croisée du numérique, de l'innovation, de l'entrepreneuriat et de la formation, elle développe et pilote des initiatives qui renforcent les compétences numériques des femmes et des jeunes et favorisent leur accès aux opportunités technologiques.",
-      "Co-fondatrice et présidente de WomanCode, elle a formé plus de 1 500 femmes aux métiers du numérique dans 8 localités du Congo. Promotrice de Lamuka Communication depuis 2018, elle enseigne aussi le marketing digital à l'ESGAE depuis 2020.",
-      "Ambassadrice Google Women Techmakers et membre G100 (Digital Media & E-Commerce, République du Congo), elle anime conférences, webinaires et ateliers sur l'entrepreneuriat féminin, l'innovation digitale et la transformation numérique."
+      "Do-Justel PIANDA est une entrepreneure technologique congolaise, experte en transformation digitale, marketing numérique, communication stratégique et innovation sociale. Depuis plus de huit ans, elle accompagne les entreprises, les institutions publiques, les organisations internationales, les associations et les entrepreneurs dans leur développement à travers des solutions numériques innovantes et des programmes de renforcement des capacités.",
+      "Au-delà de son expertise technique, Do-Justel est reconnue pour son leadership engagé. Elle œuvre à faire du numérique un puissant levier d'inclusion, d'autonomisation économique et de transformation sociale. Son parcours est guidé par une conviction forte : le développement durable de l'Afrique passe par une jeunesse compétente, des femmes leaders et des organisations capables d'innover."
     ],
-    "photo": "/images/portrait-placeholder.svg",
+    "more": [
+      "En tant qu'Ambassadrice Google Women Techmakers, elle encourage la participation des femmes dans les métiers des sciences, de la technologie et de l'innovation. En qualité de Présidente de WomanCode, elle porte une vision ambitieuse de démocratisation des compétences numériques auprès des femmes et des jeunes.",
+      "Conférencière internationale, formatrice, consultante et entrepreneure sociale, elle intervient régulièrement sur les questions liées au leadership, à la transformation digitale, à l'intelligence artificielle, au marketing numérique, à l'entrepreneuriat et au développement des compétences.",
+      "Son engagement dépasse largement le cadre professionnel : elle s'investit activement dans la société civile, les mouvements de jeunesse et les initiatives citoyennes qui favorisent l'inclusion, l'innovation, le leadership féminin et le développement communautaire."
+    ],
+    "moreLabel": "Lire la suite",
+    "lessLabel": "Réduire",
+    "photo": "/images/justel/justel-podium.jpg",
     "photoAlt": "Do-Justel PIANDA",
-    "pillars": [
-      "Gestion de projets",
-      "Communication stratégique",
-      "Innovation digitale",
-      "Formation & leadership"
-    ],
     "badge": {
-      "value": "1 500+",
+      "value": "2 500+",
       "label": "femmes formées"
     },
-    "distinctionsTitle": "Prix & distinctions",
-    "distinctions": [
-      {
-        "year": "2020",
-        "title": "Lauréate du Prix de l'Innovation Numérique",
-        "org": "DSN · Ambassade des États-Unis"
-      },
-      {
-        "year": "2019",
-        "title": "2ᵉ Prix SMART CODEUSE (AgriTech)",
-        "org": "Société Générale"
-      },
-      {
-        "year": "2018",
-        "title": "Diplôme d'Honneur",
-        "org": "AJP"
-      },
-      {
-        "year": "2017",
-        "title": "1ᵉʳ Prix HACK4WORK 2017",
-        "org": "PNUD · Yekolab"
-      },
-      {
-        "year": "2016",
-        "title": "3ᵉ Prix du Hackathon Santé Hack",
-        "org": ""
-      }
+    "visionTitle": "Ma vision",
+    "vision": "Construire une Afrique où chaque femme, chaque jeune et chaque organisation dispose des compétences, des outils et des opportunités nécessaires pour innover, entreprendre et contribuer durablement au développement économique et social grâce au numérique.",
+    "missionTitle": "Ma mission",
+    "mission": [
+      "Former les talents de demain.",
+      "Accompagner la transformation digitale des organisations.",
+      "Encourager le leadership féminin.",
+      "Promouvoir l'innovation et l'intelligence artificielle.",
+      "Inspirer la jeunesse africaine à devenir actrice du changement."
     ],
     "languagesLabel": "Langues",
     "languages": [
@@ -120,11 +184,23 @@
     "menuWhatsapp": "WhatsApp",
     "menuCall": "Appeler",
     "menuEmail": "Email",
-    "menuLinkedin": "LinkedIn"
+    "menuLinkedin": "LinkedIn",
+    "menuMessage": "Écrire un message"
   },
   "credit": {
     "label": "Conçu par",
     "name": "MB-ROSCA",
     "url": ""
+  },
+  "navQuick": [
+    "À propos",
+    "Mon parcours",
+    "Mes réalisations",
+    "Conférences & Médias"
+  ],
+  "menu": {
+    "open": "Menu",
+    "close": "Fermer",
+    "title": "Menu du portfolio"
   }
 }

@@ -1,0 +1,86 @@
+{
+  "_note": "Textes issus du document « Menu du portfolio » et de la maquette cliente. Photo : remplacez par /images/womancode/cover.jpg (voir README) ; les URLs du site officiel sont des placeholders.",
+  "meta": {
+    "title": "WomanCode — Inclusion numérique des femmes au Congo",
+    "description": "WomanCode, fondée en 2019 et présidée par Do-Justel PIANDA : formations, bootcamps, mentorat et programmes pour les femmes et les jeunes filles dans le numérique."
+  },
+  "back": "← Retour à l'accueil",
+  "eyebrow": "WomanCode",
+  "title": "Le numérique au féminin, de Brazzaville à toute l'Afrique.",
+  "intro": "Une organisation devenue une référence en matière d'inclusion numérique au Congo, qui œuvre pour la promotion des femmes dans les métiers de la technologie, de l'innovation et de l'entrepreneuriat.",
+  "photo": "/images/womancode/logo.jpg",
+  "photoAlt": "Logo WomanCode — Elle change le monde",
+  "figures": [
+    [
+      "2019",
+      "Année de création"
+    ],
+    [
+      "2 500+",
+      "Femmes formées"
+    ],
+    [
+      "5 000+",
+      "Femmes et jeunes sensibilisées"
+    ],
+    [
+      "10+",
+      "Localités couvertes"
+    ]
+  ],
+  "aboutTitle": "Qui est WomanCode ?",
+  "about": [
+    "Fondée en 2019 et présidée par Do-Justel PIANDA, WomanCode promeut le leadership féminin et l'inclusion numérique. L'organisation est devenue une référence nationale en démocratisant les compétences numériques auprès des femmes et des jeunes filles.",
+    "De Brazzaville à Pointe-Noire, Nkayi, Dolisie, Oyo ou Ouesso, ses programmes vont à la rencontre des communautés, avec une ouverture récente vers le Togo et l'ambition de bâtir un réseau africain d'ambassadrices."
+  ],
+  "missionTitle": "Sa mission",
+  "mission": [
+    "Former les femmes et les jeunes filles aux métiers du numérique.",
+    "Encourager le leadership féminin et la prise de parole.",
+    "Promouvoir l'innovation, l'intelligence artificielle et l'entrepreneuriat.",
+    "Accompagner l'insertion et l'employabilité des jeunes."
+  ],
+  "doTitle": "Ce que fait WomanCode",
+  "do": [
+    [
+      "Formations",
+      "Des parcours structurés pour acquérir des compétences numériques recherchées."
+    ],
+    [
+      "Bootcamps",
+      "Des sessions intensives pour passer rapidement de la théorie à la pratique."
+    ],
+    [
+      "Conférences",
+      "Des rencontres pour inspirer, informer et créer des vocations."
+    ],
+    [
+      "Ateliers",
+      "Des travaux pratiques en petits groupes, au plus près des participantes."
+    ],
+    [
+      "Mentorat",
+      "Un accompagnement individuel par des femmes leaders et des expertes."
+    ],
+    [
+      "Sensibilisation",
+      "Des actions de proximité dans les quartiers et les villes du pays."
+    ]
+  ],
+  "domainsTitle": "Domaines de formation",
+  "domains": [
+    "Marketing digital",
+    "Community Management",
+    "Intelligence artificielle",
+    "Graphisme",
+    "Leadership",
+    "Entrepreneuriat"
+  ],
+  "ctaTitle": "Rejoignez le mouvement.",
+  "ctaText": "Participer à un programme, devenir partenaire ou inviter WomanCode : écrivez-nous.",
+  "ctaContact": "Nous contacter",
+  "ctaSite": "Visiter le site de WomanCode",
+  "siteUrl": "https://womancode.example.com",
+  "reason": "Partenariat association",
+  "photoFit": "contain"
+}

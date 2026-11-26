@@ -1,62 +1,83 @@
 {
-  "_note": "Aperçu des 3 univers (chiffres tirés du CV). URLs des sites dédiés = placeholders.",
+  "_note": "Textes du document « Menu du portfolio ». URLs des sites dédiés = placeholders.",
   "eyebrow": "Mes univers",
-  "title": "Trois mondes, une même mission.",
+  "title": "Trois organisations, une même mission.",
   "cta": "Découvrir le site",
   "items": [
     {
       "id": "womancode",
       "name": "WomanCode",
-      "role": "Présidente",
-      "hook": "Former et propulser les femmes dans les métiers du numérique.",
+      "role": "Cofondatrice & Présidente",
+      "hook": "Une organisation devenue une référence en matière d'inclusion numérique au Congo, qui œuvre pour la promotion des femmes dans les métiers de la technologie, de l'innovation et de l'entrepreneuriat.",
       "logo": "/images/universes/womancode.svg",
       "url": "https://womancode.example.com",
+      "tags": [
+        "Formations",
+        "Bootcamps",
+        "Conférences",
+        "Ateliers",
+        "Mentorat",
+        "Sensibilisation"
+      ],
       "stats": [
         {
-          "value": "1 500+",
+          "value": "2 500+",
           "label": "femmes formées"
         },
         {
-          "value": "8",
-          "label": "localités du Congo"
+          "value": "10+",
+          "label": "localités"
         }
-      ]
+      ],
+      "moreHref": "/womancode"
     },
     {
       "id": "lamuka",
       "name": "Lamuka Communication",
-      "role": "CEO",
-      "hook": "Une agence de communication stratégique et digitale, fondée par Do-Justel.",
+      "role": "Fondatrice & CEO",
+      "hook": "Accompagne les entreprises, institutions et organisations dans leur stratégie de communication, leur marketing digital, leur branding, leur visibilité et leur transformation numérique.",
       "logo": "/images/universes/lamuka.svg",
       "url": "https://lamuka.example.com",
+      "tags": [
+        "Communication",
+        "Marketing digital",
+        "Branding",
+        "Visibilité",
+        "Transformation numérique"
+      ],
       "stats": [
         {
           "value": "2018",
           "label": "année de création"
-        },
-        {
-          "value": "8 ans",
-          "label": "d'activité"
         }
-      ]
+      ],
+      "moreHref": "/lamuka"
     },
     {
-      "id": "formations",
-      "name": "Formations",
+      "id": "academie",
+      "name": "Académie Digitale",
       "role": "Formatrice",
-      "hook": "Marketing numérique, community management, design graphique, e-réputation et innovation digitale.",
+      "hook": "Conçoit et anime des formations professionnelles pour développer les compétences numériques et le leadership.",
       "logo": "/images/universes/formations.svg",
-      "url": "https://formations.example.com",
+      "url": "https://academie.example.com",
+      "tags": [
+        "Marketing digital",
+        "Intelligence artificielle",
+        "Community management",
+        "Création de contenu",
+        "Graphisme",
+        "Communication digitale",
+        "Leadership",
+        "Entrepreneuriat"
+      ],
       "stats": [
         {
-          "value": "2020",
-          "label": "enseigne à l'ESGAE"
-        },
-        {
-          "value": "5",
+          "value": "8",
           "label": "domaines de formation"
         }
-      ]
+      ],
+      "moreHref": "/academie"
     }
-  ]
+  ],
+  "more": "En savoir plus"
 }

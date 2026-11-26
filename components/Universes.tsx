@@ -1,29 +1,32 @@
 import Image from "next/image";
+import Link from "next/link";
 import data from "@/data/universes.json";
 import Section from "./Section";
 import ScrollReveal from "./ScrollReveal";
 
 /** Thèmes visuels des 3 panneaux : clair / sombre (contraste central) / chaud. */
 const themes = [
-  { card: "bg-gradient-to-br from-petal to-blush text-plum border-rose-soft/40", role: "text-rose-deep", num: "text-rose-deep", muted: "text-plum/80", rule: "border-plum/10", stat: "text-rose-deep", statLabel: "text-plum/70" },
-  { card: "bg-gradient-to-br from-plum to-[#4A2438] text-blush border-white/10", role: "text-rose-soft", num: "text-blush", muted: "text-blush/80", rule: "border-white/15", stat: "text-gold", statLabel: "text-blush/70" },
-  { card: "bg-gradient-to-br from-[#FFF1D6] to-petal text-plum border-gold/30", role: "text-rose-deep", num: "text-gold", muted: "text-plum/80", rule: "border-plum/10", stat: "text-rose-deep", statLabel: "text-plum/70" },
+  { card: "bg-gradient-to-br from-petal to-blush text-plum border-rose-soft/40", role: "text-rose-deep", num: "text-rose-deep", muted: "text-plum/80", rule: "border-plum/10", stat: "text-rose-deep", statLabel: "text-plum/70", ghost: "border-plum text-plum hover:bg-plum hover:text-blush" },
+  { card: "bg-gradient-to-br from-plum to-[#2e1640] text-blush border-white/10", role: "text-rose-soft", num: "text-blush", muted: "text-blush/80", rule: "border-white/15", stat: "text-gold", statLabel: "text-blush/70", ghost: "border-blush text-blush hover:bg-blush hover:text-plum" },
+  { card: "bg-gradient-to-br from-[#f3e4e6] to-petal text-plum border-gold/30", role: "text-rose-deep", num: "text-gold", muted: "text-plum/80", rule: "border-plum/10", stat: "text-rose-deep", statLabel: "text-plum/70", ghost: "border-plum text-plum hover:bg-plum hover:text-blush" },
 ];
 
 /**
- * Mes univers : 3 panneaux. Desktop : le panneau survolé (ou focalisé) s'élargit via
- * flex-grow, les autres se réduisent — CSS pur, aucun JS. Mobile : cartes empilées.
+ * Mes univers : WomanCode, Lamuka Communication, Académie Digitale. Chaque panneau a une ancre
+ * (#womancode, #lamuka, #academie) utilisée par le menu. Desktop : le panneau survolé (ou focalisé)
+ * s'élargit via flex-grow, CSS pur. Mobile : cartes empilées.
  */
 export default function Universes() {
   return (
     <Section id="univers" eyebrow={data.eyebrow} title={data.title}>
-      <ul className="flex flex-col gap-5 lg:h-[34rem] lg:flex-row">
+      <ul className="flex flex-col gap-5 lg:min-h-[40rem] lg:flex-row">
         {data.items.map((u, i) => {
           const t = themes[i % themes.length];
           return (
             <li
               key={u.id}
-              className="min-w-0 lg:flex-1 lg:transition-[flex-grow] lg:duration-500 lg:ease-out lg:hover:grow-[1.8] lg:focus-within:grow-[1.8]"
+              id={u.id}
+              className="min-w-0 scroll-mt-28 lg:flex-1 lg:transition-[flex-grow] lg:duration-500 lg:ease-out lg:hover:grow-[1.7] lg:focus-within:grow-[1.7]"
             >
               <ScrollReveal delay={i * 0.1} className="h-full">
                 <article
@@ -55,16 +58,24 @@ export default function Universes() {
                         </div>
                       ))}
                     </dl>
-                    <a
-                      href={u.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-primary group w-full shadow-lg shadow-rose-deep/30 sm:w-auto"
-                      aria-label={`${data.cta} ${u.name} (nouvel onglet)`}
-                    >
-                      {data.cta}
-                      <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-                    </a>
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                      {"moreHref" in u && u.moreHref && (
+                        <Link href={u.moreHref} className="btn btn-primary group w-full shadow-lg shadow-rose-deep/30 sm:w-auto" aria-label={`${data.more} sur ${u.name}`}>
+                          {data.more}
+                          <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        </Link>
+                      )}
+                      <a
+                        href={u.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`btn group w-full sm:w-auto ${"moreHref" in u && u.moreHref ? `border-[1.5px] ${t.ghost}` : "btn-primary shadow-lg shadow-rose-deep/30"}`}
+                        aria-label={`${data.cta} ${u.name} (nouvel onglet)`}
+                      >
+                        {data.cta}
+                        <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                      </a>
+                    </div>
                   </div>
                 </article>
               </ScrollReveal>

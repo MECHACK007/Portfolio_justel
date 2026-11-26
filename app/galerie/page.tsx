@@ -22,7 +22,7 @@ export default function GaleriePage() {
         back="← Retour à l'accueil"
       />
       <section aria-label="Galerie" className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28">
-        <MediaGallery photos={data.photos} videos={data.videos} layout="full" />
+        <MediaGallery photos={data.photos} videos={data.videos} categories={data.categories} layout="full" />
         <div className="mt-14 flex justify-center">
           <ReasonLink reason="Collaboration / Communication">Travaillons ensemble</ReasonLink>
         </div>

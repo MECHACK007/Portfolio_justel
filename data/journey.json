@@ -1,8 +1,8 @@
 {
-  "_note": "Étapes tirées du CV de Do-Justel (dates et faits du CV). Ajustez les textes librement.",
-  "eyebrow": "Mon histoire · Parcours",
-  "title": "Une trajectoire, sept étapes, un seul fil : transmettre.",
-  "intro": "Faites défiler pour entrer dans l'histoire. Chaque étape vient à vous.",
+  "_note": "Étapes datées tirées du CV ; textes d'introduction et fonctions tirés du document « Menu du portfolio ».",
+  "eyebrow": "Mon parcours",
+  "title": "Une expertise née à la croisée de la communication, du management, de l'innovation et du numérique.",
+  "intro": "Titulaire d'un Master en Management Public, Do-Justel possède aussi des certifications en leadership (YALI Dakar), mobilisation des ressources, marketing digital, développement web, communication, entrepreneuriat, animation numérique et gestion de projets.",
   "hint": "Défilez pour avancer",
   "items": [
     {
@@ -27,26 +27,50 @@
       "year": "2018",
       "tag": "Entrepreneuriat",
       "title": "Naissance de Lamuka Communication",
-      "text": "Promotrice de l'agence dès 2018. La même année : Master en management public, certificats en marketing digital, stage au PNUD-Congo et Diplôme d'Honneur AJP."
+      "text": "Promotrice de l'agence dès 2018. La même année : Master en management public, certificats en marketing digital, stage au PNUD-Congo et Diplôme d'Honneur AJP.",
+      "roles": [
+        "Promotrice et CEO de Lamuka Communication"
+      ]
     },
     {
       "year": "2019",
       "tag": "Innovation",
       "title": "Consultante en innovation digitale",
-      "text": "Consultante en digital innovation au PNUD-Congo (12 mois), 2ᵉ Prix SMART CODEUSE (AgriTech, Société Générale) et formation en communication et développement communautaire."
+      "text": "Consultante en digital innovation au PNUD-Congo (12 mois), 2ᵉ Prix SMART CODEUSE (AgriTech, Société Générale) et formation en communication et développement communautaire.",
+      "roles": [
+        "Consultante en Innovation Digitale au PNUD Congo"
+      ]
     },
     {
       "year": "2020",
       "tag": "Reconnaissance",
       "title": "Prix de l'Innovation Numérique",
-      "text": "Lauréate du Prix de l'Innovation Numérique (Ambassade des États-Unis), elle devient aussi professeure de marketing digital à l'ESGAE."
+      "text": "Lauréate du Prix de l'Innovation Numérique (Ambassade des États-Unis), elle devient aussi professeure de marketing digital à l'ESGAE.",
+      "roles": [
+        "Professeure de Marketing Digital à l'ESGAE",
+        "Community Manager de MTN Congo"
+      ]
     },
     {
       "year": "Aujourd'hui",
       "tag": "Et la suite",
       "title": "WomanCode, Women Techmakers, leadership",
-      "text": "Co-fondatrice et présidente de WomanCode (1 500+ femmes formées), ambassadrice Google Women Techmakers, formée au leadership au CRL YALI de Dakar en 2024.",
-      "cta": "Travaillons ensemble"
+      "text": "Cofondatrice et Présidente de WomanCode (2 500+ femmes formées), Ambassadrice Google Women Techmakers, formée au leadership au CRL YALI de Dakar en 2024.",
+      "cta": "Travaillons ensemble",
+      "roles": [
+        "Responsable Communication chez KTL Telecom",
+        "Formatrice en marketing digital, communication et innovation"
+      ]
     }
-  ]
+  ],
+  "rolesTitle": "Fonctions occupées",
+  "roles": [
+    "Professeure de Marketing Digital à l'ESGAE",
+    "Consultante en Innovation Digitale au PNUD Congo",
+    "Community Manager de MTN Congo",
+    "Responsable Communication chez KTL Telecom",
+    "Promotrice et CEO de Lamuka Communication",
+    "Formatrice en marketing digital, communication et innovation"
+  ],
+  "outro": "Ces expériences lui permettent aujourd'hui d'accompagner aussi bien les institutions publiques que les entreprises privées, les organisations internationales, les associations et les entrepreneurs."
 }

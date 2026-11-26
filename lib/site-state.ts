@@ -1,14 +1,18 @@
 /**
- * Petit état partagé hors React : "le site est prêt" (preloader terminé ou déjà vu)
+ * Petit état partagé hors React : "le site est prêt" (preloader terminé)
  * et ouverture du menu de contact. Évite un context + des re-rendus inutiles.
  */
 
-export const SEEN_KEY = "djp:preloader-seen";
+/**
+ * Script inline placé juste après le preloader : met les animations d'ouverture en pause jusqu'à la
+ * première image réellement affichée (double requestAnimationFrame), puis les lance. Sans cela, sur un
+ * appareil lent, la chronologie CSS démarre au calcul des styles et peut être déjà finie au 1er affichage.
+ * Sans JavaScript : aucune pause, les animations démarrent normalement.
+ */
+export const preloaderGate = `(function(){var d=document.documentElement;d.classList.add("pre-wait");requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove("pre-wait");window.__preStart=performance.now()})})})();`;
+
 const READY_EVENT = "site-ready";
 const CONTACT_EVENT = "contact:open";
-
-/** Script inline exécuté avant l'hydratation : masque le preloader s'il a déjà été vu. */
-export const earlyScript = `try{if(sessionStorage.getItem("${SEEN_KEY}")){var d=document.documentElement;d.dataset.seen="1";d.dataset.ready="1"}}catch(e){}`;
 
 export function markReady() {
   document.documentElement.dataset.ready = "1";
