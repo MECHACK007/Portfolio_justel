@@ -3,18 +3,17 @@
 import { useEffect, useRef } from "react";
 import { SEEN_KEY, markReady } from "@/lib/site-state";
 
-const COUNT_MS = 1200; // compteur 0 → 100 %
-const CURTAIN_MS = 600; // sortie en rideau (total ≈ 1,8 s, jamais plus de 2 s)
+// Doit rester synchronisé avec les durées CSS (.preloader dans globals.css)
+const TOTAL_MS = 1300;
 
 /**
- * Preloader : monogramme + compteur + barre fine, puis rideau qui monte.
- * Une seule fois par session. Tout est piloté via refs (pas de re-rendu par frame)
- * et seuls transform/opacity sont animés.
+ * Preloader : logo + compteur + barre fine, puis rideau qui monte.
+ * Toute l'animation est en CSS (démarre au premier affichage, sans attendre
+ * l'hydratation React) : compteur 0→100 %, barre, rideau.
+ * Le JS sert seulement à mémoriser « déjà vu » (sessionStorage) et à retirer l'élément.
  */
 export default function Preloader({ logo }: { logo: React.ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const counterRef = useRef<HTMLSpanElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = rootRef.current!;
@@ -24,44 +23,21 @@ export default function Preloader({ logo }: { logo: React.ReactNode }) {
       seen = sessionStorage.getItem(SEEN_KEY) === "1";
     } catch {}
 
-    const hide = () => {
-      root.style.display = "none";
-    };
-
-    // Déjà vu ou mouvement réduit : on passe directement
     if (seen || reduced) {
-      hide();
+      root.style.display = "none";
       markReady();
       return;
     }
 
-    let raf = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / COUNT_MS);
-      const eased = 1 - Math.pow(1 - p, 2); // easeOutQuad
-      counterRef.current!.textContent = `${Math.round(eased * 100)}`;
-      barRef.current!.style.transform = `scaleX(${eased})`;
-      if (p < 1) {
-        raf = requestAnimationFrame(tick);
-        return;
-      }
-      try {
-        sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {}
-      // Rideau vers le haut ; le hero démarre au même moment
-      root.style.transform = "translateY(-100%)";
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {}
+    // performance.now() = temps écoulé depuis le début de la navigation
+    const timer = setTimeout(() => {
+      root.style.display = "none";
       markReady();
-      timer = setTimeout(hide, CURTAIN_MS + 50);
-    };
-    raf = requestAnimationFrame(tick);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(timer);
-    };
+    }, Math.max(0, TOTAL_MS - performance.now()));
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -70,20 +46,13 @@ export default function Preloader({ logo }: { logo: React.ReactNode }) {
       ref={rootRef}
       role="status"
       aria-label="Chargement du site"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-petal text-plum"
-      style={{
-        transition: `transform ${CURTAIN_MS}ms cubic-bezier(0.76, 0, 0.24, 1)`,
-        willChange: "transform",
-      }}
+      className="preloader fixed inset-0 z-[100] flex flex-col items-center justify-center bg-petal text-plum"
     >
-      {/* Logo (composant serveur passé en prop) : fondu + léger zoom */}
       <div className="logo-intro">{logo}</div>
       <div className="mt-8 h-px w-40 overflow-hidden bg-plum/15 sm:w-56">
-        <div ref={barRef} className="h-full origin-left bg-rose-deep" style={{ transform: "scaleX(0)" }} />
+        <div className="pre-bar h-full origin-left bg-rose-deep" />
       </div>
-      <p className="mt-4 text-sm tabular-nums tracking-widest" aria-hidden="true">
-        <span ref={counterRef}>0</span> %
-      </p>
+      <p className="pre-count mt-4 text-sm tabular-nums tracking-widest" aria-hidden="true" />
     </div>
   );
 }

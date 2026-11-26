@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 
 /**
  * Titres qui défilent en alternance. Les lecteurs d'écran reçoivent la liste complète
@@ -25,7 +25,7 @@ export default function RotatingTitles({ titles, className }: { titles: string[]
       ) : (
         <span aria-hidden="true" className="relative block h-[2.6em] overflow-hidden sm:h-[1.5em]">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.span
+            <m.span
               key={index}
               className="absolute inset-x-0 top-0 block"
               initial={{ opacity: 0, y: 16 }}
@@ -34,7 +34,7 @@ export default function RotatingTitles({ titles, className }: { titles: string[]
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
               {titles[index]}
-            </motion.span>
+            </m.span>
           </AnimatePresence>
         </span>
       )}

@@ -1,13 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 /** Texte révélé mot par mot au scroll (opacity + translateY). */
 export default function WordReveal({ text, className }: { text: string; className?: string }) {
   const reduced = useReducedMotion();
   const words = text.split(" ");
   return (
-    <motion.p
+    <m.p
       className={className}
       initial={reduced ? "show" : "hidden"}
       whileInView="show"
@@ -15,7 +15,7 @@ export default function WordReveal({ text, className }: { text: string; classNam
       transition={{ staggerChildren: 0.06 }}
     >
       {words.map((w, i) => (
-        <motion.span
+        <m.span
           key={i}
           className="inline-block"
           variants={{ hidden: { opacity: 0.12, y: 10 }, show: { opacity: 1, y: 0 } }}
@@ -23,8 +23,8 @@ export default function WordReveal({ text, className }: { text: string; classNam
         >
           {w}
           {i < words.length - 1 ? " " : ""}
-        </motion.span>
+        </m.span>
       ))}
-    </motion.p>
+    </m.p>
   );
 }

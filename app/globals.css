@@ -146,7 +146,7 @@ html[data-seen="1"] #preloader {
   }
 }
 .logo-intro {
-  animation: logo-intro 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: logo-intro 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Bandeau défilant (transform uniquement) */
@@ -181,5 +181,89 @@ html[data-seen="1"] #preloader {
   }
   .country-lit {
     opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Preloader + apparition du hero : 100 % CSS, démarre au premier affichage
+ * (aucune attente du JavaScript). Chronologie : compteur 0,8 s, puis
+ * rideau 0,45 s (fin ≈ 1,25 s). Le hero démarre quand le rideau monte (--base).
+ * ------------------------------------------------------------------ */
+:root {
+  --base: 0.8s;
+}
+html[data-seen="1"] {
+  --base: 0s;
+}
+
+@property --pct {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+@keyframes pre-count {
+  to {
+    --pct: 100;
+  }
+}
+@keyframes pre-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pre-curtain {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+.preloader {
+  animation: pre-curtain 0.45s cubic-bezier(0.76, 0, 0.24, 1) 0.8s both;
+}
+.pre-bar {
+  transform: scaleX(0);
+  animation: pre-bar 0.8s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+.pre-count {
+  counter-reset: pct var(--pct);
+  animation: pre-count 0.8s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+.pre-count::after {
+  content: counter(pct) " %";
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes word-up {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+.reveal {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--base) + var(--d, 0s)) both;
+}
+.word {
+  display: inline-block;
+  animation: word-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--base) + var(--d, 0s)) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none;
+  }
+  .reveal,
+  .word {
+    animation: none;
   }
 }

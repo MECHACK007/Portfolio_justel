@@ -9,6 +9,7 @@ import LenisProvider from "@/components/LenisProvider";
 import Navbar from "@/components/Navbar";
 import FloatingContact from "@/components/FloatingContact";
 import Footer from "@/components/Footer";
+import MotionProvider from "@/components/MotionProvider";
 
 // Polices auto-hébergées par next/font (aucune requête externe)
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap" });
@@ -43,10 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Preloader logo={<Logo size="lg" />} />
         <LenisProvider />
+        <MotionProvider>
         <Navbar logo={<Logo size="sm" />} />
         {children}
         <Footer />
         <FloatingContact />
+        </MotionProvider>
       </body>
     </html>
   );

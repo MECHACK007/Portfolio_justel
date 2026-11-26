@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { profile, links } from "@/lib/profile";
 import { onContactOpen } from "@/lib/site-state";
 
@@ -50,7 +50,7 @@ export default function FloatingContact() {
     <div ref={wrapRef} className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8">
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <m.ul
             id="contact-menu"
             aria-label="Moyens de contact"
             className="flex w-60 flex-col gap-1 rounded-3xl border border-rose-soft/40 bg-blush p-2 shadow-xl shadow-rose-deep/10"
@@ -87,7 +87,7 @@ export default function FloatingContact() {
                 </a>
               </li>
             ))}
-          </motion.ul>
+          </m.ul>
         )}
       </AnimatePresence>
 
