@@ -1,0 +1,47 @@
+{
+  "_note": "Contenu éditable. Les textes d'exemple sont à remplacer.",
+  "name": "Do-Justel PIANDA",
+  "location": "Brazzaville, Congo",
+  "titles": [
+    "Présidente WomanCode",
+    "CEO Lamuka Communication",
+    "Ambassadrice Google Women Techmakers",
+    "Conférencière Internationale",
+    "Formatrice"
+  ],
+  "quote": "Le numérique n'a de valeur que lorsqu'il crée des opportunités et transforme des vies.",
+  "tagline": "Technologie, communication et transmission au service des femmes et de la jeunesse africaine.",
+  "nav": [
+    { "label": "À propos", "href": "#apropos" },
+    { "label": "Univers", "href": "#univers" },
+    { "label": "Conférences", "href": "#conferences" },
+    { "label": "Impact", "href": "#impact" },
+    { "label": "Contact", "href": "#contact" }
+  ],
+  "hero": {
+    "primaryCta": "Me contacter",
+    "secondaryCta": "Découvrir mon parcours",
+    "secondaryHref": "#apropos",
+    "photo": "/images/portrait-placeholder.svg",
+    "photoAlt": "Portrait de Do-Justel PIANDA"
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Une conviction : le numérique doit servir les gens.",
+    "paragraphs": [
+      "Née et installée à Brazzaville, Do-Justel a fait de la technologie un outil d'émancipation. (Texte d'exemple — à remplacer par votre récit.)",
+      "À la tête de WomanCode et de Lamuka Communication, elle accompagne des femmes, des jeunes et des organisations pour transformer une idée en opportunité concrète. (Texte d'exemple.)",
+      "Sur scène comme en salle de formation, elle partage une même énergie : rendre le savoir accessible et donner envie d'agir. (Texte d'exemple.)"
+    ],
+    "photo": "/images/portrait-placeholder.svg",
+    "photoAlt": "Do-Justel PIANDA en conférence"
+  },
+  "ui": {
+    "navCta": "Contacter",
+    "floatingLabel": "Contacter",
+    "menuWhatsapp": "WhatsApp",
+    "menuCall": "Appeler",
+    "menuEmail": "Email",
+    "menuLinkedin": "LinkedIn"
+  }
+}

@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Tailwind v4 : la configuration se fait en CSS via @theme (équivalent de tailwind.config).
+ * Palette rose pâle + polices reliées aux variables next/font.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-blush: #fff5f7; /* fond principal */
+  --color-petal: #fadadd; /* rose pâle secondaire */
+  --color-rose-soft: #f4a9b8; /* rose moyen */
+  --color-rose-deep: #d6336c; /* accent (grands textes, boutons) */
+  --color-plum: #2b1b24; /* texte */
+  --color-gold: #c9a24d; /* détails, très rarement */
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Variables demandées, exposées globalement */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-blush);
+  color: var(--color-plum);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--color-blush);
+  color: var(--color-plum);
+  overflow-x: hidden;
+}
+
+/* Focus clavier toujours visible */
+:focus-visible {
+  outline: 2px solid var(--color-rose-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Lenis : réglages recommandés */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Preloader déjà vu pendant la session : masqué avant même l'hydratation */
+html[data-seen="1"] #preloader {
+  display: none;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease;
+    cursor: pointer;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  /* Texte blanc sur #D6336C : contraste ≈ 4.6:1 */
+  .btn-primary {
+    background: var(--color-rose-deep);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #bf2b5f;
+  }
+  .btn-ghost {
+    border: 1.5px solid var(--color-plum);
+    color: var(--color-plum);
+  }
+  .btn-ghost:hover {
+    background: var(--color-plum);
+    color: var(--color-blush);
+  }
+}
+
+/* Pulsation du bouton flottant (transform + opacity uniquement) */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-rose-deep);
+  z-index: -1;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* Respect de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pulse-ring::before {
+    display: none;
+  }
+}
+
+/* Logo du preloader : fondu + léger zoom (opacity + transform) */
+@keyframes logo-intro {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.logo-intro {
+  animation: logo-intro 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Bandeau défilant (transform uniquement) */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Carte du monde : pays qui s'illuminent quand la carte entre à l'écran */
+.country-lit {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+[data-inview="true"] .country-lit {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .country-lit {
+    opacity: 1;
+  }
 }

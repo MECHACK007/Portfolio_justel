@@ -1,0 +1,11 @@
+{
+  "_note": "Texte d'exemple — à remplacer.",
+  "eyebrow": "Impact & engagement",
+  "title": "S'engager, c'est agir au quotidien.",
+  "items": [
+    { "title": "Activisme pour l'égalité", "text": "Plaidoyer pour l'accès des femmes et des filles aux opportunités numériques.", "tag": "Activisme" },
+    { "title": "Mentorat de jeunes talents", "text": "Accompagnement de jeunes femmes dans leur parcours académique et professionnel.", "tag": "Mentorat" },
+    { "title": "Association partenaire (exemple)", "text": "Soutien d'actions locales : éducation, santé, entrepreneuriat.", "tag": "Associations" },
+    { "title": "Communautés tech", "text": "Animation de rencontres et de hackathons pour fédérer la communauté.", "tag": "Communauté" }
+  ]
+}

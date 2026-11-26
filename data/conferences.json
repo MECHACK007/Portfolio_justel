@@ -1,0 +1,53 @@
+{
+  "_note": "Données d'exemple — événements, villes, chiffres et logos à remplacer. Codes pays = ISO 3166-1 alpha-2 (la carte les illumine).",
+  "eyebrow": "Conférences internationales",
+  "title": "Une voix qui voyage.",
+  "intro": "Des scènes d'Afrique et d'ailleurs, un même message : le numérique au service de l'humain.",
+  "stats": [
+    { "value": 60, "suffix": "+", "label": "Conférences" },
+    { "value": 15, "suffix": "", "label": "Pays" },
+    { "value": 20000, "suffix": "+", "label": "Personnes touchées" }
+  ],
+  "countries": [
+    { "code": "CG", "name": "Congo" },
+    { "code": "FR", "name": "France" },
+    { "code": "RW", "name": "Rwanda" },
+    { "code": "KE", "name": "Kenya" },
+    { "code": "SN", "name": "Sénégal" },
+    { "code": "MA", "name": "Maroc" },
+    { "code": "CI", "name": "Côte d'Ivoire" },
+    { "code": "NG", "name": "Nigéria" },
+    { "code": "GA", "name": "Gabon" },
+    { "code": "CM", "name": "Cameroun" },
+    { "code": "BE", "name": "Belgique" },
+    { "code": "US", "name": "États-Unis" }
+  ],
+  "eventsTitle": "Quelques scènes",
+  "events": [
+    { "year": "2025", "name": "Forum Africain du Numérique", "city": "Kigali", "country": "Rwanda", "theme": "L'IA au service des femmes entrepreneures", "role": "Keynote" },
+    { "year": "2024", "name": "Sommet Tech & Impact", "city": "Paris", "country": "France", "theme": "Tech inclusive : former la prochaine génération", "role": "Conférencière" },
+    { "year": "2024", "name": "Women in Tech Summit", "city": "Nairobi", "country": "Kenya", "theme": "Leadership féminin et innovation", "role": "Panéliste" },
+    { "year": "2023", "name": "Digital Africa Days", "city": "Dakar", "country": "Sénégal", "theme": "Communication digitale et souveraineté", "role": "Intervenante" },
+    { "year": "2023", "name": "Rencontres Jeunesse & Numérique", "city": "Brazzaville", "country": "Congo", "theme": "Compétences numériques pour l'emploi", "role": "Keynote" },
+    { "year": "2022", "name": "Women Techmakers Africa", "city": "Casablanca", "country": "Maroc", "theme": "Communautés tech et mentorat", "role": "Ambassadrice invitée" }
+  ],
+  "themesTitle": "Thèmes de conférence",
+  "themes": [
+    { "title": "Femmes & numérique", "text": "Ouvrir les portes de la tech aux femmes et aux filles." },
+    { "title": "Leadership féminin", "text": "Oser, diriger, inspirer : bâtir une carrière à son image." },
+    { "title": "Communication & marque", "text": "Raconter une histoire qui marque et fédère." },
+    { "title": "Jeunesse & emploi", "text": "Des compétences numériques pour entreprendre et travailler." },
+    { "title": "IA & avenir du travail", "text": "Comprendre l'intelligence artificielle pour mieux la saisir." },
+    { "title": "Communautés tech", "text": "Créer et animer des réseaux qui durent." }
+  ],
+  "logos": [
+    { "name": "Forum Africain du Numérique" },
+    { "name": "Tech & Impact" },
+    { "name": "Women in Tech" },
+    { "name": "Digital Africa Days" },
+    { "name": "Women Techmakers" },
+    { "name": "Jeunesse & Numérique" }
+  ],
+  "invite": { "label": "Inviter Do-Justel à votre événement", "reason": "Invitation conférence" },
+  "mediaKit": { "label": "Télécharger le kit média (PDF)", "href": "/kit-media.pdf" }
+}

@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio de Do-Justel PIANDA
 
-## Getting Started
+Next.js (App Router, TypeScript) · Tailwind CSS v4 · Framer Motion · Lenis · Nodemailer · Zod.
+Pages générées statiquement ; seule route dynamique : `POST /api/contact` (runtime Node.js, SMTP).
+Aucune dépendance propre à Vercel : le même code tourne sur Vercel et sur un serveur Node.js (Hostinger).
 
-First, run the development server:
+## Lancer le projet
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local     # puis renseigner le SMTP (voir plus bas)
+npm run dev                    # http://localhost:3000
+npm run build && npm start     # test de production
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Modifier le contenu
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Tout est dans [data/](data/) (aucun code à toucher) : `profile.json` (identité, titres, citation, à propos, navigation),
+`links.json` (téléphone, WhatsApp, email, LinkedIn, Facebook), `stats.json`, `universes.json` (URLs des 3 sites dédiés),
+`techmakers.json`, `conferences.json` (chiffres, pays, événements, thèmes, bandeau, kit média), `impact.json`,
+`testimonials.json`, `gallery.json`. Les données actuelles sont **des exemples à remplacer** (clé `_note`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Pays illuminés sur la carte** : codes ISO alpha-2 dans `conferences.json` → `countries` (ex. `"CG"`, `"FR"`).
+- **Photos** : déposer les fichiers dans `public/images/` et mettre à jour les chemins (et `w`/`h` pour la galerie).
+- **Kit média** : remplacer `public/kit-media.pdf`.
+- **Couleurs / polices** : bloc `@theme` de [app/globals.css](app/globals.css) (Tailwind v4 se configure en CSS).
+- **URL du site** (SEO, sitemap, Open Graph) : variable `NEXT_PUBLIC_SITE_URL`.
 
-## Learn More
+## Remplacer le logo
 
-To learn more about Next.js, take a look at the following resources:
+Le composant `<Logo />` (preloader, navbar, footer, favicon, image Open Graph) affiche « DJP » tant qu'aucun fichier n'existe.
+Déposez simplement **`public/logo.svg`** (ou `logo.png`) et relancez le build : rien d'autre à modifier.
+Optionnel : `public/logo-light.svg|png` pour les fonds foncés (footer) ; sans lui, le logo est automatiquement passé en blanc.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Configurer le SMTP (gratuit puis payant)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Le formulaire envoie via SMTP ; le fournisseur ne dépend **que** de variables d'environnement :
+`SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, MAIL_FROM, MAIL_TO` (+ `SEND_AUTOREPLY=true|false`).
 
-## Deploy on Vercel
+1. Au départ : créer un compte **Brevo** gratuit (≈ 300 emails/jour), générer une clé SMTP, valider l'expéditeur.
+2. Copier `.env.example` vers `.env.local` (local) ou saisir ces variables chez l'hébergeur.
+3. Plus tard (offre payante ou autre fournisseur) : changer uniquement les valeurs. `.env.example` donne les équivalents
+   pour Gmail (mot de passe d'application), Resend et le SMTP d'une adresse pro Hostinger.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Anti-spam : champ honeypot + 5 envois max. par IP / 10 min (en mémoire, suffisant pour une instance unique).
+Ne commitez jamais `.env*` (déjà ignoré, sauf `.env.example`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Déployer sur Vercel
+
+1. Pousser le projet sur GitHub.
+2. vercel.com → « Add New… → Project » → importer le dépôt (Next.js détecté, réglages par défaut).
+3. Settings → Environment Variables : ajouter `NEXT_PUBLIC_SITE_URL` et toutes les variables SMTP de `.env.example`.
+4. Deploy. Après chaque modification des variables, redéployer.
+
+## Migrer vers Hostinger (Node.js)
+
+Le projet utilise `output: "standalone"` : le build produit un serveur autonome dans `.next/standalone`.
+
+1. hPanel → Sites web → Ajouter un site → **Application web Node.js** (Node 20+), importer le dépôt GitHub (ou un ZIP).
+2. Dans les réglages de l'application : commande de build `npm run build`, commande de démarrage `npm start`
+   (fichier d'entrée alternatif : `.next/standalone/server.js`).
+3. Ajouter les **variables d'environnement** (celles de `.env.example`) dans le panneau Hostinger, puis relancer le build.
+4. Si vous démarrez directement `.next/standalone/server.js`, copier d'abord les ressources statiques :
+   ```bash
+   cp -r .next/static .next/standalone/.next/static
+   cp -r public .next/standalone/public
+   PORT=3000 HOSTNAME=0.0.0.0 node .next/standalone/server.js
+   ```
+5. Pointer le domaine vers l'application et activer le SSL. Pour l'email pro, utiliser le SMTP Hostinger (voir `.env.example`).

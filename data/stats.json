@@ -1,0 +1,10 @@
+{
+  "_note": "Chiffres d'exemple — à remplacer.",
+  "title": "Quelques chiffres",
+  "items": [
+    { "value": 5000, "suffix": "+", "label": "Femmes formées" },
+    { "value": 60, "suffix": "+", "label": "Conférences" },
+    { "value": 15, "suffix": "", "label": "Pays" },
+    { "value": 10, "suffix": " ans", "label": "d'expérience" }
+  ]
+}

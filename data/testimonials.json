@@ -1,0 +1,11 @@
+{
+  "_note": "Témoignages d'exemple — à remplacer par de vrais témoignages.",
+  "eyebrow": "Témoignages",
+  "title": "Ils en parlent.",
+  "items": [
+    { "quote": "Une intervention inspirante, à la fois profonde et très concrète. La salle est repartie motivée.", "name": "Nom Prénom", "role": "Organisateur·rice d'événement" },
+    { "quote": "Grâce à la formation, j'ai lancé mon activité en ligne en quelques semaines.", "name": "Nom Prénom", "role": "Apprenante WomanCode" },
+    { "quote": "Un sens de la communication rare et un vrai leadership. Un plaisir de collaborer.", "name": "Nom Prénom", "role": "Partenaire" },
+    { "quote": "Elle a su parler à toutes les générations avec simplicité et justesse.", "name": "Nom Prénom", "role": "Directrice d'association" }
+  ]
+}
