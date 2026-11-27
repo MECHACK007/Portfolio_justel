@@ -22,7 +22,7 @@ export default function Icon() {
       >
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logoDataUrl(logo)} alt="" width={42} height={52} style={{ objectFit: "contain" }} />
+          <img src={logoDataUrl(logo)} alt="" width={46} height={57} style={{ objectFit: "contain" }} />
         ) : (
           <span style={{ color: "#C8176F", fontSize: 24, fontWeight: 700, letterSpacing: 1 }}>DJP</span>
         )}
