@@ -6,9 +6,9 @@ import ScrollReveal from "./ScrollReveal";
 
 /** Thèmes visuels des 3 panneaux : clair / sombre (contraste central) / chaud. */
 const themes = [
-  { card: "bg-gradient-to-br from-petal to-blush text-plum border-rose-soft/40", role: "text-rose-deep", num: "text-rose-deep", muted: "text-plum/80", rule: "border-plum/10", stat: "text-rose-deep", statLabel: "text-plum/70", ghost: "border-plum text-plum hover:bg-plum hover:text-blush" },
-  { card: "bg-gradient-to-br from-plum to-[#2e1640] text-blush border-white/10", role: "text-rose-soft", num: "text-blush", muted: "text-blush/80", rule: "border-white/15", stat: "text-gold", statLabel: "text-blush/70", ghost: "border-blush text-blush hover:bg-blush hover:text-plum" },
-  { card: "bg-gradient-to-br from-[#f3e4e6] to-petal text-plum border-gold/30", role: "text-rose-deep", num: "text-gold", muted: "text-plum/80", rule: "border-plum/10", stat: "text-rose-deep", statLabel: "text-plum/70", ghost: "border-plum text-plum hover:bg-plum hover:text-blush" },
+  { card: "bg-white text-plum border-transparent", role: "text-rose-deep", num: "text-rose-deep", muted: "text-plum/75", rule: "border-plum/10", stat: "text-rose-deep", statLabel: "text-plum/65", ghost: "border-plum text-plum hover:bg-plum hover:text-blush" },
+  { card: "bg-plum text-blush border-transparent", role: "text-gold", num: "text-blush", muted: "text-blush/80", rule: "border-white/15", stat: "text-gold", statLabel: "text-blush/70", ghost: "border-blush text-blush hover:bg-blush hover:text-plum" },
+  { card: "bg-white text-plum border-transparent", role: "text-rose-deep", num: "text-rose-deep", muted: "text-plum/75", rule: "border-plum/10", stat: "text-rose-deep", statLabel: "text-plum/65", ghost: "border-plum text-plum hover:bg-plum hover:text-blush" },
 ];
 
 /**
@@ -30,12 +30,12 @@ export default function Universes() {
             >
               <ScrollReveal delay={i * 0.1} className="h-full">
                 <article
-                  className={`relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-[2rem] border p-7 shadow-xl shadow-rose-deep/10 sm:p-9 ${t.card}`}
+                  className={`relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-[2rem] border p-7 shadow-[0_18px_50px_-18px_rgba(27,21,32,0.25)] sm:p-9 ${t.card}`}
                 >
                   {/* Numéro en filigrane */}
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -right-3 -top-8 font-display text-[10rem] font-semibold leading-none opacity-[0.09] ${t.num}`}
+                    className={`pointer-events-none absolute -right-3 -top-8 font-display text-[10rem] font-semibold leading-none opacity-[0.07] ${t.num}`}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -60,7 +60,7 @@ export default function Universes() {
                     </dl>
                     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                       {"moreHref" in u && u.moreHref && (
-                        <Link href={u.moreHref} className="btn btn-primary group w-full shadow-lg shadow-rose-deep/30 sm:w-auto" aria-label={`${data.more} sur ${u.name}`}>
+                        <Link href={u.moreHref} className="btn btn-primary group w-full sm:w-auto" aria-label={`${data.more} sur ${u.name}`}>
                           {data.more}
                           <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                         </Link>
@@ -69,7 +69,7 @@ export default function Universes() {
                         href={u.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`btn group w-full sm:w-auto ${"moreHref" in u && u.moreHref ? `border-[1.5px] ${t.ghost}` : "btn-primary shadow-lg shadow-rose-deep/30"}`}
+                        className={`btn group w-full sm:w-auto ${"moreHref" in u && u.moreHref ? `border-[1.5px] ${t.ghost}` : "btn-primary"}`}
                         aria-label={`${data.cta} ${u.name} (nouvel onglet)`}
                       >
                         {data.cta}

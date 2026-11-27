@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og";
-import { findLogo, logoDataUrl } from "@/lib/logo";
+import { findLogoMark, logoDataUrl } from "@/lib/logo";
 
-// Favicon généré au build : logo si /public/logo.* existe, sinon « DJP » sur fond rose
+// Favicon généré au build : symbole du logo si /public/logo-mark.png existe, sinon « DJP »
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
 export default function Icon() {
-  const logo = findLogo();
+  const logo = findLogoMark();
   return new ImageResponse(
     (
       <div
@@ -16,15 +16,15 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#FADADD",
+          background: "#ffffff",
           borderRadius: 14,
         }}
       >
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logoDataUrl(logo)} alt="" width={50} height={50} style={{ objectFit: "contain" }} />
+          <img src={logoDataUrl(logo)} alt="" width={42} height={52} style={{ objectFit: "contain" }} />
         ) : (
-          <span style={{ color: "#D6336C", fontSize: 24, fontWeight: 700, letterSpacing: 1 }}>DJP</span>
+          <span style={{ color: "#C8176F", fontSize: 24, fontWeight: 700, letterSpacing: 1 }}>DJP</span>
         )}
       </div>
     ),

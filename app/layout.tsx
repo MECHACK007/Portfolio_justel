@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Manrope } from "next/font/google";
+import { Jost, Caveat } from "next/font/google";
 import "./globals.css";
 import { profile, siteUrl } from "@/lib/profile";
 import Logo from "@/components/Logo";
@@ -13,8 +13,8 @@ import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 
 // Polices auto-hébergées par next/font (aucune requête externe)
-const fraunces = Bricolage_Grotesque({ variable: "--font-fraunces", subsets: ["latin"], display: "swap", weight: ["600","700","800"] });
-const jakarta = Manrope({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
+const jost = Jost({ variable: "--font-jost", subsets: ["latin"], display: "swap", weight: ["400", "500", "600", "700", "800"] });
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], display: "swap", weight: ["500", "700"] });
 
 const title = `${profile.name} — ${profile.titles[0]} · ${profile.titles[1]}`;
 const description = `${profile.name} : ${profile.titles.join(", ")}. Basée à ${profile.location}.`;
@@ -28,11 +28,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#efe9ec", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f1ede5", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${fraunces.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${jost.variable} ${caveat.variable}`} suppressHydrationWarning>
       <body className="min-h-svh antialiased">
         <a
           href="#main"
@@ -40,12 +40,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Aller au contenu
         </a>
-        <Preloader logo={<Logo size="lg" tone="light" />} name={profile.name} subtitle="Leader du numérique · Entrepreneure sociale" />
+        <Preloader logo={<Logo size="xl" />} name={profile.name} subtitle="Leader du numérique · Entrepreneure sociale" />
         <script dangerouslySetInnerHTML={{ __html: preloaderGate }} />
         <RouteProgress />
         <LenisProvider />
         <MotionProvider>
-        <Navbar logo={<Logo size="sm" />} />
+        <Navbar logo={<Logo size="md" />} />
         {children}
         <Footer />
         <FloatingContact />

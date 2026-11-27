@@ -1,39 +1,42 @@
 import Image from "next/image";
-import { findLogo, findLogoLight } from "@/lib/logo";
+import { findLogo, findLogoMark } from "@/lib/logo";
 import { profile } from "@/lib/profile";
 
 type Props = {
-  /** Hauteur du logo : sm 28 px · md 40 px · lg 72 px */
-  size?: "sm" | "md" | "lg";
-  /** "dark" = logo foncé pour fonds clairs ; "light" = logo clair pour fonds foncés */
+  /** Hauteur du logo : sm 28 px · md 40 px · lg 72 px · xl 88 px */
+  size?: "sm" | "md" | "lg" | "xl";
+  /** "mark" = symbole seul (petites tailles) ; "full" = logo complet avec le nom et la signature */
+  variant?: "mark" | "full";
+  /** "light" = texte clair pour le repli « DJP » sur fond sombre (le vrai logo est en couleurs) */
   tone?: "dark" | "light";
   className?: string;
 };
 
-const HEIGHT = { sm: 28, md: 40, lg: 72 } as const;
+const HEIGHT = { sm: 28, md: 40, lg: 72, xl: 88 } as const;
+// Rapports largeur / hauteur des fichiers fournis (logo-mark.png 566×704, logo.png 1062×1045)
+const RATIO = { mark: 0.804, full: 1.016 } as const;
 
 /**
- * Composant unique pour le logo (preloader, navbar, footer…).
- * Lit /public/logo.svg ou /public/logo.png ; /public/logo-light.* est utilisé
- * sur fonds foncés s'il existe. Sans fichier : placeholder texte « DJP ».
- * Composant serveur : la détection du fichier se fait au build.
+ * Composant unique pour le logo (chargement, barre de navigation, pied de page…).
+ * Lit /public/logo-mark.png (symbole) et /public/logo.png (logo complet), à fond transparent.
+ * Le logo est en couleurs : sur fond sombre, placez-le sur une pastille claire.
+ * Sans fichier : repli texte « DJP ». Composant serveur : détection au build.
  */
-export default function Logo({ size = "md", tone = "dark", className = "" }: Props) {
+export default function Logo({ size = "md", variant = "mark", tone = "dark", className = "" }: Props) {
   const h = HEIGHT[size];
-  const file = (tone === "light" && findLogoLight()) || findLogo();
+  const file = (variant === "mark" && findLogoMark()) || findLogo();
 
   if (file) {
-    // Fond foncé sans variante claire : on inverse en blanc avec un filtre CSS
-    const invert = tone === "light" && !findLogoLight();
+    const ratio = file === findLogoMark() ? RATIO.mark : RATIO.full;
     return (
       <Image
         src={file.publicPath}
         alt={profile.name}
-        width={h * 4}
+        width={Math.round(h * ratio)}
         height={h}
-        priority={size !== "lg" ? false : true}
+        priority={variant === "mark" && size === "xl"}
         style={{ height: h, width: "auto" }}
-        className={`object-contain ${invert ? "brightness-0 invert" : ""} ${className}`}
+        className={`object-contain ${className}`}
       />
     );
   }
@@ -42,12 +45,10 @@ export default function Logo({ size = "md", tone = "dark", className = "" }: Pro
     <span
       role="img"
       aria-label={profile.name}
-      className={`inline-block font-display font-semibold leading-none tracking-[0.18em] ${
-        tone === "light" ? "text-blush" : "text-plum"
-      } ${className}`}
+      className={`inline-block font-display font-extrabold leading-none tracking-[0.18em] ${tone === "light" ? "text-blush" : "text-plum"} ${className}`}
       style={{ fontSize: h * 0.62 }}
     >
-      DJP
+      DJP<span className="text-rose-deep">.</span>
     </span>
   );
 }

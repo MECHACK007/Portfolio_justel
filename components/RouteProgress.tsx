@@ -58,7 +58,7 @@ export default function RouteProgress() {
       <div
         ref={bar}
         data-route-bar
-        className="h-full origin-left bg-gradient-to-r from-[#ff2e8b] to-[#ff7a4d] opacity-0 shadow-[0_0_12px_rgba(255,46,139,0.6)]"
+        className="h-full origin-left bg-rose-deep opacity-0 shadow-[0_0_12px_rgba(200,23,111,0.55)]"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

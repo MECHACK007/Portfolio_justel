@@ -22,7 +22,7 @@ export default function ConferencesFull() {
         <dl className="grid gap-5 sm:grid-cols-3">
           {data.stats.map((s, i) => (
             <ScrollReveal key={s.label} delay={i * 0.08}>
-              <div className="rounded-3xl bg-gradient-to-br from-rose-deep to-[#ff5a3c] p-7 text-center text-white shadow-lg shadow-rose-deep/20">
+              <div className="rounded-3xl bg-rose-deep p-7 text-center text-white shadow-lg shadow-rose-deep/20">
                 <dd className="font-display text-5xl font-semibold">
                   <Counter value={s.value} suffix={s.suffix} />
                 </dd>
@@ -72,7 +72,7 @@ export default function ConferencesFull() {
           {data.themes.map((t, i) => (
             <li key={t.title}>
               <ScrollReveal delay={(i % 3) * 0.08} className="h-full">
-                <div className="h-full rounded-3xl border border-rose-soft/50 bg-gradient-to-br from-blush to-petal/60 p-6">
+                <div className="h-full rounded-3xl border border-rose-soft/50 bg-white p-6">
                   <span aria-hidden="true" className="mb-3 block h-px w-8 bg-gold" />
                   <h4 className="font-display text-xl font-semibold">{t.title}</h4>
                   <p className="mt-2 text-sm leading-relaxed text-plum/80">{t.text}</p>

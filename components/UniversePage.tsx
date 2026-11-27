@@ -83,7 +83,7 @@ export default function UniversePage({ data, children }: { data: UniverseData; c
             </div>
           </ScrollReveal>
           <ScrollReveal delay={0.1}>
-            <div className="rounded-[2rem] bg-gradient-to-br from-plum to-[#2e1640] p-7 text-blush shadow-xl sm:p-10">
+            <div className="rounded-[2rem] bg-plum p-7 text-blush shadow-xl sm:p-10">
               <h3 className="font-display text-2xl font-extrabold text-gold sm:text-3xl">{data.missionTitle}</h3>
               <ol className="mt-5 space-y-4">
                 {data.mission.map((m, i) => (
@@ -137,7 +137,7 @@ export default function UniversePage({ data, children }: { data: UniverseData; c
       {children}
 
       <section aria-label="Contact" className="px-5 py-16 sm:px-8 sm:py-24">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-plum to-[#2e1640] px-6 py-14 text-center text-blush sm:px-16">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-plum px-6 py-14 text-center text-blush sm:px-16">
           <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-rose-deep/30 blur-3xl" />
           <h2 className="relative font-display text-3xl font-extrabold sm:text-5xl">{data.ctaTitle}</h2>
           <p className="relative mt-4 text-blush/80">{data.ctaText}</p>

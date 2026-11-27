@@ -1,47 +1,34 @@
-import dynamic from "next/dynamic";
 import data from "@/data/journey.json";
+import SectionHead from "./SectionHead";
 import ScrollReveal from "./ScrollReveal";
 import ReasonLink from "./ReasonLink";
-
-// Chargé à part : le tunnel 3D est sous la ligne de flottaison
-const JourneyTunnel = dynamic(() => import("./JourneyTunnel"));
+import JourneyList from "./JourneyList";
+import { ArrowRight } from "./icons";
 
 /**
- * Mon parcours : section sombre en contraste avec le reste du site.
- * Introduction, puis tunnel 3D (fonctions occupées dans les cartes) dans JourneyTunnel.
+ * Mon parcours : en-tête « affiche », texte d'introduction, puis liste d'étapes dépliables (JourneyList),
+ * conclusion et appel à l'action. Aucun effet 3D : lisible et rapide sur tous les appareils.
  */
 export default function Journey() {
   const cta = data.items.find((i) => "cta" in i && i.cta)?.cta;
   return (
-    <section id="parcours" aria-labelledby="parcours-title" className="relative scroll-mt-0 bg-plum text-blush">
-      {/* Transition douce depuis la section précédente */}
-      <div aria-hidden="true" className="h-24 bg-gradient-to-b from-blush to-plum" />
+    <section id="parcours" aria-labelledby="parcours-title" className="scroll-mt-20 overflow-hidden bg-petal/60 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHead id="parcours-title" eyebrow={data.eyebrow} title={data.title} intro={data.intro} ghost="Parcours" compact />
 
-      <div className="mx-auto max-w-7xl px-5 pb-10 sm:px-8">
-        <ScrollReveal className="max-w-4xl">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-rose-soft sm:text-sm">{data.eyebrow}</p>
-          <h2 id="parcours-title" className="font-display text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
-            {data.title}
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-blush/75">{data.intro}</p>
+        <ScrollReveal>
+          <JourneyList items={data.items} />
         </ScrollReveal>
 
-      </div>
-
-      <JourneyTunnel items={data.items} />
-
-      <div className="mx-auto max-w-4xl px-5 pb-6 pt-4 text-center sm:px-8">
-        <ScrollReveal>
-          <p className="font-display text-xl italic leading-relaxed text-blush/85 sm:text-2xl">{data.outro}</p>
+        <ScrollReveal className="mx-auto mt-14 max-w-3xl text-center">
+          <p className="font-script text-2xl font-medium leading-snug sm:text-3xl">{data.outro}</p>
           {cta && (
-            <ReasonLink reason="Collaboration / Communication" className="btn btn-primary mt-8 px-8 py-4 text-base shadow-lg shadow-rose-deep/30">
-              {cta} <span aria-hidden="true">→</span>
+            <ReasonLink reason="Collaboration / Communication" className="btn btn-primary mt-8 !px-8 !py-4">
+              {cta} <ArrowRight className="h-4 w-4" />
             </ReasonLink>
           )}
         </ScrollReveal>
       </div>
-
-      <div aria-hidden="true" className="h-24 bg-gradient-to-b from-plum to-blush" />
     </section>
   );
 }

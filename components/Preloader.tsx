@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import { markReady } from "@/lib/site-state";
 
-// Doit rester synchronisé avec les durées CSS (.preloader dans globals.css) : compteur 0,9 s + rideau 0,5 s
-const TOTAL_MS = 1450;
+// Doit rester synchronisé avec les durées CSS (.preloader dans globals.css) : compteur 1,5 s + rideau 0,8 s
+const TOTAL_MS = 2350;
 const R = 58;
 const CIRC = 2 * Math.PI * R;
 
@@ -13,7 +13,7 @@ const CIRC = 2 * Math.PI * R;
  * nom + compteur, puis rideau à bord arrondi qui se lève.
  * Toute l'animation est en CSS (démarre au premier affichage, sans attendre l'hydratation React).
  * S'affiche à chaque chargement complet de la page (pas lors des changements de page internes).
- * Mouvement réduit : version fixe (anneau plein), sans animation, retirée après 0,9 s.
+ * Mouvement réduit : version fixe (anneau plein), sans animation, retirée après 1,5 s.
  * Le JS sert seulement à retirer l'élément à la fin.
  */
 export default function Preloader({ logo, name, subtitle }: { logo: React.ReactNode; name: string; subtitle: string }) {
@@ -58,8 +58,8 @@ export default function Preloader({ logo, name, subtitle }: { logo: React.ReactN
         <svg viewBox="0 0 132 132" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
           <defs>
             <linearGradient id="pre-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#ff2e8b" />
-              <stop offset="100%" stopColor="#ff7a4d" />
+              <stop offset="0%" stopColor="#c8176f" />
+              <stop offset="100%" stopColor="#ee5a96" />
             </linearGradient>
           </defs>
           <circle cx="66" cy="66" r={R} fill="none" stroke="rgba(239,233,236,0.12)" strokeWidth="3" />
@@ -76,7 +76,7 @@ export default function Preloader({ logo, name, subtitle }: { logo: React.ReactN
             strokeDashoffset={CIRC}
           />
         </svg>
-        <div className="relative max-w-[6.5rem] overflow-hidden">{logo}</div>
+        <div className="relative grid h-[7.6rem] w-[7.6rem] place-items-center rounded-full bg-white shadow-[0_0_40px_-6px_rgba(238,90,150,0.55)] sm:h-[8.4rem] sm:w-[8.4rem]">{logo}</div>
       </div>
 
       <p aria-label={name} className="mt-9 flex text-xs font-semibold uppercase tracking-[0.45em] text-blush/90 sm:text-sm">
@@ -86,7 +86,7 @@ export default function Preloader({ logo, name, subtitle }: { logo: React.ReactN
           </span>
         ))}
       </p>
-      <p className="pre-fade mt-2 text-xs text-blush/55 [animation-delay:0.15s]">{subtitle}</p>
+      <p className="pre-fade mt-2 text-xs text-blush/55 [animation-delay:0.9s]">{subtitle}</p>
       <p className="pre-count mt-6 font-display text-2xl font-bold tabular-nums grad-text" aria-hidden="true" />
     </div>
   );

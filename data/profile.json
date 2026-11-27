@@ -137,7 +137,21 @@
         "alt": "Nana Digital Tour",
         "pos": "60% 40%"
       }
-    ]
+    ],
+    "pills": [
+      {
+        "big": "2 500+",
+        "label": "Femmes formées"
+      },
+      {
+        "big": "2019",
+        "label": "Fondatrice de WomanCode"
+      }
+    ],
+    "ghost": "Opportunités",
+    "greeting": "Bonjour,",
+    "greetingAccent": "je m'appelle",
+    "iAm": "Je suis"
   },
   "about": {
     "eyebrow": "À propos",

@@ -18,6 +18,8 @@ function find(base: string): LogoFile | null {
 
 export const findLogo = () => find("logo");
 export const findLogoLight = () => find("logo-light");
+/** Symbole seul (sans le nom), pour les petites tailles : /public/logo-mark.png */
+export const findLogoMark = () => find("logo-mark");
 
 /** Logo encodé en data URL (pour favicon et image Open Graph). */
 export function logoDataUrl(file: LogoFile): string {

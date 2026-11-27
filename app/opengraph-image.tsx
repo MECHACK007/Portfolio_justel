@@ -16,25 +16,28 @@ export default function OgImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: 80,
-          background: "linear-gradient(135deg, #efe9ec 0%, #FADADD 100%)",
-          color: "#2B1B24",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: 70,
+          background: "#f1ede5",
+          color: "#1b1520",
         }}
       >
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: 640 }}>
+          <div style={{ display: "flex", fontSize: 30, fontWeight: 700, letterSpacing: 6, color: "#C8176F" }}>PORTFOLIO</div>
+          <div style={{ display: "flex", fontSize: 78, fontWeight: 800, marginTop: 24, lineHeight: 1.03 }}>{profile.name}</div>
+          <div style={{ display: "flex", fontSize: 30, marginTop: 26, color: "#1b1520", opacity: 0.75 }}>
+            {profile.titles.slice(0, 3).join(" • ")}
+          </div>
+          <div style={{ display: "flex", width: 90, height: 5, background: "#C8176F", marginTop: 34 }} />
+          <div style={{ display: "flex", fontSize: 26, marginTop: 22, opacity: 0.6 }}>{profile.location}</div>
+        </div>
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logoDataUrl(logo)} alt="" height={90} style={{ height: 90, objectFit: "contain", alignSelf: "flex-start" }} />
+          <img src={logoDataUrl(logo)} alt="" width={420} height={413} style={{ objectFit: "contain" }} />
         ) : (
-          <div style={{ display: "flex", fontSize: 56, fontWeight: 700, letterSpacing: 10, color: "#D6336C" }}>DJP</div>
+          <div style={{ display: "flex", fontSize: 120, fontWeight: 800, color: "#C8176F" }}>DJP</div>
         )}
-        <div style={{ display: "flex", fontSize: 84, fontWeight: 700, marginTop: 40, lineHeight: 1.05 }}>{profile.name}</div>
-        <div style={{ display: "flex", fontSize: 32, marginTop: 24, color: "#D6336C" }}>
-          {profile.titles.slice(0, 3).join(" • ")}
-        </div>
-        <div style={{ display: "flex", width: 80, height: 4, background: "#C9A24D", marginTop: 36 }} />
-        <div style={{ display: "flex", fontSize: 26, marginTop: 24, opacity: 0.7 }}>{profile.location}</div>
       </div>
     ),
     size,

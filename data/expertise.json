@@ -1,17 +1,152 @@
 {
-  "_note": "Domaines tirés du document « Menu du portfolio » (À propos et Parcours) ; descriptions courtes rédigées à partir de ces textes, à valider.",
+  "_note": "Pages de détail rédigées à partir du CV et du menu du portfolio : à valider. Chaque domaine a un slug (adresse /expertise/slug).",
   "eyebrow": "Domaines d'expertise",
   "title": "Là où le numérique rencontre l'impact.",
   "items": [
-    { "title": "Transformation digitale", "text": "Accompagner entreprises, institutions et organisations dans leur passage au numérique." },
-    { "title": "Marketing numérique", "text": "Stratégie, contenus et visibilité en ligne pour faire grandir une marque." },
-    { "title": "Communication stratégique", "text": "Positionnement, branding et messages qui fédèrent." },
-    { "title": "Innovation sociale", "text": "Des solutions numériques à fort impact pour les communautés." },
-    { "title": "Intelligence artificielle", "text": "Comprendre, utiliser et promouvoir l'IA pour innover." },
-    { "title": "Leadership", "text": "Leadership féminin, mobilisation des ressources, engagement citoyen." },
-    { "title": "Entrepreneuriat", "text": "Accompagner les porteurs de projets, de l'idée à l'activité." },
-    { "title": "Développement des compétences", "text": "Formations, bootcamps et programmes de renforcement des capacités." }
+    {
+      "title": "Transformation digitale",
+      "text": "Accompagner entreprises, institutions et organisations dans leur passage au numérique.",
+      "slug": "transformation-digitale",
+      "lead": "Passer au numérique ne consiste pas à acheter des outils : c'est repenser la façon de travailler, de communiquer et de servir ses publics.",
+      "body": [
+        "Do-Justel accompagne entreprises, institutions publiques, organisations internationales et associations dans leur passage au numérique, en partant de leurs besoins réels plutôt que des tendances.",
+        "Son expérience au PNUD Congo, comme consultante en innovation digitale, et auprès d'opérateurs de télécommunications lui donne une lecture concrète des contraintes du terrain."
+      ],
+      "points": [
+        "Diagnostic des usages et des besoins numériques",
+        "Choix d'outils adaptés au contexte local",
+        "Accompagnement des équipes au changement",
+        "Formation à la prise en main"
+      ]
+    },
+    {
+      "title": "Marketing numérique",
+      "text": "Stratégie, contenus et visibilité en ligne pour faire grandir une marque.",
+      "slug": "marketing-numerique",
+      "lead": "Être visible en ligne, c'est d'abord être compris : une stratégie claire, des contenus utiles et des résultats que l'on peut mesurer.",
+      "body": [
+        "Professeure de marketing digital à l'ESGAE et formatrice, Do-Justel transmet et applique une approche simple : connaître son public, choisir les bons canaux, mesurer, ajuster.",
+        "Elle intervient aussi bien pour lancer une présence en ligne que pour structurer celle d'une marque déjà installée."
+      ],
+      "points": [
+        "Stratégie de marque et de contenu",
+        "Réseaux sociaux et community management",
+        "Campagnes et publicité en ligne",
+        "Suivi et mesure des résultats"
+      ]
+    },
+    {
+      "title": "Communication stratégique",
+      "text": "Positionnement, branding et messages qui fédèrent.",
+      "slug": "communication-strategique",
+      "lead": "Une organisation qui communique bien est une organisation que l'on comprend, que l'on retient et à qui l'on fait confiance.",
+      "body": [
+        "À travers Lamuka Communication, qu'elle dirige depuis 2018, Do-Justel construit des stratégies de communication, de branding et de visibilité pour ses clients.",
+        "Son parcours de responsable communication et de community manager nourrit une pratique à la fois créative et rigoureuse."
+      ],
+      "points": [
+        "Positionnement et identité de marque",
+        "Plan et messages de communication",
+        "Visibilité et relations avec les publics",
+        "Communication institutionnelle et de projet"
+      ]
+    },
+    {
+      "title": "Innovation sociale",
+      "text": "Des solutions numériques à fort impact pour les communautés.",
+      "slug": "innovation-sociale",
+      "lead": "Le numérique devient un levier de développement lorsqu'il répond à un problème concret de communauté.",
+      "body": [
+        "Entrepreneure sociale, Do-Justel conçoit et porte des initiatives qui rapprochent la technologie des populations, en particulier des femmes et des jeunes.",
+        "Ses distinctions dans plusieurs concours d'innovation, dont le Prix de l'Innovation Numérique, témoignent de cette approche tournée vers l'impact."
+      ],
+      "points": [
+        "Conception de projets à impact social",
+        "Programmes de proximité dans les communautés",
+        "Mobilisation de partenaires et de ressources",
+        "Suivi de l'impact"
+      ]
+    },
+    {
+      "title": "Intelligence artificielle",
+      "text": "Comprendre, utiliser et promouvoir l'IA pour innover.",
+      "slug": "intelligence-artificielle",
+      "lead": "L'intelligence artificielle change les métiers : mieux vaut la comprendre et l'apprivoiser que la subir.",
+      "body": [
+        "Do-Justel sensibilise et forme à l'usage responsable de l'IA, avec des exemples directement utiles : gagner du temps, produire des contenus, mieux décider.",
+        "Elle l'intègre à ses formations pour que les femmes et les jeunes qu'elle accompagne ne soient pas laissés à l'écart de cette évolution."
+      ],
+      "points": [
+        "Comprendre ce que l'IA peut et ne peut pas faire",
+        "Outils pratiques pour le travail quotidien",
+        "Usage responsable et esprit critique",
+        "Ateliers et conférences adaptés au public"
+      ]
+    },
+    {
+      "title": "Leadership",
+      "text": "Leadership féminin, mobilisation des ressources, engagement citoyen.",
+      "slug": "leadership",
+      "lead": "Le leadership s'apprend, se pratique et se partage, surtout lorsqu'il met les compétences au service de l'intérêt général.",
+      "body": [
+        "Formée au leadership au Centre régional YALI de Dakar, ambassadrice Google Women Techmakers et présidente de WomanCode, Do-Justel place le leadership féminin au cœur de son engagement.",
+        "Elle l'enseigne par la prise de parole, le mentorat et l'exemple."
+      ],
+      "points": [
+        "Leadership féminin et prise de parole",
+        "Mobilisation des ressources",
+        "Engagement citoyen et vie associative",
+        "Mentorat de jeunes leaders"
+      ]
+    },
+    {
+      "title": "Entrepreneuriat",
+      "text": "Accompagner les porteurs de projets, de l'idée à l'activité.",
+      "slug": "entrepreneuriat",
+      "lead": "Passer d'une idée à une activité demande de la méthode, des ressources et un accompagnement sur la durée.",
+      "body": [
+        "Promotrice de Lamuka Communication depuis 2018, Do-Justel connaît de l'intérieur les étapes et les difficultés de la création d'activité.",
+        "Elle accompagne les porteurs de projets, notamment les femmes, dans la structuration de leur offre, leur visibilité et leur recherche de financement."
+      ],
+      "points": [
+        "De l'idée au projet structuré",
+        "Gestion de projet",
+        "Offre, visibilité et premiers clients",
+        "Réseau et opportunités de financement"
+      ]
+    },
+    {
+      "title": "Développement des compétences",
+      "text": "Formations, bootcamps et programmes de renforcement des capacités.",
+      "slug": "developpement-des-competences",
+      "lead": "Former, c'est donner aux personnes les moyens d'agir par elles-mêmes, durablement.",
+      "body": [
+        "Avec WomanCode et l'Académie Digitale, Do-Justel a contribué à former plus de 2 500 femmes aux métiers du numérique, dans plus de dix localités.",
+        "Formations, bootcamps, ateliers et programmes sur mesure : chaque format vise des compétences immédiatement utilisables."
+      ],
+      "points": [
+        "Formations et bootcamps",
+        "Ateliers pratiques",
+        "Programmes sur mesure pour organisations",
+        "Suivi et insertion des participants"
+      ]
+    }
   ],
   "alsoTitle": "Également certifiée en",
-  "also": ["Développement web", "Gestion de projets", "Animation numérique", "Communication d'entreprise", "Marketing digital"]
+  "also": [
+    "Développement web",
+    "Gestion de projets",
+    "Animation numérique",
+    "Communication d'entreprise",
+    "Marketing digital"
+  ],
+  "page": {
+    "back": "← Retour aux domaines d'expertise",
+    "eyebrow": "Domaine d'expertise",
+    "pointsTitle": "Ce que cela couvre",
+    "ctaTitle": "Un projet dans ce domaine ?",
+    "ctaText": "Parlons de votre besoin : conférence, formation ou accompagnement.",
+    "cta": "Me contacter",
+    "moreTitle": "Autres domaines"
+  }
 }

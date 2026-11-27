@@ -6,7 +6,7 @@ import ScrollReveal from "./ScrollReveal";
 export default function Formations() {
   const L = data.labels;
   return (
-    <section id="formations" aria-labelledby="form-title" className="scroll-mt-24 bg-gradient-to-b from-blush via-petal/40 to-blush py-16 sm:py-24">
+    <section id="formations" aria-labelledby="form-title" className="scroll-mt-24 bg-petal/50 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <ScrollReveal className="mb-12">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-rose-deep sm:text-sm">{data.eyebrow}</p>

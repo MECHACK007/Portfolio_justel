@@ -56,8 +56,11 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
           }`}
         />
         <nav aria-label="Navigation principale" className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8">
-          <a href={base + "#top"} aria-label={`${profile.name}, accueil`}>
+          <a href={base + "#top"} aria-label={`${profile.name}, accueil`} className="flex items-center gap-3">
             {logo}
+            <span aria-hidden="true" className="hidden font-display text-lg font-extrabold uppercase leading-none tracking-tight sm:block">
+              Do-Justel
+            </span>
           </a>
 
           <ul className="hidden items-center gap-8 lg:flex">

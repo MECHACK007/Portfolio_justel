@@ -114,7 +114,7 @@ export default function MapExplorer({ worldNode, congoNode, worldPlaces, congoPl
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="rounded-2xl border border-rose-soft/50 bg-gradient-to-br from-blush to-petal/70 p-5"
+            className="rounded-2xl border border-rose-soft/50 bg-white p-5"
           >
             <div className="flex flex-wrap items-center gap-3">
               <h3 className="font-display text-2xl font-semibold">{current.name}</h3>

@@ -12,11 +12,11 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 bg-gradient-to-b from-petal/50 to-blush py-20 sm:py-28">
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 bg-petal/50 py-20 sm:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <ScrollReveal>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-rose-deep sm:text-sm">Contact</p>
-          <h2 id="contact-title" className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+          <p className="mb-2 font-script text-3xl font-bold leading-none text-rose-deep sm:text-4xl">Contact</p>
+          <h2 id="contact-title" className="font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
             Parlons de votre projet.
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-plum/75">
@@ -26,7 +26,7 @@ export default function Contact() {
             href={links.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary mt-8 !px-8 !py-4 !text-lg"
+            className="btn btn-primary mt-8 !px-8 !py-4"
           >
             Écrire sur WhatsApp <span aria-hidden="true">↗</span>
           </a>

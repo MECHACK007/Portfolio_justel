@@ -2,24 +2,27 @@
 
 /*
  * Tailwind v4 : la configuration se fait en CSS via @theme (équivalent de tailwind.config).
- * Palette rose pâle + polices reliées aux variables next/font.
+ * Identité « éditoriale » : fond beige chaud, encre aubergine, UN seul accent magenta.
+ * Polices : Jost (titres et texte) + Caveat (mots d'accent manuscrits).
  */
 @theme inline {
-  --color-blush: #efe9ec; /* fond principal : crème mauve */
-  --color-petal: #e7dfe4; /* crème secondaire */
-  --color-rose-soft: #ff9cc6; /* rose vif clair */
-  --color-rose-deep: #e0207f; /* accent magenta */
-  --color-plum: #1c0f24; /* aubergine : texte et fonds sombres */
-  --color-gold: #ff7a4d; /* corail : détails, dégradé */
+  --color-blush: #f1ede5; /* fond principal : beige chaud */
+  --color-petal: #e9e3d8; /* beige plus soutenu (bandes, survols) */
+  --color-card: #ffffff; /* cartes */
+  --color-rose-soft: #e8bfd2; /* rose très doux : filets, halos */
+  --color-rose-deep: #c8176f; /* accent magenta (texte, boutons) */
+  --color-plum: #1b1520; /* encre : texte et fonds sombres */
+  --color-gold: #ee5a96; /* accent clair : détails sur fond sombre */
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-jost), system-ui, sans-serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
 }
 
 :root {
-  /* Variables demandées, exposées globalement */
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-jost), system-ui, sans-serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
 }
 
 html {
@@ -33,6 +36,13 @@ body {
   background: var(--color-blush);
   color: var(--color-plum);
   overflow-x: hidden;
+}
+
+/* Titres de section : grandes capitales, comme une affiche */
+h2 {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-weight: 800;
 }
 
 /* Focus clavier toujours visible */
@@ -61,9 +71,11 @@ html.lenis body {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 9999px;
-    padding: 0.8rem 1.5rem;
-    font-weight: 600;
-    font-size: 0.95rem;
+    padding: 0.9rem 1.7rem;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     line-height: 1.2;
     transition:
       transform 0.25s ease,
@@ -78,9 +90,10 @@ html.lenis body {
   .btn-primary {
     background: var(--color-rose-deep);
     color: #fff;
+    box-shadow: 0 12px 26px -10px rgba(200, 23, 111, 0.65);
   }
   .btn-primary:hover {
-    background: #bf2b5f;
+    background: #a8125c;
   }
   .btn-ghost {
     border: 1.5px solid var(--color-plum);
@@ -116,20 +129,69 @@ html.lenis body {
 
 /* ============ Identité « aubergine / magenta » ============ */
 .grad-text {
-  background: linear-gradient(115deg, #ff2e8b 0%, #ff7a4d 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.btn-primary {
-  background: linear-gradient(115deg, #e0207f 0%, #ff5a3c 100%) !important;
-}
-.btn-primary:hover {
-  filter: brightness(1.08);
+  color: var(--color-rose-deep);
 }
 .outline-title {
   -webkit-text-stroke: 1.5px var(--color-plum);
   color: transparent;
+}
+/* Nom en deux temps : plein avec ombre décalée / contour avec ombre douce */
+.name-solid {
+  color: var(--color-rose-deep);
+  text-shadow: 4px 4px 0 var(--color-plum);
+}
+.name-outline {
+  color: var(--color-blush);
+  -webkit-text-stroke: 2px var(--color-plum);
+  text-shadow: 5px 5px 0 rgba(27, 21, 32, 0.13);
+}
+/* Titres qui se succèdent au même endroit (CSS pur) : la largeur = le titre le plus long */
+@keyframes title-cycle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  2.5%,
+  11% {
+    opacity: 1;
+    transform: none;
+  }
+  13.5%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.title-cycle > [aria-hidden="true"] {
+  grid-area: 1 / 1;
+  opacity: 0;
+  white-space: normal;
+  animation: title-cycle calc(var(--n, 8) * 3.6s) linear infinite both;
+  animation-delay: calc(var(--base, 0s) + var(--i, 0) * 3.6s);
+}
+html.pre-wait .title-cycle > [aria-hidden="true"] {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .title-cycle > [aria-hidden="true"] {
+    animation: none;
+  }
+  .title-cycle > [aria-hidden="true"]:first-of-type {
+    opacity: 1;
+  }
+}
+/* Grille de petits cercles (décor) */
+.dots {
+  background-image: radial-gradient(circle, transparent 1.6px, currentColor 1.7px, currentColor 2.4px, transparent 2.5px);
+  background-size: 18px 18px;
+}
+/* Mot géant en filigrane (écriture manuscrite) */
+.ghost {
+  font-family: var(--font-script);
+  color: rgba(27, 21, 32, 0.045);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
 }
 /* Vitrine 3D du hero : cartes inclinées qui se redressent au survol */
 .showcase {
@@ -183,7 +245,7 @@ html.lenis body {
   }
 }
 .logo-intro {
-  animation: logo-intro 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: logo-intro 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Bandeau défilant (transform uniquement) */
@@ -223,11 +285,11 @@ html.lenis body {
 
 /* ------------------------------------------------------------------
  * Preloader + apparition du hero : 100 % CSS, démarre au premier affichage
- * (aucune attente du JavaScript). Chronologie : compteur 0,9 s, puis
- * rideau 0,5 s (fin ≈ 1,4 s). Le hero démarre quand le rideau monte (--base).
+ * (aucune attente du JavaScript). Chronologie : compteur 1,5 s, puis
+ * rideau 0,8 s (fin ≈ 2,3 s). Le hero démarre quand le rideau monte (--base).
  * ------------------------------------------------------------------ */
 :root {
-  --base: 0.9s;
+  --base: 1.5s;
 }
 
 @property --pct {
@@ -264,21 +326,21 @@ html.lenis body {
   }
 }
 .preloader {
-  animation: pre-curtain 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.9s both;
+  animation: pre-curtain 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.5s both;
 }
 .pre-ring {
-  animation: pre-ring 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
+  animation: pre-ring 1.5s cubic-bezier(0.25, 1, 0.5, 1) both;
   filter: drop-shadow(0 0 6px rgba(255, 46, 139, 0.55));
 }
 .pre-fade {
-  animation: pre-fade 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  animation: pre-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
 }
 .pre-letter {
-  animation: pre-fade 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.15s + var(--i, 0) * 0.035s) both;
+  animation: pre-fade 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--i, 0) * 0.055s) both;
 }
 .pre-count {
   counter-reset: pct var(--pct);
-  animation: pre-count 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
+  animation: pre-count 1.5s cubic-bezier(0.25, 1, 0.5, 1) both;
 }
 .pre-count::after {
   content: counter(pct) " %";
@@ -311,11 +373,11 @@ html.pre-wait .word {
   }
 }
 .reveal {
-  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--base) + var(--d, 0s)) both;
+  animation: reveal-up 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--base) + var(--d, 0s)) both;
 }
 .word {
   display: inline-block;
-  animation: word-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--base) + var(--d, 0s)) both;
+  animation: word-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--base) + var(--d, 0s)) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

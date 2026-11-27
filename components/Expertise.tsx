@@ -1,34 +1,46 @@
 import data from "@/data/expertise.json";
 import Section from "./Section";
+import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
+import { ArrowRight } from "./icons";
 
-/** Domaines d'expertise : 8 cartes numérotées avec halo au survol (CSS pur). */
+/** Domaines d'expertise : liste numérotée en grandes capitales (une ligne par domaine), puis certifications. */
 export default function Expertise() {
   return (
-    <Section id="expertise" eyebrow={data.eyebrow} title={data.title} className="bg-gradient-to-b from-blush via-petal/40 to-blush">
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {data.items.map((it, i) => (
-          <li key={it.title}>
-            <ScrollReveal delay={(i % 4) * 0.07} className="h-full">
-              <article className="group relative h-full overflow-hidden rounded-3xl border border-rose-soft/50 bg-blush p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-rose-deep/15">
-                {/* Halo qui apparaît au survol */}
-                <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-rose-soft/50 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="relative font-display text-5xl font-semibold leading-none text-rose-deep/20 transition-colors duration-300 group-hover:text-rose-deep">
-                  {String(i + 1).padStart(2, "0")}
+    <Section id="expertise" eyebrow={data.eyebrow} title={data.title}>
+      <ScrollReveal>
+        <ul className="mx-auto max-w-5xl border-b border-plum/15">
+          {data.items.map((it, i) => (
+            <li key={it.title} className="group border-t border-plum/15 transition-colors duration-300 hover:bg-white/60">
+              <Link
+                href={`/expertise/${it.slug}`}
+                aria-label={`${it.title} : en savoir plus`}
+                className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 px-2 py-5 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-6 sm:px-4 sm:py-7"
+              >
+                <span className="font-display text-sm font-extrabold tracking-widest text-rose-deep sm:text-base">{String(i + 1).padStart(2, "0")}</span>
+                <span className="block min-w-0 transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="block font-display text-lg font-extrabold uppercase leading-tight sm:text-3xl">{it.title}</span>
+                  <span className="mt-1 block text-sm leading-snug text-plum/65 sm:text-base">{it.text}</span>
                 </span>
-                <h3 className="relative mt-5 font-display text-xl font-semibold leading-snug">{it.title}</h3>
-                <p className="relative mt-2 text-sm leading-relaxed text-plum/75">{it.text}</p>
-              </article>
-            </ScrollReveal>
-          </li>
-        ))}
-      </ul>
+                <span
+                  aria-hidden="true"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-plum/70 bg-white text-plum transition-all duration-300 group-hover:translate-x-1 group-hover:border-rose-deep group-hover:bg-rose-deep group-hover:text-white sm:h-12 sm:w-12"
+                >
+                  <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </ScrollReveal>
 
-      <ScrollReveal className="mt-10">
-        <p className="flex flex-wrap items-center gap-3 text-sm">
-          <span className="font-semibold uppercase tracking-widest text-plum/60">{data.alsoTitle}</span>
+      <ScrollReveal className="mx-auto mt-12 max-w-5xl">
+        <p className="flex flex-wrap items-center gap-3">
+          <span className="font-script text-2xl font-bold text-rose-deep">{data.alsoTitle}</span>
           {data.also.map((a) => (
-            <span key={a} className="rounded-full border border-rose-soft bg-blush px-4 py-1.5 font-medium">{a}</span>
+            <span key={a} className="rounded-full border border-plum/15 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider shadow-sm">
+              {a}
+            </span>
           ))}
         </p>
       </ScrollReveal>

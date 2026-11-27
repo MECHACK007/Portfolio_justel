@@ -10,7 +10,7 @@ const MediaGallery = dynamic(() => import("./MediaGallery"));
 export default function Gallery() {
   return (
     <Section id="galerie" eyebrow={data.eyebrow} title={data.title}>
-      <MediaGallery photos={data.photos} layout="preview" />
+      <MediaGallery photos={data.photos.slice(0, 3)} layout="preview" />
       <div className="mt-10 flex justify-center">
         <Link href="/galerie" className="btn btn-primary shadow-lg shadow-rose-deep/30">
           {data.cta} <span aria-hidden="true">→</span>

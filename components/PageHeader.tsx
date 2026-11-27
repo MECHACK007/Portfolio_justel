@@ -7,28 +7,27 @@ export default function PageHeader({
   title,
   intro,
   back,
+  backHref = "/",
   tabs,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   back: string;
+  backHref?: string;
   tabs?: { label: string; href: string }[];
 }) {
   return (
     <header className="relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
-      <div aria-hidden="true" className="blob pointer-events-none absolute -right-20 top-16 h-72 w-72 rounded-full bg-rose-soft/50 blur-3xl" />
-      <div aria-hidden="true" className="blob pointer-events-none absolute -left-24 bottom-6 h-56 w-56 rounded-full bg-petal blur-3xl [animation-delay:-7s]" />
+      <div aria-hidden="true" className="dots pointer-events-none absolute right-[6%] top-28 h-32 w-44 text-plum/40" />
+      <div aria-hidden="true" className="dots pointer-events-none absolute bottom-6 left-[3%] h-24 w-36 text-rose-deep/40" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <ScrollReveal>
-          <Link href="/" className="text-sm font-semibold text-rose-deep hover:underline">
+          <Link href={backHref} className="text-sm font-semibold text-rose-deep hover:underline">
             {back}
           </Link>
-          <p className="mb-4 mt-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-rose-deep sm:text-sm">
-            <span aria-hidden="true" className="h-px w-10 bg-gold" />
-            {eyebrow}
-          </p>
-          <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">{title}</h1>
+          <p className="mb-2 mt-8 font-script text-3xl font-bold leading-none text-rose-deep sm:text-4xl">{eyebrow}</p>
+          <h1 className="max-w-4xl font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">{title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-plum/75">{intro}</p>
           {tabs && (
             <nav aria-label="Sections de la page" className="mt-8 flex flex-wrap gap-3">

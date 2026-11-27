@@ -11,16 +11,16 @@ export default function About() {
 
   return (
     <section id="apropos" aria-labelledby="apropos-title" className="relative scroll-mt-20 overflow-hidden py-20 sm:py-28">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-petal blur-3xl" />
-
+      
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           {/* Photo : cartes inclinées empilées + badge flottant */}
           <ScrollReveal>
             <div className="relative mx-auto w-full max-w-sm">
-              <div aria-hidden="true" className="absolute inset-0 rotate-6 rounded-[2rem] bg-rose-soft/60" />
-              <div aria-hidden="true" className="absolute inset-0 -rotate-3 rounded-[2rem] bg-petal" />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-petal shadow-2xl shadow-rose-deep/20 ring-1 ring-white/60">
+              <div aria-hidden="true" className="dots absolute -left-8 -top-8 h-28 w-28 text-rose-deep/60" />
+              <div aria-hidden="true" className="dots absolute -bottom-8 right-6 h-24 w-32 text-plum/50" />
+              <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border-2 border-plum" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-petal shadow-2xl shadow-plum/20">
                 <Image src={about.photo} alt={about.photoAlt} fill sizes="(min-width: 1024px) 24rem, 90vw" className="object-cover" />
               </div>
               <div className="float-y absolute -bottom-6 -right-4 rounded-2xl bg-plum px-5 py-4 text-blush shadow-xl sm:-right-8">
@@ -32,10 +32,7 @@ export default function About() {
 
           {/* Récit */}
           <ScrollReveal delay={0.1}>
-            <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-rose-deep sm:text-sm">
-              <span aria-hidden="true" className="h-px w-10 bg-gold" />
-              {about.eyebrow}
-            </p>
+            <p className="mb-2 font-script text-3xl font-bold leading-none text-rose-deep sm:text-4xl">{about.eyebrow}</p>
             <h2 id="apropos-title" className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
               {about.title}
             </h2>
@@ -84,7 +81,7 @@ export default function About() {
         {/* Vision + mission */}
         <div className="mt-20 grid gap-6 sm:mt-28 lg:grid-cols-[1.1fr_0.9fr]">
           <ScrollReveal className="h-full">
-            <section aria-labelledby="vision-title" className="relative h-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-plum to-[#2e1640] p-8 text-blush shadow-xl sm:p-10">
+            <section aria-labelledby="vision-title" className="relative h-full overflow-hidden rounded-[2rem] bg-plum p-8 text-blush shadow-xl sm:p-10">
               <span aria-hidden="true" className="pointer-events-none absolute -right-4 -top-8 font-display text-[12rem] leading-none text-gold/10">“</span>
               <h3 id="vision-title" className="relative flex items-center gap-3 font-display text-2xl font-semibold text-gold sm:text-3xl">
                 <span aria-hidden="true" className="h-px w-8 bg-gold" />

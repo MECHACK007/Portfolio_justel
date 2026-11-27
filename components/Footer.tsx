@@ -19,25 +19,27 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[1fr_1.6fr_0.7fr]">
           <div>
-            <Logo tone="light" size="md" />
-            <p className="mt-6 max-w-md font-display text-xl italic leading-relaxed text-blush/85">«&nbsp;{profile.quote}&nbsp;»</p>
+            <span className="inline-block rounded-3xl bg-white p-4 shadow-lg shadow-black/20">
+              <Logo variant="full" size="xl" />
+            </span>
+            <p className="mt-6 max-w-md font-script text-3xl font-medium leading-snug text-blush/90">«&nbsp;{profile.quote}&nbsp;»</p>
           </div>
           <nav aria-label="Pied de page">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-rose-soft">Navigation</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-gold">Navigation</p>
             <ul className="columns-1 gap-8 space-y-2 sm:columns-2 [&>li]:break-inside-avoid">
-              {[...profile.nav.map((l) => ({ ...l, href: "/" + l.href })), { label: "Contact", href: "/#contact" }, { label: "Conférences & formations", href: "/conferences-formations" }, { label: "Galerie photos & vidéos", href: "/galerie" }, { label: "Laisser un avis", href: "/avis" }, ...(cv ? [{ label: "Télécharger mon CV", href: cv }] : [])].map((l) => (
+              {[...profile.nav.map((l) => ({ ...l, href: "/" + l.href })), { label: "Conférences & formations", href: "/conferences-formations" }, { label: "Galerie photos & vidéos", href: "/galerie" }, { label: "Laisser un avis", href: "/avis" }, ...(cv ? [{ label: "Télécharger mon CV", href: cv }] : [])].map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="hover:text-rose-soft">{l.label}</a>
+                  <a href={l.href} className="hover:text-gold">{l.label}</a>
                 </li>
               ))}
             </ul>
           </nav>
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-rose-soft">Réseaux</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-gold">Réseaux</p>
             <ul className="space-y-2">
               {socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-rose-soft">{s.label}</a>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{s.label}</a>
                 </li>
               ))}
             </ul>
@@ -56,7 +58,7 @@ export default function Footer() {
               </span>
             )}
             {credit.url ? (
-              <a href={credit.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-blush hover:text-rose-soft">
+              <a href={credit.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-blush hover:text-gold">
                 {credit.name}
               </a>
             ) : (
