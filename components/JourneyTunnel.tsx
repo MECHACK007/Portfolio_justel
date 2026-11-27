@@ -21,7 +21,7 @@ const DEPTH = 900;
 /* ---------- Carte d'étape (design commun 3D / liste) ---------- */
 function CardBody({ item, index, total }: { item: JourneyItem; index: number; total: number }) {
   return (
-    <article className="rounded-[2rem] border border-white/60 bg-gradient-to-br from-blush to-petal p-7 text-plum shadow-[0_30px_80px_-20px_rgba(214,51,108,0.55)] sm:p-9">
+    <article className="rounded-[2rem] border border-white/60 bg-gradient-to-br from-blush to-petal p-5 text-plum shadow-[0_30px_80px_-20px_rgba(214,51,108,0.55)] sm:p-9">
       <div className="flex items-center justify-between gap-4">
         <span className="rounded-full bg-rose-deep/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-rose-deep">
           {item.tag}
@@ -30,14 +30,14 @@ function CardBody({ item, index, total }: { item: JourneyItem; index: number; to
           {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </span>
       </div>
-      <p className="mt-5 font-display text-5xl font-semibold leading-none text-rose-deep sm:text-6xl">{item.year}</p>
-      <span aria-hidden="true" className="my-5 block h-px w-12 bg-gold" />
-      <h3 className="font-display text-2xl font-semibold leading-snug sm:text-3xl">{item.title}</h3>
-      <p className="mt-3 text-base leading-relaxed text-plum/80">{item.text}</p>
+      <p className="mt-3 font-display text-4xl font-semibold leading-none text-rose-deep sm:mt-5 sm:text-6xl">{item.year}</p>
+      <span aria-hidden="true" className="my-3 block h-px w-12 bg-gold sm:my-5" />
+      <h3 className="font-display text-xl font-semibold leading-snug sm:text-3xl">{item.title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-plum/80 sm:mt-3 sm:text-base">{item.text}</p>
       {item.roles && (
-        <ul className="mt-5 space-y-2 border-t border-plum/10 pt-4" aria-label="Fonctions occupées">
+        <ul className="mt-3 space-y-1.5 border-t border-plum/10 pt-3 sm:mt-5 sm:space-y-2 sm:pt-4" aria-label="Fonctions occupées">
           {item.roles.map((r) => (
-            <li key={r} className="flex items-start gap-2.5 text-sm font-semibold leading-snug">
+            <li key={r} className="flex items-start gap-2.5 text-xs font-semibold leading-snug sm:text-sm">
               <span aria-hidden="true" className="mt-0.5 text-gold">✦</span>
               {r}
             </li>
@@ -63,7 +63,7 @@ function Step({ item, i, total, p }: { item: JourneyItem; i: number; total: numb
 
   return (
     <m.div
-      className="absolute inset-0 grid place-items-center px-4 [transform-style:preserve-3d]"
+      className="absolute inset-0 grid place-items-center px-4 pb-44 pt-20 [transform-style:preserve-3d] sm:pb-12 sm:pt-12"
       style={{ z: -i * DEPTH, opacity, pointerEvents }}
     >
       <div
@@ -83,8 +83,8 @@ const seeded = (n: number) => {
 };
 
 function Scenery({ total }: { total: number }) {
-  const rings = Array.from({ length: total * 2 + 3 }, (_, k) => k);
-  const dots = Array.from({ length: 30 }, (_, k) => k);
+  const rings = Array.from({ length: total + 5 }, (_, k) => k);
+  const dots = Array.from({ length: 18 }, (_, k) => k);
   return (
     <>
       {rings.map((k) => (
@@ -92,7 +92,7 @@ function Scenery({ total }: { total: number }) {
           key={`r${k}`}
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 h-[72vmin] w-[72vmin] rounded-[3rem] border border-rose-soft/25"
-          style={{ transform: `translate3d(-50%,-50%,${-k * (DEPTH / 2)}px) rotate(${k * 11}deg)` }}
+          style={{ transform: `translate3d(-50%,-50%,${-k * (DEPTH * 0.8)}px) rotate(${k * 11}deg)` }}
         />
       ))}
       {dots.map((k) => (
@@ -120,7 +120,7 @@ function Tunnel({ items }: { items: JourneyItem[] }) {
   const [active, setActive] = useState(0);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.5 });
+  const p = useSpring(scrollYProgress, { stiffness: 220, damping: 30, mass: 0.35 });
   // Avancée de la caméra : uniquement transform (translateZ)
   const z = useTransform(p, [0, 1], [0, (total - 1) * DEPTH]);
   const barScale = useTransform(p, [0, 1], [0, 1]);
@@ -149,14 +149,14 @@ function Tunnel({ items }: { items: JourneyItem[] }) {
   };
 
   return (
-    <div ref={ref} style={{ height: `${total * 90 + 100}vh` }} className="relative">
+    <div ref={ref} style={{ "--n": total } as React.CSSProperties} className="relative h-[calc(var(--n)*42vh+100vh)] sm:h-[calc(var(--n)*55vh+100vh)]">
       <div
         className="sticky top-0 h-svh overflow-hidden"
         style={{ perspective: 1100, perspectiveOrigin: "50% 45%" }}
         onPointerMove={onMove}
       >
         {/* Lueur centrale */}
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[80vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose-deep/25 blur-[90px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[110vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(224,32,127,0.28),transparent)]" />
 
         {/* Année géante en arrière-plan */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center overflow-hidden">
@@ -169,7 +169,7 @@ function Tunnel({ items }: { items: JourneyItem[] }) {
         </div>
 
         {/* Scène 3D */}
-        <m.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ z, rotateX, rotateY }}>
+        <m.div className="absolute inset-0 will-change-transform [transform-style:preserve-3d]" style={{ z, rotateX, rotateY }}>
           <Scenery total={total} />
           {items.map((it, i) => (
             <Step key={it.year + it.title} item={it} i={i} total={total} p={p} />
@@ -179,7 +179,7 @@ function Tunnel({ items }: { items: JourneyItem[] }) {
         {/* Indice de défilement */}
         <m.p
           style={{ opacity: hintOpacity }}
-          className="pointer-events-none absolute inset-x-0 bottom-40 text-center sm:bottom-24 text-xs font-semibold uppercase tracking-[0.3em] text-blush/70"
+          className="pointer-events-none absolute inset-x-0 bottom-[9.5rem] text-center text-xs font-semibold uppercase tracking-[0.3em] text-blush/70 sm:bottom-24"
         >
           ↓ Défilez pour avancer
         </m.p>
