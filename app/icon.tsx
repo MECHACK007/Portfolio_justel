@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { findLogoMark, logoDataUrl } from "@/lib/logo";
+import { findLogoMark, logoDataUrl } from "@/server/services/logo";
 
 // Favicon généré au build : symbole du logo si /public/logo-mark.png existe, sinon « DJP »
 export const size = { width: 64, height: 64 };

@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
-import { contactSchema } from "@/lib/contact-schema";
-import { MailConfigError, sendContactEmails } from "@/lib/mailer";
-import { isRateLimited } from "@/lib/rate-limit";
+import { contactSchema } from "@/shared/schemas/contact";
+import { MailConfigError, sendContactEmails } from "@/server/mail/mailer";
+import { isRateLimited } from "@/server/services/rate-limit";
+import { ipFrom, sameOrigin } from "@/server/security/request";
 
 // Runtime Node.js (Nodemailer ne fonctionne pas en Edge) ; seule route dynamique du site.
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  if (isRateLimited(ip)) {
+  if (!sameOrigin(req.headers)) return NextResponse.json({ ok: false, error: "Requête refusée." }, { status: 403 });
+  const ip = ipFrom(req.headers);
+  if (await isRateLimited(ip)) {
     return NextResponse.json({ ok: false, error: "Trop de messages envoyés. Réessayez dans quelques minutes." }, { status: 429 });
   }
 

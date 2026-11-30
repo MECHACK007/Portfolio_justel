@@ -1,0 +1,42 @@
+import type { IconName } from "./Icon";
+
+/** Libellés lisibles et icônes du journal d'activité (un code inconnu s'affiche tel quel). */
+export const AUDIT: Record<string, { label: string; icon: IconName; warn?: boolean }> = {
+  connexion: { label: "Connexion", icon: "lock" },
+  deconnexion: { label: "Déconnexion", icon: "logout" },
+  deconnexion_autres: { label: "Autres appareils déconnectés", icon: "logout" },
+  login_echec: { label: "Échec de connexion", icon: "alert", warn: true },
+  "2fa_echec": { label: "Code 2FA incorrect", icon: "alert", warn: true },
+  "2fa_activee": { label: "2FA activée", icon: "shieldCheck" },
+  "2fa_reinitialisee": { label: "2FA reconfigurée", icon: "shield" },
+  code_secours_utilise: { label: "Code de secours utilisé", icon: "key" },
+  codes_secours_regeneres: { label: "Codes de secours régénérés", icon: "key" },
+  mot_de_passe_change: { label: "Mot de passe modifié", icon: "key" },
+  mot_de_passe_reinitialise: { label: "Mot de passe réinitialisé", icon: "key" },
+  reinitialisation_demandee: { label: "Réinitialisation demandée", icon: "mail" },
+  galerie_ajout_photos: { label: "Photos ajoutées", icon: "image" },
+  galerie_ajout_video: { label: "Vidéo ajoutée", icon: "video" },
+  galerie_modification: { label: "Galerie modifiée", icon: "edit" },
+  galerie_suppression: { label: "Élément de galerie supprimé", icon: "trash" },
+  galerie_ordre: { label: "Ordre de la galerie modifié", icon: "image" },
+  conference_ajout: { label: "Conférence ajoutée", icon: "mic" },
+  conference_modification: { label: "Conférence modifiée", icon: "edit" },
+  conference_suppression: { label: "Conférence supprimée", icon: "trash" },
+  temoignage_ajout: { label: "Témoignage ajouté", icon: "quote" },
+  temoignage_modification: { label: "Témoignage modifié", icon: "edit" },
+  temoignage_suppression: { label: "Témoignage supprimé", icon: "trash" },
+  temoignage_retire: { label: "Témoignage retiré du site", icon: "eyeOff" },
+  temoignage_republie: { label: "Témoignage republié", icon: "eye" },
+  rubrique_ajout: { label: "Élément de rubrique ajouté", icon: "plus" },
+  rubrique_modification: { label: "Rubrique modifiée", icon: "edit" },
+  rubrique_suppression: { label: "Élément de rubrique supprimé", icon: "trash" },
+  rubrique_masque: { label: "Élément de rubrique masqué", icon: "eyeOff" },
+  rubrique_republie: { label: "Élément de rubrique publié", icon: "eye" },
+  rubrique_ordre: { label: "Ordre d'une rubrique modifié", icon: "layers" },
+  import_contenu: { label: "Contenu du site importé", icon: "download" },
+  cv_autorise: { label: "Demande de CV autorisée", icon: "checkCircle" },
+  cv_refuse: { label: "Demande de CV refusée", icon: "xCircle" },
+  cv_revoque: { label: "Lien de CV révoqué", icon: "xCircle" },
+};
+
+export const auditOf = (action: string) => AUDIT[action] ?? { label: action, icon: "activity" as IconName };

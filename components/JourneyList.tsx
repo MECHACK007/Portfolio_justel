@@ -58,7 +58,7 @@ export default function JourneyList({ items }: { items: JourneyItem[] }) {
                   <span aria-hidden="true" className="hidden sm:block" />
                   <div className="max-w-3xl">
                     <p className="text-base leading-relaxed text-plum/75 sm:text-lg">{it.text}</p>
-                    {it.roles && (
+                    {it.roles && it.roles.length > 0 && (
                       <ul className="mt-5 grid gap-2.5" aria-label="Fonctions occupées">
                         {it.roles.map((r) => (
                           <li key={r} className="flex items-start gap-3 text-sm font-semibold leading-snug sm:text-base">

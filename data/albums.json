@@ -1,0 +1,139 @@
+{
+  "_note": "Albums photo de la section « Conférences & médias en images ». Photos optimisées dans /public/images/conferences-medias. Modifiables depuis l'admin (Rubriques → Albums photo).",
+  "eyebrow": "En images",
+  "title": "Conférences & médias, en images.",
+  "intro": "Sur scène, face aux caméras ou sur le terrain : quelques moments forts des interventions de Do-Justel.",
+  "seeAll": "Voir toutes les photos",
+  "items": [
+    {
+      "title": "À la tribune",
+      "text": "Do-Justel prend la parole devant un public de femmes engagées : leadership, numérique et opportunités.",
+      "photos": [
+        "/images/conferences-medias/conf-01.webp",
+        "/images/conferences-medias/conf-02.webp",
+        "/images/conferences-medias/conf-03.webp",
+        "/images/conferences-medias/conf-04.webp",
+        "/images/conferences-medias/conf-05.webp",
+        "/images/conferences-medias/conf-06.webp",
+        "/images/conferences-medias/conf-14.webp",
+        "/images/conferences-medias/conf-19.webp"
+      ]
+    },
+    {
+      "title": "Une salle mobilisée",
+      "text": "Des centaines de participantes réunies, des échanges au plus près du public et la photo de famille.",
+      "photos": [
+        "/images/conferences-medias/conf-07.webp",
+        "/images/conferences-medias/conf-08.webp",
+        "/images/conferences-medias/conf-09.webp",
+        "/images/conferences-medias/conf-10.webp",
+        "/images/conferences-medias/conf-20.webp",
+        "/images/conferences-medias/conf-21.webp",
+        "/images/conferences-medias/conf-22.webp",
+        "/images/conferences-medias/conf-23.webp",
+        "/images/conferences-medias/conf-24.webp",
+        "/images/conferences-medias/conf-25.webp",
+        "/images/conferences-medias/conf-26.webp",
+        "/images/conferences-medias/conf-27.webp"
+      ]
+    },
+    {
+      "title": "À l'écoute de la presse",
+      "text": "Interviews et prises de parole face aux micros des journalistes.",
+      "photos": [
+        "/images/conferences-medias/conf-11.webp",
+        "/images/conferences-medias/conf-12.webp",
+        "/images/conferences-medias/conf-13.webp"
+      ]
+    },
+    {
+      "title": "Avec l'équipe d'organisation",
+      "text": "Aux côtés des organisateurs et des intervenants, avant, pendant et après la conférence.",
+      "photos": [
+        "/images/conferences-medias/conf-15.webp",
+        "/images/conferences-medias/conf-16.webp",
+        "/images/conferences-medias/conf-17.webp",
+        "/images/conferences-medias/conf-18.webp",
+        "/images/conferences-medias/conf-28.webp",
+        "/images/conferences-medias/conf-29.webp",
+        "/images/conferences-medias/conf-30.webp",
+        "/images/conferences-medias/conf-31.webp",
+        "/images/conferences-medias/conf-32.webp",
+        "/images/conferences-medias/conf-33.webp",
+        "/images/conferences-medias/conf-34.webp",
+        "/images/conferences-medias/conf-35.webp",
+        "/images/conferences-medias/conf-36.webp",
+        "/images/conferences-medias/conf-37.webp",
+        "/images/conferences-medias/conf-45.webp",
+        "/images/conferences-medias/conf-46.webp"
+      ]
+    },
+    {
+      "title": "Portraits",
+      "text": "Quelques portraits pris en marge de la conférence.",
+      "photos": [
+        "/images/conferences-medias/conf-38.webp",
+        "/images/conferences-medias/conf-39.webp",
+        "/images/conferences-medias/conf-40.webp",
+        "/images/conferences-medias/conf-41.webp",
+        "/images/conferences-medias/conf-42.webp",
+        "/images/conferences-medias/conf-43.webp",
+        "/images/conferences-medias/conf-44.webp",
+        "/images/conferences-medias/conf-47.webp",
+        "/images/conferences-medias/conf-48.webp"
+      ]
+    },
+    {
+      "title": "Médias et interviews",
+      "text": "Passages médias, entretiens et prises de parole à l'écran.",
+      "photos": [
+        "/images/conferences-medias/medias-11.webp",
+        "/images/conferences-medias/medias-12.webp",
+        "/images/conferences-medias/medias-13.webp",
+        "/images/conferences-medias/medias-14.webp",
+        "/images/conferences-medias/medias-15.webp",
+        "/images/conferences-medias/medias-16.webp",
+        "/images/conferences-medias/medias-17.webp",
+        "/images/conferences-medias/medias-18.webp",
+        "/images/conferences-medias/medias-19.webp",
+        "/images/conferences-medias/medias-20.webp",
+        "/images/conferences-medias/medias-21.webp",
+        "/images/conferences-medias/medias-22.webp",
+        "/images/conferences-medias/medias-23.webp",
+        "/images/conferences-medias/medias-24.webp",
+        "/images/conferences-medias/medias-25.webp",
+        "/images/conferences-medias/medias-26.webp",
+        "/images/conferences-medias/medias-27.webp",
+        "/images/conferences-medias/medias-28.webp"
+      ]
+    },
+    {
+      "title": "Sur le terrain",
+      "text": "Rencontres avec les jeunes, ateliers et actions menées au cœur des communautés.",
+      "photos": [
+        "/images/conferences-medias/medias-02.webp",
+        "/images/conferences-medias/medias-04.webp",
+        "/images/conferences-medias/medias-05.webp",
+        "/images/conferences-medias/medias-06.webp",
+        "/images/conferences-medias/medias-07.webp",
+        "/images/conferences-medias/medias-09.webp",
+        "/images/conferences-medias/medias-10.webp",
+        "/images/conferences-medias/medias-29.webp",
+        "/images/conferences-medias/medias-30.webp",
+        "/images/conferences-medias/medias-31.webp",
+        "/images/conferences-medias/medias-32.webp"
+      ]
+    },
+    {
+      "title": "À la une",
+      "text": "Affiches d'événements et articles de presse consacrés à son parcours.",
+      "photos": [
+        "/images/conferences-medias/medias-08.webp",
+        "/images/conferences-medias/medias-33.webp",
+        "/images/conferences-medias/medias-34.webp",
+        "/images/conferences-medias/medias-01.webp",
+        "/images/conferences-medias/medias-03.webp"
+      ]
+    }
+  ]
+}

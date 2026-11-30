@@ -1,17 +1,19 @@
 import data from "@/data/distinctions.json";
+import { getSectionItems } from "@/server/services/sections";
 import ScrollReveal from "./ScrollReveal";
 import SectionHead from "./SectionHead";
 import { Award } from "./icons";
 
 /** Distinctions : grille de 3 colonnes (icône ronde, intitulé, année en accent), comme une page « Réseaux & distinctions ». */
-export default function Distinctions() {
+export default async function Distinctions() {
+  const items = await getSectionItems<(typeof data.items)[number]>("distinctions");
   return (
     <section id="distinctions" aria-labelledby="distinctions-title" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHead id="distinctions-title" eyebrow={data.eyebrow} title={data.title} />
 
         <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {data.items.map((d, i) => (
+          {items.map((d, i) => (
             <li key={d.title}>
               <ScrollReveal delay={(i % 3) * 0.07} className="h-full">
                 <article className="group h-full">

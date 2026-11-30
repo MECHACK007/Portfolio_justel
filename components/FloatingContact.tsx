@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { profile, links } from "@/lib/profile";
-import { onContactOpen } from "@/lib/site-state";
+import { profile, links } from "@/shared/profile";
+import { onContactOpen } from "@/components/site-state";
 
 /* ---------- Icônes (SVG inline, héritent de currentColor) ---------- */
 type IconProps = { className?: string };

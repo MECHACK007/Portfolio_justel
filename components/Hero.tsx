@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { profile, links } from "@/lib/profile";
+import { profile, links } from "@/shared/profile";
 import Reveal from "./Reveal";
 import ContactTrigger from "./ContactTrigger";
 import { Facebook, LinkedIn, WhatsApp } from "./icons";

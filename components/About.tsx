@@ -1,6 +1,7 @@
+import Link from "next/link";
 import Image from "next/image";
-import { profile } from "@/lib/profile";
-import { findCv } from "@/lib/cv";
+import { profile } from "@/shared/profile";
+import { findCv } from "@/server/services/cv";
 import ScrollReveal from "./ScrollReveal";
 
 /** À propos : « Qui suis-je ? », vision, mission, CV à télécharger, puis citation signature. */
@@ -71,9 +72,9 @@ export default function About() {
             </p>
 
             {cv && (
-              <a href={cv} download="CV-Do-Justel-PIANDA.pdf" className="btn btn-primary mt-8 shadow-lg shadow-rose-deep/30">
-                {about.cvLabel} <span aria-hidden="true">↓</span>
-              </a>
+              <Link href={cv} className="btn btn-primary mt-8 shadow-lg shadow-rose-deep/30">
+                {about.cvLabel} <span aria-hidden="true">→</span>
+              </Link>
             )}
           </ScrollReveal>
         </div>

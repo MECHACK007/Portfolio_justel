@@ -1,16 +1,18 @@
 import data from "@/data/expertise.json";
+import { getSectionItems } from "@/server/services/sections";
 import Section from "./Section";
 import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
 import { ArrowRight } from "./icons";
 
 /** Domaines d'expertise : liste numérotée en grandes capitales (une ligne par domaine), puis certifications. */
-export default function Expertise() {
+export default async function Expertise() {
+  const items = await getSectionItems<(typeof data.items)[number]>("expertise");
   return (
     <Section id="expertise" eyebrow={data.eyebrow} title={data.title}>
       <ScrollReveal>
         <ul className="mx-auto max-w-5xl border-b border-plum/15">
-          {data.items.map((it, i) => (
+          {items.map((it, i) => (
             <li key={it.title} className="group border-t border-plum/15 transition-colors duration-300 hover:bg-white/60">
               <Link
                 href={`/expertise/${it.slug}`}

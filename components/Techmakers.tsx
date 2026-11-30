@@ -1,3 +1,4 @@
+import Image from "next/image";
 import data from "@/data/techmakers.json";
 import ScrollReveal from "./ScrollReveal";
 
@@ -7,18 +8,12 @@ export default function Techmakers() {
     <section id="techmakers" aria-labelledby="techmakers-title" className="scroll-mt-20 py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <ScrollReveal className="grid items-center gap-8 rounded-[2rem] bg-plum p-8 text-blush sm:p-12 lg:grid-cols-[auto_1fr_auto] lg:gap-12">
-          {/* Badge */}
-          <div
-            aria-hidden="true"
-            className="mx-auto grid h-28 w-28 place-items-center rounded-full border border-gold/60 text-center sm:h-32 sm:w-32"
-          >
-            <span className="font-display text-sm leading-tight text-gold">
-              WOMEN
-              <br />
-              TECHMAKERS
-              <br />
-              <span className="text-[0.65rem] tracking-[0.2em] text-blush/70">{data.badge.toUpperCase()}</span>
+          {/* Logo Women Techmakers sur pastille blanche */}
+          <div className="mx-auto flex flex-col items-center gap-3 text-center">
+            <span className="grid h-28 w-28 place-items-center rounded-full bg-white shadow-lg shadow-black/30 ring-4 ring-gold/40 sm:h-32 sm:w-32">
+              <Image src="/images/partenaires/google-wtm.png" alt="Logo Google Women Techmakers" width={163} height={138} className="h-auto w-16 sm:w-[4.5rem]" />
             </span>
+            <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold">{data.badge}</span>
           </div>
 
           <div>

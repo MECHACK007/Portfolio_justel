@@ -1,4 +1,4 @@
-import { links, profile } from "@/lib/profile";
+import { links, profile } from "@/shared/profile";
 import ContactForm from "./ContactForm";
 import ScrollReveal from "./ScrollReveal";
 

@@ -5,14 +5,14 @@ Un visiteur remplit le formulaire de `/avis`. L'avis est **envoyé par email** �
 automatiquement). Pour le publier, copier le bloc JSON reçu dans `data/testimonials.json` (liste `items`).
 
 ## Le terrain est prêt
-Tout le stockage passe par une seule interface : `lib/reviews/store.ts`.
+Tout le stockage passe par une seule interface : `server/services/reviews/store.ts`.
 
 | Élément | Rôle |
 |---|---|
-| `lib/reviews/schema.ts` | Validation (zod) partagée client + serveur |
+| `shared/schemas/review.ts` | Validation (zod) partagée client + serveur |
 | `app/api/reviews/route.ts` | Reçoit le formulaire (honeypot, limitation par IP, validation) puis appelle `getReviewStore().create()` |
-| `lib/reviews/store.ts` | Interface `ReviewStore` (`create`, `listApproved`) + pilote `email` par défaut |
-| `lib/reviews/db-store.ts` | **Pilote base de données : à implémenter** |
+| `server/services/reviews/store.ts` | Interface `ReviewStore` (`create`, `listApproved`) + pilote `email` par défaut |
+| `server/services/reviews/db-store.ts` | **Pilote base de données : à implémenter** |
 | `app/avis/page.tsx` | Affiche `listApproved()` ; régénérée toutes les 60 s (`revalidate = 60`) |
 
 ## Passer à la base de données (quand la cliente aura choisi)
@@ -30,7 +30,7 @@ Tout le stockage passe par une seule interface : `lib/reviews/store.ts`.
      approved_at timestamptz
    );
    ```
-3. Implémenter les deux méthodes de `lib/reviews/db-store.ts` :
+3. Implémenter les deux méthodes de `server/services/reviews/db-store.ts` :
    - `create(review)` : insérer avec `status = 'pending'`
    - `listApproved()` : sélectionner `status = 'approved'`, du plus récent au plus ancien
 4. Ajouter les variables (`DATABASE_URL`, `DATABASE_KEY`…) dans `.env.local` et chez l'hébergeur, puis `REVIEWS_DRIVER=database`.

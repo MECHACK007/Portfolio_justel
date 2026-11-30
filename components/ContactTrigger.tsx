@@ -1,6 +1,6 @@
 "use client";
 
-import { openContactMenu } from "@/lib/site-state";
+import { openContactMenu } from "@/components/site-state";
 
 /** Bouton qui ouvre le menu de contact flottant (utilisable partout dans le site). */
 export default function ContactTrigger({

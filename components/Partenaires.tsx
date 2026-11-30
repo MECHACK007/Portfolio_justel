@@ -1,5 +1,6 @@
 import Image from "next/image";
 import data from "@/data/partenaires.json";
+import { getSectionItems } from "@/server/services/sections";
 import SectionHead from "./SectionHead";
 
 /** Pastille de logo : image si `logo` est renseigné, sinon initiale sur dégradé. */
@@ -27,8 +28,9 @@ function Badge({ name, logo, wide = false }: { name: string; logo?: string; wide
  * Pause au survol ou au focus ; bords fondus ; la liste est dupliquée pour une boucle sans saut
  * (le doublon est masqué aux lecteurs d'écran). Mouvement réduit : rangée défilable à la main.
  */
-export default function Partenaires() {
-  const items = data.items as { name: string; relation: string; logo?: string; logoWide?: boolean }[];
+export default async function Partenaires() {
+  const rows = await getSectionItems<(typeof data.items)[number]>("partenaires");
+  const items = rows as { name: string; relation: string; logo?: string; logoWide?: boolean }[];
 
   return (
     <section id="partenaires" aria-labelledby="partenaires-title" className="scroll-mt-20 overflow-hidden py-20 sm:py-28">

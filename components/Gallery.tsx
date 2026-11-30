@@ -1,13 +1,14 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import data from "@/data/gallery.json";
+import { getGallery } from "@/server/services/content";
 import Section from "./Section";
 
 // Galerie + lightbox chargées à part (sous la ligne de flottaison)
 const MediaGallery = dynamic(() => import("./MediaGallery"));
 
 /** Galerie (accueil) : seulement 3 photos + bouton vers la page complète photos & vidéos. */
-export default function Gallery() {
+export default async function Gallery() {
+  const data = await getGallery();
   return (
     <Section id="galerie" eyebrow={data.eyebrow} title={data.title}>
       <MediaGallery photos={data.photos.slice(0, 3)} layout="preview" />
