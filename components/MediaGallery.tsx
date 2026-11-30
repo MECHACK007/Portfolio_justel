@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export type Photo = { src: string; alt: string; w: number; h: number; span: string; blur?: string; pos?: string; cat?: string };
 export type Category = { id: string; label: string };
-export type Video = { title: string; poster: string; youtubeId: string; src: string };
+export type Video = { title: string; poster: string; youtubeId: string; src: string; /** Lien externe (Vimeo, Facebook…) : ouvert dans un nouvel onglet. */ href?: string };
 type Current = { kind: "photo"; item: Photo } | { kind: "video"; item: Video } | null;
 
 /**
@@ -203,6 +203,12 @@ export default function MediaGallery({
                       allowFullScreen
                       className="h-full w-full"
                     />
+                  ) : current.item.href ? (
+                    <div className="grid h-full place-items-center p-8 text-center text-blush">
+                      <a href={current.item.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                        Voir la vidéo <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                   ) : (
                     <div className="grid h-full place-items-center p-8 text-center text-blush">
                       <p>

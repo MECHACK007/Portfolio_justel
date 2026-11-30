@@ -1,16 +1,18 @@
 import { NextResponse } from "next/server";
-import { isRateLimited } from "@/lib/rate-limit";
-import { MailConfigError } from "@/lib/mailer";
-import { reviewSchema } from "@/lib/reviews/schema";
-import { getReviewStore } from "@/lib/reviews/store";
+import { isRateLimited } from "@/server/services/rate-limit";
+import { ipFrom, sameOrigin } from "@/server/security/request";
+import { MailConfigError } from "@/server/mail/mailer";
+import { reviewSchema } from "@/shared/schemas/review";
+import { getReviewStore } from "@/server/services/reviews/store";
 
 // Runtime Node.js ; route dynamique (comme /api/contact).
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  if (isRateLimited(`reviews:${ip}`)) {
+  if (!sameOrigin(req.headers)) return NextResponse.json({ ok: false, error: "Requête refusée." }, { status: 403 });
+  const ip = ipFrom(req.headers);
+  if (await isRateLimited(`reviews:${ip}`)) {
     return NextResponse.json({ ok: false, error: "Trop d'envois récents. Réessayez dans quelques minutes." }, { status: 429 });
   }
 

@@ -1,9 +1,11 @@
 import data from "@/data/formations.json";
+import { getSectionItems } from "@/server/services/sections";
 import ReasonLink from "./ReasonLink";
 import ScrollReveal from "./ScrollReveal";
 
 /** Formations : une carte détaillée par programme (durée, format, niveau, public, tarif, programme, résultats). */
-export default function Formations() {
+export default async function Formations() {
+  const items = await getSectionItems<(typeof data.items)[number]>("formations");
   const L = data.labels;
   return (
     <section id="formations" aria-labelledby="form-title" className="scroll-mt-24 bg-petal/50 py-16 sm:py-24">
@@ -15,7 +17,7 @@ export default function Formations() {
         </ScrollReveal>
 
         <ul className="grid gap-6 lg:grid-cols-2">
-          {data.items.map((f, i) => {
+          {items.map((f, i) => {
             const meta = [
               [L.duration, f.duration],
               [L.format, f.format],

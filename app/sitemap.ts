@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/profile";
-import expertise from "@/data/expertise.json";
+import { siteUrl } from "@/shared/profile";
+import { getSectionItems } from "@/server/services/sections";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const expertise = await getSectionItems<{ slug: string }>("expertise");
+  const ambassadrices = await getSectionItems<{ slug: string }>("ambassadrices");
   return [
     { url: siteUrl, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/conferences-formations`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
@@ -10,7 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/lamuka`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/academie`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/galerie`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${siteUrl}/avis`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
-    ...expertise.items.map((i) => ({ url: `${siteUrl}/expertise/${i.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 })),
+    { url: `${siteUrl}/avis`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.5 },
+    { url: `${siteUrl}/laisser-un-avis`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
+    ...ambassadrices.map((a) => ({ url: `${siteUrl}/womancode/ambassadrices/${a.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 })),
+    ...expertise.map((i) => ({ url: `${siteUrl}/expertise/${i.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 })),
   ];
 }

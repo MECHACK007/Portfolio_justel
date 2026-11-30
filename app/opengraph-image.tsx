@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { findLogo, logoDataUrl } from "@/lib/logo";
-import { profile } from "@/lib/profile";
+import { findLogo, logoDataUrl } from "@/server/services/logo";
+import { profile } from "@/shared/profile";
 
 // Image Open Graph générée au build, avec le logo (ou le placeholder « DJP »)
 export const alt = `${profile.name} — ${profile.titles[0]}`;

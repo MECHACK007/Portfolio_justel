@@ -1,5 +1,7 @@
 import Link from "next/link";
 import data from "@/data/conferences.json";
+import { getConferenceEvents } from "@/server/services/content";
+import { getSectionItems } from "@/server/services/sections";
 import Counter from "./Counter";
 import ReasonLink from "./ReasonLink";
 import ScrollReveal from "./ScrollReveal";
@@ -12,13 +14,14 @@ type Evt = { year: string; name: string; city: string; country: string; role: st
  * Conférences & formations — version COURTE pour l'accueil : chiffres, carte et 3 repères
  * (dernières interventions s'il y en a, sinon thèmes de conférence), puis un lien vers la page complète.
  */
-export default function Conferences() {
+export default async function Conferences() {
   const { teaser } = data;
-  const events = data.events as Evt[];
+  const events = (await getConferenceEvents()) as Evt[];
+  const themes = await getSectionItems<(typeof data.themes)[number]>("themes");
   const items =
     events.length > 0
       ? events.slice(0, teaser.eventsCount).map((e) => ({ lead: e.year, title: e.name, sub: `${e.city}, ${e.country} · ${e.role}` }))
-      : data.themes.slice(0, teaser.eventsCount).map((t, i) => ({ lead: String(i + 1).padStart(2, "0"), title: t.title, sub: t.text }));
+      : themes.slice(0, teaser.eventsCount).map((t, i) => ({ lead: String(i + 1).padStart(2, "0"), title: t.title, sub: t.text }));
 
   return (
     <section id="conferences" aria-labelledby="conferences-title" className="scroll-mt-20 bg-petal/50 py-16 sm:py-24">

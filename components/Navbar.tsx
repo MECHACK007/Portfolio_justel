@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
-import { profile } from "@/lib/profile";
+import { profile } from "@/shared/profile";
 
 /**
  * Barre de navigation : transparente en haut, floue + rose translucide après scroll.

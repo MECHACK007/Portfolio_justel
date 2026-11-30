@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { findLogo, findLogoMark } from "@/lib/logo";
-import { profile } from "@/lib/profile";
+import { findLogo, findLogoMark } from "@/server/services/logo";
+import { profile } from "@/shared/profile";
 
 type Props = {
   /** Hauteur du logo : sm 28 px · md 40 px · lg 72 px · xl 88 px */

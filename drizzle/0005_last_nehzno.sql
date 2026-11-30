@@ -1,0 +1,1 @@
+ALTER TABLE `testimonials` ADD `en_attente` boolean DEFAULT false NOT NULL;

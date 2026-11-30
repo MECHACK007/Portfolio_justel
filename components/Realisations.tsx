@@ -1,11 +1,13 @@
 import data from "@/data/realisations.json";
+import { getSectionItems } from "@/server/services/sections";
 import Counter from "./Counter";
 import ScrollReveal from "./ScrollReveal";
 import SectionHead from "./SectionHead";
 import { Check } from "./icons";
 
 /** Mes réalisations : bandeau de chiffres animés sur fond d'encre + liste de réalisations. */
-export default function Realisations() {
+export default async function Realisations() {
+  const items = await getSectionItems<(typeof data.items)[number]>("realisations");
   return (
     <section id="realisations" aria-labelledby="realisations-title" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -30,7 +32,7 @@ export default function Realisations() {
         </ScrollReveal>
 
         <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {data.items.map((it, i) => (
+          {items.map((it, i) => (
             <li key={it}>
               <ScrollReveal delay={(i % 3) * 0.06} className="h-full">
                 <div className="flex h-full gap-4 rounded-3xl bg-white p-6 shadow-[0_10px_40px_-14px_rgba(27,21,32,0.14)]">

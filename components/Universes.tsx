@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import data from "@/data/universes.json";
+import { getSectionItems } from "@/server/services/sections";
 import Section from "./Section";
 import ScrollReveal from "./ScrollReveal";
 
@@ -16,11 +17,12 @@ const themes = [
  * (#womancode, #lamuka, #academie) utilisée par le menu. Desktop : le panneau survolé (ou focalisé)
  * s'élargit via flex-grow, CSS pur. Mobile : cartes empilées.
  */
-export default function Universes() {
+export default async function Universes() {
+  const items = await getSectionItems<(typeof data.items)[number]>("universes");
   return (
     <Section id="univers" eyebrow={data.eyebrow} title={data.title}>
       <ul className="flex flex-col gap-5 lg:min-h-[40rem] lg:flex-row">
-        {data.items.map((u, i) => {
+        {items.map((u, i) => {
           const t = themes[i % themes.length];
           return (
             <li
@@ -42,7 +44,7 @@ export default function Universes() {
 
                   <div className="relative lg:min-w-[17rem]">
                     <div className="flex items-center gap-4">
-                      <Image src={u.logo} alt="" width={56} height={56} className="h-14 w-14 rounded-2xl shadow-md" />
+                      {u.logo && <Image src={u.logo} alt="" width={56} height={56} className="h-14 w-14 rounded-2xl shadow-md" />}
                       <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${t.role}`}>{u.role}</p>
                     </div>
                     <h3 className="mt-6 font-display text-3xl font-semibold leading-tight sm:text-4xl">{u.name}</h3>
@@ -65,7 +67,7 @@ export default function Universes() {
                           <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                         </Link>
                       )}
-                      <a
+                      {u.url && (<a
                         href={u.url}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -74,7 +76,7 @@ export default function Universes() {
                       >
                         {data.cta}
                         <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-                      </a>
+                      </a>)}
                     </div>
                   </div>
                 </article>

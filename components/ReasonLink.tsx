@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { selectContactReason } from "@/lib/site-state";
+import { selectContactReason } from "@/components/site-state";
 
 /**
  * Lien vers le formulaire de contact avec un motif présélectionné.

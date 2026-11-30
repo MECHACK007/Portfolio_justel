@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { contactSchema } from "@/lib/contact-schema";
-import { CONTACT_REASONS, links } from "@/lib/profile";
-import { REASON_KEY, onContactReason } from "@/lib/site-state";
+import { contactSchema } from "@/shared/schemas/contact";
+import { CONTACT_REASONS, links } from "@/shared/profile";
+import { REASON_KEY, onContactReason } from "@/components/site-state";
 
 type Status = "idle" | "sending" | "success" | "error";
 type Errors = Partial<Record<string, string>>;

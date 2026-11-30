@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { markReady } from "@/lib/site-state";
+import { markReady } from "@/components/site-state";
 
 // Doit rester synchronisé avec les durées CSS (.preloader dans globals.css) : compteur 1,5 s + rideau 0,8 s
 const TOTAL_MS = 2350;

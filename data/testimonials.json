@@ -35,11 +35,24 @@
   "page": {
     "title": "Laisser un avis",
     "intro": "Vous avez assisté à une conférence, suivi une formation ou travaillé avec Do-Justel ? Partagez votre expérience en quelques lignes.",
-    "listTitle": "Ce qu'ils en disent",
-    "emptyList": "Soyez la première personne à laisser un avis.",
     "moderation": "Votre avis sera lu avant d'être publié sur le site.",
     "consent": "J'accepte que mon avis (nom et fonction) soit publié sur ce site après validation.",
     "success": "Merci pour votre avis ! Il sera publié après validation.",
-    "back": "← Retour à l'accueil"
+    "back": "← Retour à l'accueil",
+    "seeAll": "Voir tous les avis",
+    "asideTitle": "Avant d'écrire",
+    "points": [
+      "Votre avis est lu avant d'être publié.",
+      "Seuls votre nom et votre fonction apparaissent.",
+      "Aucune adresse email n'est demandée."
+    ]
+  },
+  "list": {
+    "eyebrow": "Témoignages",
+    "title": "Ce qu'ils en disent",
+    "intro": "Les retours de personnes qui ont assisté à une conférence, suivi une formation ou travaillé avec Do-Justel.",
+    "back": "← Retour à l'accueil",
+    "empty": "Aucun avis publié pour l'instant. Soyez la première personne à en laisser un.",
+    "leave": "Laisser un avis"
   }
 }

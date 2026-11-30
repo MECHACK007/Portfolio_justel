@@ -1,0 +1,149 @@
+{
+  "_note": "Ambassadrices WomanCode. Textes issus des documents Word remis par le client ; photos optimisées dans /public/images/ambassadrices.",
+  "eyebrow": "Le réseau",
+  "title": "Les ambassadrices WomanCode",
+  "intro": "Entrepreneures, formatrices, créatrices d'emplois : des femmes engagées qui portent la vision de WomanCode dans leur communauté et inspirent la prochaine génération.",
+  "cta": "Découvrir son histoire",
+  "page": {
+    "eyebrow": "Ambassadrice WomanCode",
+    "back": "← Retour à WomanCode",
+    "backHref": "/womancode#ambassadrices",
+    "storyTitle": "Son histoire",
+    "venturesTitle": "Ses initiatives",
+    "domainsTitle": "Ses domaines",
+    "socialsTitle": "Retrouvez-la en ligne",
+    "moreTitle": "Les autres ambassadrices",
+    "ctaTitle": "Rejoindre le réseau des ambassadrices",
+    "ctaText": "Vous partagez les valeurs de WomanCode et souhaitez porter ce mouvement dans votre ville ? Écrivez-nous.",
+    "cta": "Nous écrire",
+    "reason": "Devenir ambassadrice WomanCode"
+  },
+  "items": [
+    {
+      "name": "Jess Emmanuelle IPARI BOUANGA",
+      "slug": "jess-emmanuelle-ipari-bouanga",
+      "role": "Présidente des Ambassadrices WomanCode",
+      "activity": "Entrepreneure & Formatrice",
+      "location": "Brazzaville, République du Congo",
+      "photo": "/images/ambassadrices/jess-emmanuelle-ipari-bouanga.webp",
+      "pos": "50% 25%",
+      "featured": true,
+      "quote": "Pour moi, WomanCode représente la force de la solidarité féminine : avancer ensemble, révéler nos talents et transformer notre potentiel en opportunités concrètes.",
+      "bio": [
+        "Passionnée par la beauté et l'entrepreneuriat, je suis maquilleuse professionnelle, coiffeuse, formatrice et promotrice de Manue Makeup Academy, un espace dédié à la formation et à l'autonomisation des jeunes filles et des femmes dans les métiers de la beauté.",
+        "À travers mon parcours, j'ai choisi de faire de ma passion un levier d'indépendance économique et de création d'opportunités pour d'autres femmes.",
+        "Aujourd'hui, en tant que Présidente des Ambassadrices WomanCode, je suis fière de contribuer à une communauté qui encourage les femmes à croire en elles, à développer leur leadership et à oser réaliser leurs ambitions."
+      ],
+      "firstPerson": true,
+      "ventures": [
+        [
+          "Manue Makeup Academy",
+          "Un espace dédié à la formation et à l'autonomisation des jeunes filles et des femmes dans les métiers de la beauté."
+        ]
+      ],
+      "tags": [
+        "Maquillage professionnel",
+        "Coiffure",
+        "Formation",
+        "Entrepreneuriat",
+        "Leadership féminin"
+      ],
+      "socials": [
+        [
+          "Instagram",
+          "Manue Makeup"
+        ],
+        [
+          "Facebook",
+          "Manue Makeup"
+        ],
+        [
+          "TikTok",
+          "Manue Makeup"
+        ]
+      ]
+    },
+    {
+      "name": "MANDZILA Gault Nature",
+      "slug": "mandzila-gault-nature",
+      "role": "Ambassadrice WomanCode",
+      "activity": "Entrepreneure · Gérante de Shammah Traiteur · Coordinatrice d'événements",
+      "photo": "/images/ambassadrices/mandzila-gault-nature.webp",
+      "pos": "50% 18%",
+      "bio": [
+        "Professionnelle expérimentée dans la gestion d'établissements et la coordination d'événements, MANDZILA Gault Nature est la gérante de Shammah Traiteur, une entreprise basée à Brazzaville depuis 2022, spécialisée dans l'organisation et la gestion d'événements professionnels et privés.",
+        "Dotée de solides compétences en organisation, en management d'équipes et en optimisation des opérations, elle se distingue également par son engagement envers les questions sociales et l'égalité de genre.",
+        "Ambassadrice de WomanCode, elle met son expérience entrepreneuriale et sa sensibilité communautaire au service de la promotion du leadership féminin, de l'autonomisation des femmes et de l'inclusion sociale."
+      ],
+      "ventures": [
+        [
+          "Shammah Traiteur",
+          "Entreprise basée à Brazzaville depuis 2022, spécialisée dans l'organisation et la gestion d'événements professionnels et privés."
+        ]
+      ],
+      "tags": [
+        "Gestion d'établissements",
+        "Coordination d'événements",
+        "Management d'équipes",
+        "Optimisation des opérations",
+        "Égalité de genre",
+        "Inclusion sociale"
+      ],
+      "socials": [
+        [
+          "Facebook",
+          "Shammah Traiteur"
+        ],
+        [
+          "TikTok",
+          "https://www.tiktok.com/@shammahtraiteur"
+        ]
+      ]
+    },
+    {
+      "name": "Priscille Idéale OKATO",
+      "slug": "priscille-ideale-okato",
+      "role": "Ambassadrice WomanCode",
+      "activity": "Entrepreneure",
+      "location": "Brazzaville, République du Congo",
+      "photo": "/images/ambassadrices/priscille-ideale-okato.webp",
+      "pos": "45% 25%",
+      "quote": "WomanCode est bien plus qu'une communauté : c'est une force collective qui nous encourage à croire en nos capacités, à oser entreprendre et à devenir des actrices du changement.",
+      "bio": [
+        "Mon aventure avec WomanCode a commencé à travers le programme Elengue Mwassi Connekt, une expérience qui a contribué à renforcer ma confiance en moi, mon leadership et ma volonté d'entreprendre.",
+        "Aujourd'hui, je suis promotrice de IDÉAL LAVAGE BY MWASI YA BWANIA SOLUTION et de IDÉALE BOUTIQUE NA NDAKO, deux initiatives à travers lesquelles je souhaite créer des opportunités et valoriser le potentiel des femmes.",
+        "Mon ambition est de continuer à grandir tout en inspirant d'autres femmes à révéler leur potentiel."
+      ],
+      "firstPerson": true,
+      "ventures": [
+        [
+          "IDÉAL LAVAGE BY MWASI YA BWANIA SOLUTION",
+          "Initiative entrepreneuriale"
+        ],
+        [
+          "IDÉALE BOUTIQUE NA NDAKO",
+          "Initiative entrepreneuriale"
+        ]
+      ],
+      "tags": [
+        "Entrepreneuriat",
+        "Leadership",
+        "Programme Elengue Mwassi Connekt"
+      ],
+      "socials": [
+        [
+          "Facebook",
+          "https://www.facebook.com/priscilleideale.ideake.75"
+        ],
+        [
+          "Facebook (page)",
+          "https://www.facebook.com/profile.php?id=100063716600689"
+        ],
+        [
+          "TikTok",
+          "https://www.tiktok.com/@priscille.idale.o"
+        ]
+      ]
+    }
+  ]
+}

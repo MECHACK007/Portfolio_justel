@@ -1,4 +1,6 @@
 import data from "@/data/conferences.json";
+import { getConferenceEvents } from "@/server/services/content";
+import { getSectionItems } from "@/server/services/sections";
 import Counter from "./Counter";
 import ReasonLink from "./ReasonLink";
 import ScrollReveal from "./ScrollReveal";
@@ -7,9 +9,13 @@ import GeoExplorer from "./GeoExplorer";
 type Evt = { year: string; name: string; city: string; country: string; role: string; attendees: string; theme: string; summary: string };
 
 /** Conférences — version COMPLÈTE (page dédiée) : chiffres, carte, toutes les interventions, thèmes, bandeau, invitation. */
-export default function ConferencesFull() {
-  const logos = [...data.logos, ...data.logos];
-  const events = data.events as Evt[];
+export default async function ConferencesFull() {
+  const [themes, institutions] = await Promise.all([
+    getSectionItems<(typeof data.themes)[number]>("themes"),
+    getSectionItems<(typeof data.logos)[number]>("institutions"),
+  ]);
+  const logos = [...institutions, ...institutions];
+  const events = (await getConferenceEvents()) as Evt[];
   return (
     <section id="conferences" aria-labelledby="conf-title" className="scroll-mt-24 py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -51,7 +57,7 @@ export default function ConferencesFull() {
                     <span className="rounded-full bg-petal px-3 py-1 text-xs font-semibold">{e.role}</span>
                   </div>
                   <h4 className="mt-3 text-lg font-semibold">{e.name}</h4>
-                  <p className="text-sm text-plum/70">{e.city}, {e.country} · {e.attendees}</p>
+                  <p className="text-sm text-plum/70">{e.city}, {e.country}{e.attendees ? ` · ${e.attendees}` : ""}</p>
                   <p className="mt-3 text-sm font-semibold text-rose-deep">{e.theme}</p>
                   <p className="mt-2 text-sm leading-relaxed text-plum/80">{e.summary}</p>
                 </article>
@@ -69,7 +75,7 @@ export default function ConferencesFull() {
 
         <h3 className="mb-6 mt-16 font-display text-2xl font-semibold sm:text-3xl">{data.themesTitle}</h3>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {data.themes.map((t, i) => (
+          {themes.map((t, i) => (
             <li key={t.title}>
               <ScrollReveal delay={(i % 3) * 0.08} className="h-full">
                 <div className="h-full rounded-3xl border border-rose-soft/50 bg-white p-6">
@@ -86,7 +92,7 @@ export default function ConferencesFull() {
       <div className="marquee mt-16 overflow-hidden border-y border-rose-soft/40 py-6" aria-label={data.logosTitle}>
         <ul className="marquee-track gap-12 pr-12">
           {logos.map((l, i) => (
-            <li key={i} aria-hidden={i >= data.logos.length} className="whitespace-nowrap font-display text-2xl italic text-plum/60">{l.name}</li>
+            <li key={i} aria-hidden={i >= institutions.length} className="whitespace-nowrap font-display text-2xl italic text-plum/60">{l.name}</li>
           ))}
         </ul>
       </div>

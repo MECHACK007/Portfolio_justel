@@ -1,7 +1,7 @@
-import { links, profile } from "@/lib/profile";
+import { links, profile } from "@/shared/profile";
 import Image from "next/image";
-import { findCv } from "@/lib/cv";
-import { findCreditLogo } from "@/lib/logo";
+import { findCv } from "@/server/services/cv";
+import { findCreditLogo } from "@/server/services/logo";
 import Logo from "./Logo";
 
 /** Pied de page : logo, liens, réseaux, citation. */
@@ -27,7 +27,7 @@ export default function Footer() {
           <nav aria-label="Pied de page">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-gold">Navigation</p>
             <ul className="columns-1 gap-8 space-y-2 sm:columns-2 [&>li]:break-inside-avoid">
-              {[...profile.nav.map((l) => ({ ...l, href: "/" + l.href })), { label: "Conférences & formations", href: "/conferences-formations" }, { label: "Galerie photos & vidéos", href: "/galerie" }, { label: "Laisser un avis", href: "/avis" }, ...(cv ? [{ label: "Télécharger mon CV", href: cv }] : [])].map((l) => (
+              {[...profile.nav.map((l) => ({ ...l, href: "/" + l.href })), { label: "Conférences & formations", href: "/conferences-formations" }, { label: "Galerie photos & vidéos", href: "/galerie" }, { label: "Avis des visiteurs", href: "/avis" }, { label: "Laisser un avis", href: "/laisser-un-avis" }, ...(cv ? [{ label: "Demander mon CV", href: cv }] : [])].map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="hover:text-gold">{l.label}</a>
                 </li>
@@ -47,7 +47,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-blush/15 pt-6 text-sm text-blush/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {profile.name} · {profile.location}
+            <a href="/admin/login" rel="nofollow" aria-label="Connexion administrateur" className="cursor-default hover:text-blush/60">©</a> {new Date().getFullYear()} {profile.name} · {profile.location}
           </p>
           {/* Crédit : le logo s'affiche automatiquement si /public/mb-rosca.svg|png existe */}
           <p className="flex items-center gap-2 sm:justify-end">
