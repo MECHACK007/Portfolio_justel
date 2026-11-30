@@ -23,4 +23,4 @@ export const iconBtnCls =
  * `w` doit faire partie des tailles autorisées par Next (16…384, 640, 750, 828, 1080…).
  */
 export const thumbUrl = (src: string, w: 128 | 256 | 384 | 640 = 384) =>
-  src.endsWith(".svg") ? src : `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=70`;
+  src.endsWith(".svg") ? src : `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75`;
