@@ -19,6 +19,7 @@ const FILTERS: { id: Filter; label: string }[] = [
 ];
 
 const L = "block text-sm font-semibold";
+const DATE_FR = (d: Date) => d.toLocaleString("fr-FR", { day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " (UTC)";
 
 /** Note en étoiles (lecture seule). */
 function StarRow({ value }: { value: number }) {
@@ -131,8 +132,12 @@ export default async function TestimonialsAdmin({ searchParams }: { searchParams
                       <span className="font-display text-lg font-extrabold group-hover:text-rose-deep">{r.nom}</span>
                       <StarRow value={r.rating} />
                       {r.enAttente ? <Pill tone="rose" icon="clock">À examiner</Pill> : r.publie ? <Pill tone="green" icon="eye">Publié</Pill> : <Pill tone="amber" icon="eyeOff">Masqué</Pill>}
+                      {r.consentAt && <Pill tone="green" icon="shieldCheck">Consentement donné</Pill>}
                     </span>
                     {r.organisation && <span className="block text-sm text-plum/55">{r.organisation}</span>}
+                    <span className="mt-1 block text-xs text-plum/50">
+                      {r.consentAt ? `✓ ${r.nom} a accepté la publication de son avis (nom et fonction) le ${DATE_FR(r.consentAt)}.` : "Ajouté par l'administratrice : pas de consentement en ligne enregistré."}
+                    </span>
                     <span className="mt-2 block line-clamp-2 text-[0.95rem] italic leading-relaxed text-plum/75 group-open:hidden">« {r.texte} »</span>
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blush px-3 py-1.5 text-sm font-bold text-rose-deep">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import Stars from "./Stars";
 
@@ -12,6 +12,24 @@ type Item = { quote: string; name: string; role: string; rating?: number };
  */
 export default function TestimonialsCarousel({ items }: { items: Item[] }) {
   const track = useRef<HTMLUListElement>(null);
+  // Bouton grisé quand on ne peut plus aller dans ce sens (début ou fin de la liste)
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const update = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setEdge({ start: el.scrollLeft <= 2, end: el.scrollLeft >= max - 2 });
+  }, []);
+
+  // Recalcul à l'affichage et quand la largeur change (rotation du téléphone, redimensionnement)
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [update]);
 
   const go = (dir: 1 | -1) => {
     const el = track.current;
@@ -25,6 +43,7 @@ export default function TestimonialsCarousel({ items }: { items: Item[] }) {
       <ul
         ref={track}
         tabIndex={0}
+        onScroll={update}
         className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((t, i) => (
@@ -46,10 +65,10 @@ export default function TestimonialsCarousel({ items }: { items: Item[] }) {
         ))}
       </ul>
       <div className="mt-6 flex gap-3">
-        <button type="button" onClick={() => go(-1)} aria-label="Témoignage précédent" className="btn btn-ghost !h-11 !w-11 !p-0">
+        <button type="button" onClick={() => go(-1)} disabled={edge.start} aria-label="Témoignage précédent" className="btn btn-ghost !h-11 !w-11 !p-0 disabled:pointer-events-none disabled:opacity-30 disabled:grayscale">
           ←
         </button>
-        <button type="button" onClick={() => go(1)} aria-label="Témoignage suivant" className="btn btn-ghost !h-11 !w-11 !p-0">
+        <button type="button" onClick={() => go(1)} disabled={edge.end} aria-label="Témoignage suivant" className="btn btn-ghost !h-11 !w-11 !p-0 disabled:pointer-events-none disabled:opacity-30 disabled:grayscale">
           →
         </button>
       </div>

@@ -21,6 +21,7 @@ export default async function GaleriePage() {
         title="Photos & vidéos"
         intro="Conférences, formations, coulisses : quelques instants du parcours."
         back="← Retour à l'accueil"
+        backHref="/#galerie"
       />
       <section aria-label="Galerie" className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28">
         <MediaGallery photos={data.photos} videos={data.videos} categories={data.categories} layout="full" />

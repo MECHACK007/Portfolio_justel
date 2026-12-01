@@ -4,6 +4,7 @@ import data from "@/data/universes.json";
 import { getSectionItems } from "@/server/services/sections";
 import Section from "./Section";
 import ScrollReveal from "./ScrollReveal";
+import SiteLink from "./SiteLink";
 
 /** Thèmes visuels des 3 panneaux : clair / sombre (contraste central) / chaud. */
 const themes = [
@@ -67,16 +68,16 @@ export default async function Universes() {
                           <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                         </Link>
                       )}
-                      {u.url && (<a
-                        href={u.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`btn group w-full sm:w-auto ${"moreHref" in u && u.moreHref ? `border-[1.5px] ${t.ghost}` : "btn-primary"}`}
-                        aria-label={`${data.cta} ${u.name} (nouvel onglet)`}
-                      >
-                        {data.cta}
-                        <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-                      </a>)}
+                      {u.url && (
+                        <SiteLink
+                          href={u.url}
+                          name={u.name}
+                          className={`btn group w-full sm:w-auto ${"moreHref" in u && u.moreHref ? `border-[1.5px] ${t.ghost}` : "btn-primary"}`}
+                        >
+                          {data.cta}
+                          <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                        </SiteLink>
+                      )}
                     </div>
                   </div>
                 </article>

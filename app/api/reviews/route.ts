@@ -35,7 +35,7 @@ export async function POST(req: Request) {
 
   const { name, role, rating, message } = parsed.data;
   try {
-    await getReviewStore().create({ name, role: role || undefined, rating, message });
+    await getReviewStore().create({ name, role: role || undefined, rating, message, consent: true });
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("[reviews] enregistrement impossible :", e instanceof Error ? e.message : e);

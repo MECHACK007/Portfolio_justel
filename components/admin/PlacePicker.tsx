@@ -167,10 +167,16 @@ export default function PlacePicker({
   mode,
   data,
   cityLabel = "Ville",
+  names = { city: "name", country: "country" },
+  coords = true,
 }: {
   mode: "world" | "congo";
   data?: Record<string, unknown>;
   cityLabel?: string;
+  /** Noms des champs envoyés au formulaire (par défaut name / country ; ex. ville / pays pour une conférence). */
+  names?: { city: string; country: string };
+  /** Envoie aussi le code du pays et les coordonnées GPS (cachés). Inutile pour une conférence datée. */
+  coords?: boolean;
 }) {
   const initialCode = mode === "congo" ? "CG" : String(data?.code ?? "");
   const [code, setCode] = useState(initialCode);
@@ -178,6 +184,21 @@ export default function PlacePicker({
   const [city, setCity] = useState(String(data?.name ?? ""));
   const [lat, setLat] = useState(data?.lat === undefined ? "" : String(data.lat));
   const [lon, setLon] = useState(data?.lon === undefined ? "" : String(data.lon));
+
+  // Pays déjà enregistré sous forme de nom seulement (ex. une conférence existante) : on retrouve son code pour pouvoir chercher ses villes
+  useEffect(() => {
+    if (mode === "congo" || code || !country) return;
+    const ctl = new AbortController();
+    const fold = (x: string) => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+    fetchItems(`/api/admin/places?type=country&q=${encodeURIComponent(country)}`, ctl.signal)
+      .then(({ items }) => {
+        const m = items.find((i) => fold(String(i.name)) === fold(country)) ?? items[0];
+        if (m) setCode(String(m.code));
+      })
+      .catch(() => {});
+    return () => ctl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule fois, à l'ouverture du formulaire
+  }, []);
 
   const loadCountries = useCallback(
     async (q: string, signal: AbortSignal): Promise<Item[]> =>
@@ -197,11 +218,15 @@ export default function PlacePicker({
 
   return (
     <>
-      <input type="hidden" name="name" value={city} />
-      <input type="hidden" name="country" value={country} />
-      <input type="hidden" name="code" value={code} />
-      <input type="hidden" name="lat" value={lat} />
-      <input type="hidden" name="lon" value={lon} />
+      <input type="hidden" name={names.city} value={city} />
+      <input type="hidden" name={names.country} value={country} />
+      {coords && (
+        <>
+          <input type="hidden" name="code" value={code} />
+          <input type="hidden" name="lat" value={lat} />
+          <input type="hidden" name="lon" value={lon} />
+        </>
+      )}
       {mode === "world" && (
         <Combo
           label="Pays"

@@ -29,8 +29,17 @@ function Badge({ name, logo, wide = false }: { name: string; logo?: string; wide
  * (le doublon est masqué aux lecteurs d'écran). Mouvement réduit : rangée défilable à la main.
  */
 export default async function Partenaires() {
-  const rows = await getSectionItems<(typeof data.items)[number]>("partenaires");
-  const items = rows as { name: string; relation: string; logo?: string; logoWide?: boolean }[];
+  const [rows, insts] = await Promise.all([
+    getSectionItems<(typeof data.items)[number]>("partenaires"),
+    getSectionItems<{ name: string; logo?: string }>("institutions"),
+  ]);
+  const partners = rows as { name: string; relation: string; logo?: string; logoWide?: boolean }[];
+  // Les institutions (rubrique admin « Institutions ») s'ajoutent aux partenaires, sans doublon de nom
+  const known = new Set(partners.map((p) => p.name.trim().toLowerCase()));
+  const extra = insts
+    .filter((i) => !known.has(i.name.trim().toLowerCase()))
+    .map((i) => ({ name: i.name, relation: "Institution", logo: i.logo, logoWide: true }));
+  const items = [...partners, ...extra];
 
   return (
     <section id="partenaires" aria-labelledby="partenaires-title" className="scroll-mt-20 overflow-hidden py-20 sm:py-28">

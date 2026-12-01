@@ -6,8 +6,8 @@
   "cta": "Découvrir son histoire",
   "page": {
     "eyebrow": "Ambassadrice WomanCode",
-    "back": "← Retour à WomanCode",
-    "backHref": "/womancode#ambassadrices",
+    "back": "← Retour aux ambassadrices",
+    "backHref": "/#ambassadrices-accueil",
     "storyTitle": "Son histoire",
     "venturesTitle": "Ses initiatives",
     "domainsTitle": "Ses domaines",

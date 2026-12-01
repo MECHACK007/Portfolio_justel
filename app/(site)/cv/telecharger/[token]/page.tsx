@@ -20,6 +20,7 @@ export default async function CvDownloadPage({ params }: { params: Promise<{ tok
             : "Ce lien est invalide, a expiré, a déjà été utilisé ou a été révoqué. Vous pouvez refaire une demande."
         }
         back="← Retour à l'accueil"
+        backHref="/#apropos"
       />
       <section className="mx-auto max-w-3xl px-5 pb-24 sm:px-8">
         {valid ? (

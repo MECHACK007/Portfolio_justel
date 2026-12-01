@@ -84,8 +84,19 @@ async function main() {
     const items = SECTION_FILES[def.id] ?? [];
     for (let i = 0; i < items.length; i++) {
       const cle = `site:${def.id}:${i}`;
-      const [exists] = await db.select({ id: t.siteItems.id }).from(t.siteItems).where(eq(t.siteItems.cle, cle)).limit(1);
-      if (exists) continue;
+      const [exists] = await db.select({ id: t.siteItems.id, data: t.siteItems.data }).from(t.siteItems).where(eq(t.siteItems.cle, cle)).limit(1);
+      if (exists) {
+        // Élément déjà en base : on ne touche à rien, sauf à ajouter les images d'origine qui lui manquent (ex. logos des institutions)
+        const cur = JSON.parse(exists.data) as Record<string, unknown>;
+        const src = toStored(def, items[i]) as Record<string, unknown>;
+        const missing = def.fields.filter((f) => (f.type === "image" || f.type === "images") && cur[f.key] === undefined && src[f.key] !== undefined);
+        if (missing.length) {
+          for (const f of missing) cur[f.key] = src[f.key];
+          await db.update(t.siteItems).set({ data: JSON.stringify(cur) }).where(eq(t.siteItems.id, exists.id));
+          report.rubriques++;
+        }
+        continue;
+      }
       await db.insert(t.siteItems).values({ section: def.id, data: JSON.stringify(toStored(def, items[i])), ordre: i + 1, cle });
       report.rubriques++;
     }
