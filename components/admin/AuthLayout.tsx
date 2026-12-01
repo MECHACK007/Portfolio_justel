@@ -28,7 +28,10 @@ export default function AuthLayout({
         <div aria-hidden="true" className="dots pointer-events-none absolute right-12 top-1/3 h-24 w-36 text-blush/20" />
         <p className="relative text-xs font-bold uppercase tracking-[0.22em] text-gold">Espace admin</p>
         <div className="relative">
-          <p className="font-script text-5xl leading-tight text-blush">« L&apos;excellence est ma signature »</p>
+          {/* Espaces insécables : les guillemets restent collés aux mots ; text-balance répartit en deux lignes égales ; le « ouvrant déborde dans la marge pour aligner le texte */}
+          <p className="max-w-md font-script text-4xl leading-tight text-blush [text-wrap:balance] xl:text-5xl">
+            <span className="-ml-[0.6em] inline-block w-[0.6em] text-gold">«</span>L&apos;excellence est ma&nbsp;signature&nbsp;<span className="text-gold">»</span>
+          </p>
           <p className="mt-4 max-w-sm text-blush/65">Gérez la galerie, les conférences, les témoignages et les demandes de CV du site.</p>
         </div>
         <ul className="relative grid gap-3 text-sm text-blush/75">
