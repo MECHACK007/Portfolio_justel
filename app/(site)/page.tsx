@@ -13,6 +13,7 @@ import Partenaires from "@/components/Partenaires";
 import Testimonials from "@/components/Testimonials";
 import Gallery from "@/components/Gallery";
 import Contact from "@/components/Contact";
+import ScrollJump from "@/components/ScrollJump";
 import { links, profile, siteUrl } from "@/shared/profile";
 
 // Données structurées schema.org « Person »
@@ -47,6 +48,7 @@ export default function Home() {
       <Testimonials />
       <Gallery />
       <Contact />
+      <ScrollJump />
     </main>
   );
 }
