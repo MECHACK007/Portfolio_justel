@@ -13,6 +13,7 @@
     "backup": "tsx --env-file-if-exists=.env.local scripts/backup.ts",
     "audit": "npm audit --omit=dev",
     "import-content": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/import-content.ts",
+    "upload-media": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/upload-media.ts",
     "optimize-images": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/optimize-images.ts"
   },
   "dependencies": {
