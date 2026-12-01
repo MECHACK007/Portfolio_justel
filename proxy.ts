@@ -12,6 +12,10 @@ export function proxy(req: NextRequest) {
   const open = PUBLIC.some((r) => r.test(pathname));
   const hasCookie = req.cookies.has("__Host-djp_admin");
   const res = !open && !hasCookie ? NextResponse.redirect(new URL("/admin/login", req.url)) : NextResponse.next();
+  // Page demandée sans être connecté (ex. lien d'un e-mail) : on s'en souvient 10 min pour y revenir après la connexion + 2FA
+  if (!open && !hasCookie && req.method === "GET" && pathname.startsWith("/admin/")) {
+    res.cookies.set("djp_next", encodeURIComponent(pathname + req.nextUrl.search), { httpOnly: true, sameSite: "lax", secure: req.nextUrl.protocol === "https:", path: "/admin", maxAge: 600 });
+  }
   res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   res.headers.set("Cache-Control", "no-store");
   return res;

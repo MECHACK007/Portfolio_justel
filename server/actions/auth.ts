@@ -14,6 +14,7 @@ import { constantTime, isBlocked, recordAttempt } from "@/server/auth/throttle";
 import { randomToken, sha256 } from "@/server/security/crypto";
 import { verifyAnonymousCsrf, verifySessionCsrf } from "@/server/security/csrf";
 import { assertSameOrigin, currentIp } from "@/server/security/request";
+import { takeNextPath } from "@/server/auth/next";
 import { rateLimited } from "@/server/security/ratelimit";
 import { esc, transporter } from "@/server/mail/mailer";
 import { siteBase } from "@/server/services/cv-requests";
@@ -88,7 +89,7 @@ export async function verify2fa(_p: State, fd: FormData): Promise<State> {
     success = true;
     return {};
   });
-  if (success) redirect("/admin");
+  if (success) redirect(await takeNextPath());
   return out;
 }
 
