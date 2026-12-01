@@ -185,8 +185,11 @@ export async function decideCv(_p: State, fd: FormData): Promise<State> {
     const n = idSchema.parse(fd.get("id"));
     const action = String(fd.get("action"));
     if (action === "autoriser") {
-      if (!(await authorizeCvRequest(n))) return { error: "Cette demande ne peut pas être autorisée." };
+      const sent = await authorizeCvRequest(n);
+      if (!sent) return { error: "Cette demande ne peut pas être autorisée." };
       await audit(s.admin.id, "cv_autorise", String(n), ip);
+      revalidatePath("/admin", "layout");
+      return { ok: `Demande acceptée : le lien de téléchargement a été envoyé à ${sent.email}.` };
     } else if (action === "refuser" || action === "revoquer") {
       await setCvStatus(n, action === "refuser" ? "refusee" : "revoquee");
       await audit(s.admin.id, action === "refuser" ? "cv_refuse" : "cv_revoque", String(n), ip);
