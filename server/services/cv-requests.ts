@@ -12,11 +12,6 @@ export const siteBase = () => (process.env.SITE_URL ?? process.env.NEXT_PUBLIC_S
 const ttlHours = () => Math.max(1, Number(process.env.CV_LINK_TTL_HOURS ?? 48) || 48);
 export const STATUT_LABEL = { en_attente: "En attente", autorisee: "Autorisée", refusee: "Refusée", revoquee: "Révoquée" } as const;
 
-const wrap = (inner: string) =>
-  `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1b1520;line-height:1.6">${inner}</div>`;
-const button = (href: string, label: string) =>
-  `<p><a href="${esc(href)}" style="display:inline-block;background:#c8176f;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${esc(label)}</a></p>`;
-
 /** Enregistre la demande (en attente) et prévient Do-Justel : la décision se prend dans l'admin. */
 export async function createCvRequest(d: CvRequestInput) {
   const db = getDb();
@@ -55,10 +50,39 @@ export async function createCvRequest(d: CvRequestInput) {
   } catch (e) {
     console.error("[cv] email admin non envoyé :", e instanceof Error ? e.message : e); // la demande reste visible dans l'admin
   }
+
+  // Confirmation de réception au demandeur (indépendante de l'e-mail ci-dessus : l'un ne bloque pas l'autre)
+  try {
+    const prenom = d.nom.trim().split(/\s+/)[0];
+    await transporter().sendMail({
+      from: process.env.MAIL_FROM!,
+      to: d.email,
+      subject: "Votre demande de CV a bien été reçue — Do-Justel PIANDA",
+      text: `Bonjour ${d.nom},\n\nVotre demande de CV a bien été reçue. Je l'examine et je vous réponds rapidement : si elle est acceptée, vous recevrez par e-mail un lien de téléchargement personnel (valable ${ttlHours()} h, utilisable une seule fois).\n\nDo-Justel PIANDA`,
+      html: emailLayout({
+        preheader: "Votre demande est bien arrivée. Réponse très bientôt.",
+        eyebrow: "Demande reçue",
+        title: `Merci ${prenom} !`,
+        body: `<p style="margin:0 0 16px">Votre demande de CV est bien arrivée jusqu'à moi.</p>
+          <p style="margin:0 0 16px">Je l'examine avec attention. <strong>Si elle est acceptée, vous recevrez un deuxième e-mail</strong> contenant votre lien de téléchargement personnel.</p>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0 4px">
+            ${infoRow("Valable", `<strong>${ttlHours()} heures</strong> après l'envoi du lien`)}
+            ${infoRow("Utilisation", "Une seule fois, pour vous seul·e")}
+          </table>
+          <p style="margin:22px 0 10px;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:${C.muted}">Rappel de votre demande</p>
+          ${quoteBox(d.motif)}
+          <p style="margin:26px 0 0">À très bientôt,<br><strong style="color:${C.plum}">Do-Justel PIANDA</strong></p>`,
+        note: "Vous n'êtes pas à l'origine de cette demande ? Ignorez simplement cet e-mail : aucun lien ne vous sera envoyé sans mon accord.",
+      }),
+      attachments: [logoAttachment],
+    });
+  } catch (e) {
+    console.error("[cv] confirmation au demandeur non envoyée :", e instanceof Error ? e.message : e);
+  }
 }
 
 /** Autorise : jeton aléatoire (32 octets) stocké haché, usage unique, expirant ; lien envoyé au demandeur. */
-export async function authorizeCvRequest(id: number) {
+export async function authorizeCvRequest(id: number): Promise<{ email: string } | false> {
   const db = getDb();
   const [r] = await db.select().from(t.cvRequests).where(eq(t.cvRequests.id, id)).limit(1);
   if (!r || (r.statut !== "en_attente" && r.statut !== "refusee" && r.statut !== "revoquee")) return false;
@@ -87,13 +111,12 @@ export async function authorizeCvRequest(id: number) {
       }),
       attachments: [logoAttachment],
     });
-  
   } catch (e) {
     // Email non parti : on annule l'autorisation pour ne pas laisser un jeton que personne ne connaît
     await db.update(t.cvRequests).set({ statut: r.statut, tokenHash: null, expireLe: null }).where(eq(t.cvRequests.id, id));
     throw e;
   }
-  return true;
+  return { email: r.email };
 }
 
 export async function setCvStatus(id: number, statut: "refusee" | "revoquee") {
