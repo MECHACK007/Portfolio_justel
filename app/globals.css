@@ -420,6 +420,24 @@ html.pre-wait .word {
   }
 }
 
+/* Téléphone : moins de mouvement (étiquettes immobiles, halos fixes, apparition plus discrète) */
+@media (max-width: 639px) {
+  .float-y,
+  .blob {
+    animation: none;
+  }
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 /* Carte interactive : pulsation des points (transform + opacity) */
 @keyframes pin-pulse {
   0% {
