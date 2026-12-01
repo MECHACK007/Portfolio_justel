@@ -256,10 +256,13 @@ export const SECTIONS: SectionDef[] = [
     label: "Institutions",
     item: "une institution",
     icon: "building",
-    description: "Les institutions et partenaires du bandeau défilant de la page Conférences & formations.",
-    publicHref: "/conferences-formations",
+    description: "Les institutions : nom sur la page Conférences & formations, nom + logo dans le bandeau Partenaires de l'accueil.",
+    publicHref: "/#partenaires",
     titleKey: "name",
-    fields: [{ key: "name", label: "Nom de l'institution", type: "text", required: true, wide: true }],
+    fields: [
+      { key: "name", label: "Nom de l'institution", type: "text", required: true, wide: true },
+      { key: "logo", label: "Logo", type: "image", wide: true, hint: "Le logo s'affiche dans le bandeau Partenaires de l'accueil. Tous formats ; fond transparent ou blanc de préférence." },
+    ],
   },
   {
     id: "lieux",

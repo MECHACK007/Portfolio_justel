@@ -120,6 +120,8 @@ export const testimonials = mysqlTable("testimonials", {
   publie: boolean("publie").notNull().default(true),
   /** Avis déposé par un visiteur, pas encore examiné : masqué du site tant qu'il n'est pas publié. */
   enAttente: boolean("en_attente").notNull().default(false),
+  /** Date à laquelle le visiteur a coché « J'accepte que mon avis soit publié » (preuve du consentement). Vide : avis ajouté par l'admin. */
+  consentAt: datetime("consent_at", { mode: "date", fsp: 3 }),
   createdAt: now(),
 });
 

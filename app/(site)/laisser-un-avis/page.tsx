@@ -17,7 +17,7 @@ export default function LaisserUnAvisPage() {
   const { page } = testimonials;
   return (
     <main id="main">
-      <PageHeader eyebrow="Votre avis compte" title={page.title} intro={page.intro} back={page.back} />
+      <PageHeader eyebrow="Votre avis compte" title={page.title} intro={page.intro} back={page.back} backHref="/#temoignages" />
 
       <section aria-label={page.title} className="mx-auto grid max-w-6xl items-start gap-10 px-5 pb-20 sm:px-8 sm:pb-28 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-14">
         <ScrollReveal>

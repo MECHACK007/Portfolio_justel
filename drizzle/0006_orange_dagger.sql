@@ -1,0 +1,1 @@
+ALTER TABLE `testimonials` ADD `consent_at` datetime(3);

@@ -3,6 +3,7 @@ import { getConferenceEvents } from "@/server/services/content";
 import { getSectionItems } from "@/server/services/sections";
 import Counter from "./Counter";
 import ReasonLink from "./ReasonLink";
+import ComingSoonButton from "./ComingSoonButton";
 import ScrollReveal from "./ScrollReveal";
 import GeoExplorer from "./GeoExplorer";
 
@@ -99,7 +100,15 @@ export default async function ConferencesFull() {
 
       <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-3 px-5 sm:flex-row sm:justify-center sm:px-8">
         <ReasonLink reason={data.invite.reason}>{data.invite.label}</ReasonLink>
-        <a href={data.mediaKit.href} download className="btn btn-ghost">{data.mediaKit.label}</a>
+        <ComingSoonButton
+          available={data.mediaKit.available}
+          href={data.mediaKit.href}
+          title={data.mediaKit.soonTitle}
+          message={data.mediaKit.soonText}
+          className="btn btn-ghost"
+        >
+          {data.mediaKit.label}
+        </ComingSoonButton>
       </div>
     </section>
   );

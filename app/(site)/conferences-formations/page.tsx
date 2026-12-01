@@ -17,7 +17,7 @@ export default function ConferencesFormationsPage() {
   const { page } = data;
   return (
     <main id="main">
-      <PageHeader eyebrow="Do-Justel PIANDA" title={page.title} intro={page.intro} back={page.back} tabs={page.tabs} />
+      <PageHeader eyebrow="Do-Justel PIANDA" title={page.title} intro={page.intro} back={page.back} backHref="/#conferences" tabs={page.tabs} />
       <ConferencesFull />
       <Albums />
       <Formations />

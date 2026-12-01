@@ -65,28 +65,36 @@
   ],
   "logos": [
     {
-      "name": "PNUD Congo"
+      "name": "PNUD Congo",
+      "logo": "/images/partenaires/pnud-logo.png"
     },
     {
-      "name": "Google Women Techmakers"
+      "name": "Google Women Techmakers",
+      "logo": "/images/partenaires/google-wtm.png"
     },
     {
-      "name": "Ambassade des États-Unis"
+      "name": "Ambassade des États-Unis",
+      "logo": "/images/partenaires/us-embassy-logo.png"
     },
     {
-      "name": "Société Générale"
+      "name": "Société Générale",
+      "logo": "/images/partenaires/societe-generale-logo.png"
     },
     {
-      "name": "MTN Congo"
+      "name": "MTN Congo",
+      "logo": "/images/partenaires/mtn-carre.png"
     },
     {
-      "name": "ESGAE"
+      "name": "ESGAE",
+      "logo": "/images/partenaires/esgae-logo.png"
     },
     {
-      "name": "CRL YALI Dakar"
+      "name": "CRL YALI Dakar",
+      "logo": "/images/partenaires/yali-logo.png"
     },
     {
-      "name": "Yekolab"
+      "name": "Yekolab",
+      "logo": "/images/partenaires/yekolab-logo.png"
     }
   ],
   "invite": {
@@ -95,7 +103,11 @@
   },
   "mediaKit": {
     "label": "Télécharger le kit média (PDF)",
-    "href": "/kit-media.pdf"
+    "href": "/kit-media.pdf",
+    "_note": "Passez « available » à true quand le vrai kit est déposé dans /public/kit-media.pdf : le bouton le télécharge alors directement.",
+    "available": false,
+    "soonTitle": "Kit média bientôt disponible",
+    "soonText": "Le kit média est en cours de préparation. Il sera bientôt disponible au téléchargement."
   },
   "teaser": {
     "title": "Conférences & médias",

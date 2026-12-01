@@ -43,6 +43,13 @@
       "when": 1795994732407,
       "tag": "0005_last_nehzno",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1796143999829,
+      "tag": "0006_orange_dagger",
+      "breakpoints": true
     }
   ]
 }

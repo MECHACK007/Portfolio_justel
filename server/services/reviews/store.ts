@@ -10,7 +10,7 @@ import { refreshPublic } from "@/server/services/cache";
  * Pour brancher une base de données : implémenter `databaseStore` (db-store.ts)
  * et définir REVIEWS_DRIVER=database. Aucune autre modification nécessaire.
  */
-export type NewReview = { name: string; role?: string; rating: number; message: string };
+export type NewReview = { name: string; role?: string; rating: number; message: string; /** Le visiteur a coché la case de consentement à la publication. */ consent?: boolean };
 export type PublicReview = NewReview & { id: string; createdAt?: string };
 
 export interface ReviewStore {
@@ -50,6 +50,7 @@ export const mysqlStore: ReviewStore = {
       rating: Math.min(5, Math.max(1, Math.round(review.rating))),
       publie: false,
       enAttente: true,
+      consentAt: review.consent ? new Date() : null,
     });
     refreshPublic();
     // Notification facultative : un e-mail non configuré ne doit pas faire échouer l'envoi de l'avis

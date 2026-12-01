@@ -2,9 +2,12 @@ import Image from "next/image";
 import PageHeader from "./PageHeader";
 import ScrollReveal from "./ScrollReveal";
 import ReasonLink from "./ReasonLink";
+import SiteLink from "./SiteLink";
 
 export type UniverseData = {
   back: string;
+  /** Retour à l'accueil, sur la section de cet univers (ex. « /#lamuka »). */
+  backHref?: string;
   eyebrow: string;
   title: string;
   intro: string;
@@ -37,7 +40,7 @@ export type UniverseData = {
 export default function UniversePage({ data, children }: { data: UniverseData; children?: React.ReactNode }) {
   return (
     <main id="main">
-      <PageHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} back={data.back} />
+      <PageHeader eyebrow={data.eyebrow} title={data.title} intro={data.intro} back={data.back} backHref={data.backHref} />
 
       <section aria-label={`${data.eyebrow} en chiffres`} className="px-5 pb-6 sm:px-8">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -143,9 +146,9 @@ export default function UniversePage({ data, children }: { data: UniverseData; c
           <p className="relative mt-4 text-blush/80">{data.ctaText}</p>
           <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <ReasonLink reason={data.reason}>{data.ctaContact}</ReasonLink>
-            <a href={data.siteUrl} target="_blank" rel="noopener noreferrer" className="btn bg-blush text-plum hover:bg-petal">
+            <SiteLink href={data.siteUrl} name={data.eyebrow} className="btn bg-blush text-plum hover:bg-petal">
               {data.ctaSite} <span aria-hidden="true">↗</span>
-            </a>
+            </SiteLink>
           </div>
         </div>
       </section>

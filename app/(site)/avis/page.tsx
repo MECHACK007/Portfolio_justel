@@ -24,7 +24,7 @@ export default async function AvisPage() {
 
   return (
     <main id="main">
-      <PageHeader eyebrow={list.eyebrow} title={list.title} intro={list.intro} back={list.back} />
+      <PageHeader eyebrow={list.eyebrow} title={list.title} intro={list.intro} back={list.back} backHref="/#temoignages" />
 
       <section aria-label={list.title} className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
         {/* Bandeau : note moyenne + accès au formulaire */}

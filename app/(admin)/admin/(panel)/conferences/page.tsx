@@ -1,6 +1,7 @@
 import ActionForm, { Submit } from "@/components/admin/ActionForm";
 import { btnDangerCls, btnGhostCls, inputCls, thumbUrl } from "@/components/admin/styles";
 import Icon from "@/components/admin/Icon";
+import PlacePicker from "@/components/admin/PlacePicker";
 import { paginate, pageHref } from "@/components/admin/paginate";
 import { Card, EmptyState, PageHeader, Pagination, Pill, cardCls } from "@/components/admin/ui";
 import { deleteConference, saveConference } from "@/server/actions/content";
@@ -30,14 +31,8 @@ function Fields({ c }: { c?: ConferenceRow }) {
           <span className="mb-1.5 block">Date</span>
           <input name="date" type="date" required defaultValue={c?.date.toISOString().slice(0, 10)} className={inputCls} />
         </label>
-        <label className={L}>
-          <span className="mb-1.5 block">Ville</span>
-          <input name="ville" required maxLength={100} defaultValue={c?.ville} placeholder="Brazzaville" className={inputCls} />
-        </label>
-        <label className={L}>
-          <span className="mb-1.5 block">Pays</span>
-          <input name="pays" required maxLength={100} defaultValue={c?.pays} placeholder="Congo" className={inputCls} />
-        </label>
+        {/* Pays puis ville : listes déroulantes avec recherche (on tape une lettre, la liste se filtre) */}
+        <PlacePicker mode="world" names={{ city: "ville", country: "pays" }} coords={false} data={c ? { name: c.ville, country: c.pays } : undefined} />
         <label className={L}>
           <span className="mb-1.5 block">Thème</span>
           <input name="theme" maxLength={300} defaultValue={c?.theme} placeholder="Sujet de l'intervention" className={inputCls} />
