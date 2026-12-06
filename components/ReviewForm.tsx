@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { reviewSchema } from "@/shared/schemas/review";
 import { ArrowRight, Check } from "./icons";
@@ -13,6 +13,7 @@ const field =
 const label = "mb-1.5 block text-sm font-semibold";
 const RATING_LABELS = ["Décevant", "Moyen", "Bien", "Très bien", "Excellent"];
 const MAX = 1000;
+const MAX_PHOTO = 5 * 1024 * 1024;
 
 /** Formulaire d'avis : note en étoiles, validation zod côté client, envoi vers /api/reviews. */
 export default function ReviewForm({
@@ -33,6 +34,33 @@ export default function ReviewForm({
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState("");
+  const [photo, setPhoto] = useState<{ file: File; url: string } | null>(null);
+
+  // Libère l'aperçu (URL locale) quand on change de photo, qu'on la retire ou qu'on quitte la page
+  const urlRef = useRef("");
+  useEffect(() => () => URL.revokeObjectURL(urlRef.current), []);
+  function setPhotoFile(file: File | null) {
+    URL.revokeObjectURL(urlRef.current);
+    urlRef.current = file ? URL.createObjectURL(file) : "";
+    setPhoto(file ? { file, url: urlRef.current } : null);
+  }
+
+  function pickPhoto(file: File | null) {
+    if (file && !(file.type.startsWith("image/") || /\.(heic|heif|avif)$/i.test(file.name))) {
+      setErrors((p) => ({ ...p, photo: "Choisissez une image (JPEG, PNG, WebP, HEIC…)." }));
+      return setPhotoFile(null);
+    }
+    if (file && file.size > MAX_PHOTO) {
+      setErrors((p) => ({ ...p, photo: "Photo trop lourde (5 Mo maximum)." }));
+      return setPhotoFile(null);
+    }
+    setErrors((p) => {
+      const x = { ...p };
+      delete x.photo;
+      return x;
+    });
+    setPhotoFile(file);
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -57,13 +85,23 @@ export default function ReviewForm({
     setErrors({});
     setStatus("sending");
     try {
-      const res = await fetch("/api/reviews", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
+      // Multipart : la photo est facultative (absente = avis sans portrait)
+      const out = new FormData();
+      out.set("name", parsed.data.name);
+      out.set("role", parsed.data.role ?? "");
+      out.set("rating", String(parsed.data.rating));
+      out.set("message", parsed.data.message);
+      out.set("consent", "true");
+      out.set("website", parsed.data.website ?? "");
+      if (photo) out.set("photo", photo.file);
+      const res = await fetch("/api/reviews", { method: "POST", body: out });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error || "Erreur d'envoi.");
       setStatus("success");
       form.reset();
       setRating(0);
       setLength(0);
+      setPhotoFile(null);
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "Erreur d'envoi.");
       setStatus("error");
@@ -104,6 +142,7 @@ export default function ReviewForm({
       noValidate
       onChange={(e) => {
         const n = (e.target as unknown as HTMLInputElement).name;
+        if (n === "photo") return; // l'erreur de photo est gérée par pickPhoto
         setErrors((prev) => {
           if (!prev[n]) return prev;
           const next = { ...prev };
@@ -195,6 +234,42 @@ export default function ReviewForm({
           {...err("message")}
         />
         {msg("message")}
+      </div>
+
+      {/* Photo facultative */}
+      <div>
+        <span className={label}>
+          Votre photo <span className="font-normal text-plum/50">(facultatif)</span>
+        </span>
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl bg-blush/50 p-3">
+          <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-plum/10">
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element -- aperçu local (blob) avant envoi
+              <img src={photo.url} alt="Aperçu de votre photo" className="h-full w-full object-cover" />
+            ) : (
+              <span aria-hidden="true" className="text-2xl text-plum/25">☺</span>
+            )}
+          </span>
+          <div className="grid min-w-0 flex-1 gap-1.5">
+            <input
+              id="rv-photo"
+              type="file"
+              name="photo"
+              accept="image/*,.heic,.heif,.avif"
+              onChange={(e) => pickPhoto(e.target.files?.[0] ?? null)}
+              aria-label="Ajouter une photo (facultatif)"
+              className="block w-full text-sm file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-rose-deep file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-plum"
+              {...err("photo")}
+            />
+            <span className="text-xs text-plum/55">Un portrait, de face de préférence · 5 Mo maximum. Sans photo, votre avis s&apos;affiche avec votre initiale.</span>
+            {photo && (
+              <button type="button" onClick={() => { setPhotoFile(null); const i = document.getElementById("rv-photo") as HTMLInputElement | null; if (i) i.value = ""; }} className="w-fit text-xs font-semibold text-rose-deep underline underline-offset-2">
+                Retirer la photo
+              </button>
+            )}
+          </div>
+        </div>
+        {msg("photo")}
       </div>
 
       {/* Consentement */}

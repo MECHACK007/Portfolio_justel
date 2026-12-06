@@ -71,6 +71,8 @@ export const IMAGE_PROFILES = {
   photo: { max: 1920, target: 350 * 1024 },
   /** Logos et pictogrammes : affichés petits. */
   logo: { max: 800, target: 80 * 1024 },
+  /** Portraits d'avis et de témoignages : petits cercles, légers. */
+  avatar: { max: 640, target: 60 * 1024 },
 } as const;
 export type ImageProfile = keyof typeof IMAGE_PROFILES;
 

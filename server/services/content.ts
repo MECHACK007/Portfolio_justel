@@ -49,7 +49,7 @@ export async function getGallery() {
 export async function getTestimonials() {
   const rows = await fromDb(() => getDb().select().from(t.testimonials).where(eq(t.testimonials.publie, true)).orderBy(desc(t.testimonials.createdAt)));
   if (!rows) return testimonials;
-  return { ...testimonials, items: rows.map((r) => ({ quote: r.texte, name: r.nom, role: r.organisation, rating: r.rating })) };
+  return { ...testimonials, items: rows.map((r) => ({ quote: r.texte, name: r.nom, role: r.organisation, rating: r.rating, photo: r.photo ?? undefined })) };
 }
 
 export async function getConferenceEvents() {

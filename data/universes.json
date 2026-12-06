@@ -9,7 +9,7 @@
       "name": "WomanCode",
       "role": "Cofondatrice & Présidente",
       "hook": "Une organisation devenue une référence en matière d'inclusion numérique au Congo, qui œuvre pour la promotion des femmes dans les métiers de la technologie, de l'innovation et de l'entrepreneuriat.",
-      "logo": "/images/universes/womancode.svg",
+      "logo": "/images/logos/womancode.webp",
       "url": "https://womancode.example.com",
       "tags": [
         "Formations",
@@ -36,7 +36,7 @@
       "name": "Lamuka Communication",
       "role": "Fondatrice & CEO",
       "hook": "Accompagne les entreprises, institutions et organisations dans leur stratégie de communication, leur marketing digital, leur branding, leur visibilité et leur transformation numérique.",
-      "logo": "/images/universes/lamuka.svg",
+      "logo": "/images/logos/lamuka.webp",
       "url": "https://lamuka.example.com",
       "tags": [
         "Communication",
@@ -58,7 +58,7 @@
       "name": "Académie Digitale",
       "role": "Formatrice",
       "hook": "Conçoit et anime des formations professionnelles pour développer les compétences numériques et le leadership.",
-      "logo": "/images/universes/formations.svg",
+      "logo": "/images/logos/academie-digitale.webp",
       "url": "https://academie.example.com",
       "tags": [
         "Marketing digital",

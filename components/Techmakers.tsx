@@ -1,8 +1,9 @@
 import Image from "next/image";
 import data from "@/data/techmakers.json";
 import ScrollReveal from "./ScrollReveal";
+import Link from "next/link";
 
-/** Google Women Techmakers : bloc court avec badge et rôle d'ambassadrice. */
+/** Google Women Techmakers : bloc court avec badge et rôle d'ambassadrice ; le bouton mène à la page détaillée /women-techmakers. */
 export default function Techmakers() {
   return (
     <section id="techmakers" aria-labelledby="techmakers-title" className="scroll-mt-20 py-12 sm:py-16">
@@ -25,14 +26,9 @@ export default function Techmakers() {
             <p className="mt-4 max-w-2xl leading-relaxed text-blush/80">{data.text}</p>
           </div>
 
-          <a
-            href={data.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn bg-blush text-plum hover:bg-petal"
-          >
-            {data.cta} <span aria-hidden="true">↗</span>
-          </a>
+          <Link href="/women-techmakers" className="btn bg-blush text-plum hover:bg-petal">
+            {data.cta} <span aria-hidden="true">→</span>
+          </Link>
         </ScrollReveal>
       </div>
     </section>

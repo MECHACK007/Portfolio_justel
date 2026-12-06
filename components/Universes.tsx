@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import data from "@/data/universes.json";
+import initiatives from "@/data/initiatives.json";
 import { getSectionItems } from "@/server/services/sections";
 import Section from "./Section";
 import ScrollReveal from "./ScrollReveal";
@@ -45,7 +46,7 @@ export default async function Universes() {
 
                   <div className="relative lg:min-w-[17rem]">
                     <div className="flex items-center gap-4">
-                      {u.logo && <Image src={u.logo} alt="" width={56} height={56} className="h-14 w-14 rounded-2xl shadow-md" />}
+                      {u.logo && <Image src={u.logo} alt={`Logo ${u.name}`} width={160} height={96} className="h-20 w-32 shrink-0 rounded-2xl bg-white object-contain p-1.5 shadow-md ring-1 ring-black/5" />}
                       <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${t.role}`}>{u.role}</p>
                     </div>
                     <h3 className="mt-6 font-display text-3xl font-semibold leading-tight sm:text-4xl">{u.name}</h3>
@@ -86,6 +87,12 @@ export default async function Universes() {
           );
         })}
       </ul>
+      <ScrollReveal className="mt-12 flex justify-center">
+        <Link href="/realisations" className="btn btn-ghost group !px-8 !py-4 shadow-md shadow-plum/10">
+          {initiatives.homeCta}
+          <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </Link>
+      </ScrollReveal>
     </Section>
   );
 }

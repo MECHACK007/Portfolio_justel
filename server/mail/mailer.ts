@@ -84,7 +84,7 @@ export async function sendContactEmails(d: ContactInput) {
  * Avis d'un visiteur : notification à Do-Justel pour MODÉRATION (rien n'est publié automatiquement).
  * `saved` = l'avis est déjà enregistré dans l'admin (Témoignages → À examiner) ; sinon le bloc JSON à copier est fourni.
  */
-export async function sendReviewForModeration(r: { name: string; role?: string; rating: number; message: string }, saved = false) {
+export async function sendReviewForModeration(r: { name: string; role?: string; rating: number; message: string; hasPhoto?: boolean }, saved = false) {
   const t = transporter();
   const plainStars = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
   const role = r.role?.trim();

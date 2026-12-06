@@ -7,6 +7,8 @@ import { conferenceSchema, idSchema, legendeSchema, testimonialSchema } from "@/
 import { getDb, t } from "@/server/db";
 import { audit } from "@/server/services/audit";
 import { storage } from "@/server/storage";
+import { removeTestimonialPhoto, storeTestimonialPhoto } from "@/server/services/testimonial-photo";
+import { UploadError } from "@/server/storage/image";
 import { parseVideoUrl } from "@/shared/video";
 import { isGalleryCategory } from "@/shared/gallery";
 import { authorizeCvRequest, setCvStatus } from "@/server/services/cv-requests";
@@ -137,17 +139,41 @@ export async function saveTestimonial(_p: State, fd: FormData): Promise<State> {
     const { s, ip } = await guard(fd);
     const parsed = testimonialSchema.safeParse(Object.fromEntries(fd));
     if (!parsed.success) return { error: "Vérifiez les champs (nom et texte de 10 caractères minimum)." };
-    const values = { ...parsed.data, publie: bool(fd.get("publie")), enAttente: false };
     const db = getDb();
     const rawId = String(fd.get("id") ?? "");
-    if (rawId) {
-      const n = idSchema.parse(rawId);
-      await db.update(t.testimonials).set(values).where(eq(t.testimonials.id, n));
-      await audit(s.admin.id, "temoignage_modification", String(n), ip);
-    } else {
-      await db.insert(t.testimonials).values(values);
-      await audit(s.admin.id, "temoignage_ajout", values.nom, ip);
+    const n = rawId ? idSchema.parse(rawId) : null;
+    const [existing] = n ? await db.select({ photo: t.testimonials.photo }).from(t.testimonials).where(eq(t.testimonials.id, n)).limit(1) : [];
+
+    // Photo facultative : nouvelle photo, conservation de l'actuelle, ou retrait
+    let photo = existing?.photo ?? null;
+    const file = fd.get("photo__file");
+    let added: string | null = null;
+    if (file instanceof File && file.size > 0) {
+      try {
+        added = await storeTestimonialPhoto(Buffer.from(await file.arrayBuffer()));
+      } catch (e) {
+        if (e instanceof UploadError) return { error: e.message };
+        throw e;
+      }
+      photo = added;
+    } else if (fd.get("photo__remove") === "on") {
+      photo = null;
     }
+
+    const values = { ...parsed.data, photo, publie: bool(fd.get("publie")), enAttente: false };
+    try {
+      if (n) {
+        await db.update(t.testimonials).set(values).where(eq(t.testimonials.id, n));
+        await audit(s.admin.id, "temoignage_modification", String(n), ip);
+      } else {
+        await db.insert(t.testimonials).values(values);
+        await audit(s.admin.id, "temoignage_ajout", values.nom, ip);
+      }
+    } catch (e) {
+      await removeTestimonialPhoto(added); // pas de fichier orphelin si l'enregistrement échoue
+      throw e;
+    }
+    if (existing?.photo && existing.photo !== photo) await removeTestimonialPhoto(existing.photo);
     refreshPublic();
     return { ok: "Enregistré." };
   });
@@ -170,7 +196,9 @@ export async function deleteTestimonial(_p: State, fd: FormData): Promise<State>
   return run(async () => {
     const { s, ip } = await guard(fd);
     const n = idSchema.parse(fd.get("id"));
+    const [row] = await getDb().select({ photo: t.testimonials.photo }).from(t.testimonials).where(eq(t.testimonials.id, n)).limit(1);
     await getDb().delete(t.testimonials).where(eq(t.testimonials.id, n));
+    await removeTestimonialPhoto(row?.photo);
     await audit(s.admin.id, "temoignage_suppression", String(n), ip);
     refreshPublic();
     return { ok: "Supprimé." };

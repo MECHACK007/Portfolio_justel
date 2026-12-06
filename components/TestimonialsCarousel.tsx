@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import Image from "next/image";
 import Stars from "./Stars";
 
-type Item = { quote: string; name: string; role: string; rating?: number };
+type Item = { quote: string; name: string; role: string; rating?: number; photo?: string | null; photoPos?: string };
 
 /**
  * Carrousel léger : défilement horizontal natif (scroll-snap) + boutons.
@@ -52,9 +53,13 @@ export default function TestimonialsCarousel({ items }: { items: Item[] }) {
               {t.rating ? <Stars value={t.rating} className="mb-3 text-xl" /> : null}
               <blockquote className="font-display text-xl leading-relaxed">« {t.quote} »</blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-petal text-sm font-bold text-rose-deep">
-                  {t.name.charAt(0)}
-                </span>
+                {t.photo ? (
+                  <Image src={t.photo} alt={`Portrait de ${t.name}`} width={96} height={96} style={{ objectPosition: t.photoPos ?? "50% 25%" }} className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-rose-soft/60" />
+                ) : (
+                  <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-petal text-sm font-bold text-rose-deep">
+                    {t.name.charAt(0)}
+                  </span>
+                )}
                 <span className="text-sm">
                   <span className="block font-semibold">{t.name}</span>
                   <span className="text-plum/70">{t.role}</span>

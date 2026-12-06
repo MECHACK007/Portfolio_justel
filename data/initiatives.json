@@ -1,0 +1,63 @@
+{
+  "_note": "Page /realisations : présente les univers (WomanCode, Lamuka, Académie : rubrique « Univers ») puis ces autres initiatives. MASTA repris du Corporate Profile 2026 ; ALLO JUSTEL repris du Word « ALLO JUSTEL.docx » : à remplacer (fichier ou admin → Rubriques → Autres initiatives).",
+  "meta": {
+    "title": "Toutes les réalisations — Do-Justel PIANDA",
+    "description": "WomanCode, Lamuka Communication, Académie Digitale, MASTA et ALLO JUSTEL : les organisations et initiatives portées par Do-Justel PIANDA."
+  },
+  "eyebrow": "Mes réalisations",
+  "title": "Cinq initiatives, une même mission.",
+  "intro": "Organisations, entreprises et programmes : chacun porte la même conviction, faire du numérique un levier d'inclusion et de transformation.",
+  "back": "← Retour à l'accueil",
+  "homeCta": "Voir toutes les réalisations",
+  "items": [
+    {
+      "id": "masta",
+      "name": "MASTA",
+      "role": "Fondatrice & CEO · AgriTech",
+      "hook": "Connecter la terre au marché. Une infrastructure numérique agricole qui relie producteurs, coopératives, acheteurs et transporteurs : commercialisation, paiement sécurisé et logistique, pour transformer chaque récolte en opportunité économique.",
+      "url": "",
+      "tags": [
+        "Marketplace agricole",
+        "Logistique et transport",
+        "Paiement sécurisé",
+        "AgriTech"
+      ],
+      "stats": [
+        {
+          "value": "Station F",
+          "label": "parmi les 10 lauréats JIBC 2026"
+        },
+        {
+          "value": "4",
+          "label": "acteurs connectés : producteurs, acheteurs, fournisseurs, transporteurs"
+        }
+      ],
+      "moreHref": "/masta",
+      "logo": "/images/logos/masta.webp"
+    },
+    {
+      "id": "allo-justel",
+      "name": "ALLO JUSTEL",
+      "role": "Mobilité urbaine · projet en phase de conception",
+      "hook": "Votre trajet quotidien, notre engagement. Un service de transport en voitures particulières pour les élèves, les étudiants et les professionnels, avec réservation et abonnement flexibles entre le domicile, l'école, l'université et le travail.",
+      "url": "",
+      "tags": [
+        "Transport scolaire",
+        "Transport universitaire",
+        "Transport professionnel",
+        "Pass journalier, hebdomadaire, mensuel"
+      ],
+      "stats": [
+        {
+          "value": "3",
+          "label": "services : scolaire, universitaire, professionnel"
+        },
+        {
+          "value": "3",
+          "label": "pass : journalier, hebdomadaire, mensuel"
+        }
+      ],
+      "moreHref": "/allo-justel"
+    }
+  ]
+}

@@ -1,10 +1,26 @@
 {
-  "_note": "Texte basé sur le CV.",
+  "_note": "Bloc d'accueil : texte court (basé sur le CV). Détail au clic (« more ») : texte du Word « AMBASSADRICE GOOGLE WOMEN TECHMAKERS · CONGO ».",
   "eyebrow": "Google Women Techmakers",
   "badge": "Ambassadrice",
   "title": "Ambassadrice Google Women Techmakers",
-  "text": "Ambassadrice Women Techmakers de Google, Do-Justel œuvre pour l'égalité des genres dans la tech : elle anime des rencontres, accompagne des jeunes femmes et fait rayonner les talents féminins du numérique au Congo.",
   "role": "Ambassadrice Women Techmakers",
+  "text": "Ambassadrice Women Techmakers de Google, Do-Justel œuvre pour l'égalité des genres dans la tech : elle anime des rencontres, accompagne des jeunes femmes et fait rayonner les talents féminins du numérique au Congo.",
   "cta": "Découvrir le programme",
-  "url": "https://developers.google.com/womentechmakers"
+  "url": "https://developers.google.com/womentechmakers",
+  "more": {
+    "heading": "« Dare to be » : oser être, oser créer, oser inspirer",
+    "intro": "En 2023, j'ai déposé ma candidature pour devenir Ambassadrice Google Women Techmakers. J'ai été choisie par la communauté Google pour représenter Brazzaville, parmi des dizaines de candidatures. Ce jour-là, j'ai compris que ce titre n'était pas un trophée. C'était une responsabilité : celle de tendre la main aux femmes qui hésitent encore à entrer dans la technologie.",
+    "whatTitle": "Women Techmakers, c'est quoi ?",
+    "what": "C'est le programme de Google qui donne aux femmes de la tech de la visibilité, une communauté et des ressources pour s'épanouir. Les ambassadrices, plus de 1 000 dans le monde, promeuvent cette cause en organisant des événements, en prenant la parole, en créant du contenu et en accompagnant d'autres femmes. Chacune s'engage à mener des activités de leadership dans sa communauté au moins une fois par trimestre.",
+    "doTitle": "Ce que je fais au Congo",
+    "do": [
+      "J'organise des événements pour rassembler, inspirer et former.",
+      "Je fais découvrir la technologie aux femmes et aux jeunes filles, avec des mots simples et des exemples concrets.",
+      "Je prends la parole pour promouvoir la diversité et l'inclusion.",
+      "J'accompagne, je conseille, je fais le lien entre les talents congolais et les opportunités d'un réseau mondial."
+    ],
+    "whyTitle": "Pourquoi c'est important",
+    "why": "Parce qu'une jeune fille qui voit une femme réussir dans la tech se dit : « moi aussi, je peux ». Mon objectif est simple : qu'aucune femme congolaise ne pense que la technologie n'est pas pour elle.",
+    "quote": "Ensemble, nous construisons un environnement plus inclusif et équitable, propice à l'épanouissement de chaque talent féminin dans le domaine de la technologie."
+  }
 }

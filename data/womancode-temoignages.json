@@ -1,0 +1,39 @@
+{
+  "_note": "Témoignages d'apprenantes WomanCode, issus des Word « Témoignage Claime BATSIMBA MIAFOUNA » et « Témoignage Gloire-Étonnante ». Photos : public/images/temoignages.",
+  "eyebrow": "Témoignages",
+  "title": "Elles ont changé de trajectoire",
+  "intro": "Des jeunes femmes formées par WomanCode racontent ce que le numérique a changé pour elles.",
+  "items": [
+    {
+      "name": "Ankoula Othoud Gloire-Étonnante",
+      "role": "Étudiante en réseaux et télécommunications",
+      "program": "Bénéficiaire du programme Elengue Mwassi Connekt · Promotion 2023, à Gomboma",
+      "photo": "/images/temoignages/gloire-etonnante-ankoula-othoud.webp",
+      "photoAlt": "Portrait de Gloire-Étonnante Ankoula Othoud, en tailleur bleu, lors d'un événement numérique",
+      "photoPos": "50% 25%",
+      "title": "De Gomboma à Brazzaville",
+      "story": "Originaire de Gomboma, en zone rurale, Gloire-Étonnante a découvert les opportunités du numérique grâce au programme Elengue Mwassi Connekt, porté par WomanCode, alors qu'elle attendait les résultats de son baccalauréat. Après une initiation à l'informatique et une formation en Photoshop, elle a obtenu une bourse d'études de trois ans, lui permettant de rejoindre Brazzaville pour poursuivre ses études universitaires en réseaux et télécommunications.",
+      "quote": "Je remercie de tout cœur l'organisation Women Code, et particulièrement Madame Do Justel, sa présidente. Grâce à vous, je suis devenue celle que je suis aujourd'hui et je continue de construire mon avenir. Autrefois, mon ordinateur ne me servait qu'à regarder des vidéos. Vous m'avez ouvert les yeux sur les possibilités qu'offre le numérique. Mon rêve est désormais d'offrir à d'autres les mêmes opportunités, quel que soit mon domaine d'action.",
+      "closing": "De Gomboma à Brazzaville, son histoire incarne la mission de Women Code : révéler le potentiel des jeunes filles, réduire la fracture numérique en milieu rural et transformer la formation en véritables opportunités d'avenir.",
+      "links": []
+    },
+    {
+      "name": "Claime BATSIMBA MIAFOUNA",
+      "role": "Graphiste designer et photographe",
+      "program": "Formée par WomanCode · Digital Girl Leader",
+      "photo": "/images/temoignages/claime-batsimba-miafouna.webp",
+      "photoAlt": "Portrait de Claime Batsimba Miafouna devant son ordinateur portable, le menton posé sur les mains",
+      "photoPos": "50% 30%",
+      "title": "De la découverte du graphisme à la passion pour la photographie",
+      "story": "Grâce à Women Code, Claime BATSIMBA MIAFOUNA a découvert le graphisme, appris à créer des visuels et à retoucher des photos. Inspirée par le témoignage d'une photographe lors d'une conférence, elle a trouvé le courage de saisir de nouvelles opportunités et de développer sa passion. Aujourd'hui graphiste designer et photographe, elle poursuit sa formation pour perfectionner ses compétences et renforcer son expertise.",
+      "quote": "Avant Woman Code, je ne connaissais presque rien au graphisme. C'est grâce à cette formation que j'ai appris à créer des visuels et à retoucher des photos. Petit à petit, j'ai développé une passion qui m'a conduite vers la photographie. Je me souviens d'une conférence où une photographe partageait son parcours. En l'écoutant, je me suis dit que moi aussi, je pouvais tenter ma chance. Ce témoignage m'a encouragée à oser postuler et à sortir de ma zone de confort. Aujourd'hui, je suis graphiste designer et photographe, et je suis reconnaissante envers Women Code pour cette découverte, les rencontres et la confiance que cette expérience m'a apportées.",
+      "closing": "Je suis Elengue, je suis Mwassi, je suis Connecté, je suis Claime Batsimba. Fière d'être une Digital Girl Leader !",
+      "links": [
+        { "label": "Facebook", "href": "https://www.facebook.com/profile.php?id=61553023134293" },
+        { "label": "LinkedIn", "href": "https://www.linkedin.com/in/claime-batsimba-miafouna-b14702374" },
+        { "label": "Instagram", "href": "https://instagram.com/miafounabatsimba?obrf=ZmJ3cHA4MTI4Y3V4" },
+        { "label": "TikTok", "href": "https://vm.tiktok.com/ZS9DTDugXm1QD-6HbFL/" }
+      ]
+    }
+  ]
+}
