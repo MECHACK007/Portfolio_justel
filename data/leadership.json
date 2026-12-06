@@ -19,5 +19,109 @@
     "tag": "Programme",
     "title": "On arrive chez vous",
     "text": "Cofondatrice du programme « On arrive chez vous », une initiative de proximité qui rapproche les actions de sensibilisation, de formation et d'accompagnement des populations directement dans leurs communautés."
+  },
+  "yali": {
+    "_note": "Parcours YALI (photos : public/images/yali). TEXTES À FAIRE CONFIRMER par Do-Justel : rôle exact, années, lieux. Chaque chapitre : 4 photos (1re = grande, 2e = large, 3e et 4e = petites).",
+    "eyebrow": "Mon parcours YALI",
+    "title": "Young African Leaders Initiative",
+    "intro": "Membre du réseau YALI, le programme lancé par le gouvernement des États-Unis pour accompagner les jeunes leaders africains, Do-Justel PIANDA y met son leadership au service d'actions concrètes, sur le terrain, aux côtés de la jeunesse congolaise.",
+    "quote": "Transformons nos déchets en ressources, engageons-nous pour l'économie circulaire.",
+    "cta": "Voir toutes les photos",
+    "chapters": [
+      {
+        "title": "Économie circulaire",
+        "kicker": "Sensibiliser",
+        "text": "Une campagne pour changer le regard sur les déchets : ateliers, prises de parole et mobilisation des jeunes autour d'un message simple, transformer nos déchets en ressources.",
+        "photos": [
+          {
+            "src": "/images/yali/circulaire-groupe.webp",
+            "alt": "Jeunes leaders YALI réunis avec les pancartes de la campagne sur l'économie circulaire"
+          },
+          {
+            "src": "/images/yali/circulaire-pancarte.webp",
+            "alt": "Participante tenant une pancarte « Transformons nos déchets en ressources »",
+            "pos": "50% 20%"
+          },
+          {
+            "src": "/images/yali/circulaire-cadre.webp",
+            "alt": "Participants posant dans le cadre photo de la campagne YALI"
+          },
+          {
+            "src": "/images/yali/circulaire-discours.webp",
+            "alt": "Prise de parole au pupitre lors de la campagne",
+            "pos": "50% 25%"
+          }
+        ]
+      },
+      {
+        "title": "Reboisement",
+        "kicker": "Planter",
+        "text": "Pelles en main, les jeunes leaders plantent des arbres ensemble : une action durable pour l'environnement et pour les générations futures.",
+        "photos": [
+          {
+            "src": "/images/yali/reboisement-plantation.webp",
+            "alt": "Plantation d'un jeune arbre par les volontaires YALI"
+          },
+          {
+            "src": "/images/yali/reboisement-groupe.webp",
+            "alt": "Photo de groupe des participants à la journée de reboisement"
+          },
+          {
+            "src": "/images/yali/reboisement-arbre.webp",
+            "alt": "Volontaires en gilets arrosant et plantant un arbre"
+          },
+          {
+            "src": "/images/yali/reboisement-equipe.webp",
+            "alt": "L'équipe de reboisement sur le site de plantation"
+          }
+        ]
+      },
+      {
+        "title": "Ville propre",
+        "kicker": "Agir",
+        "text": "Opérations d'assainissement en pleine ville : gilets, gants et sacs-poubelle, pour montrer par l'exemple que chaque citoyen peut améliorer son cadre de vie.",
+        "photos": [
+          {
+            "src": "/images/yali/assainissement-victoire.webp",
+            "alt": "Les volontaires célèbrent la fin de l'opération de nettoyage devant les sacs collectés"
+          },
+          {
+            "src": "/images/yali/assainissement-collecte.webp",
+            "alt": "Collecte des déchets dans la rue par les volontaires"
+          },
+          {
+            "src": "/images/yali/assainissement-equipe.webp",
+            "alt": "L'équipe de nettoyage réunie sur une pelouse"
+          },
+          {
+            "src": "/images/yali/assainissement-rue.webp",
+            "alt": "Volontaires en action lors de l'opération ville propre"
+          }
+        ]
+      },
+      {
+        "title": "Dialogue jeunesse",
+        "kicker": "Inspirer",
+        "text": "Cercles d'échange, ateliers et fresque participative : des espaces où les jeunes prennent la parole, partagent leurs idées et deviennent acteurs du changement.",
+        "photos": [
+          {
+            "src": "/images/yali/dialogue-prise-de-parole.webp",
+            "alt": "Échange micro en main lors d'un forum de jeunes YALI"
+          },
+          {
+            "src": "/images/yali/dialogue-cercle.webp",
+            "alt": "Cercle de discussion entre jeunes leaders, assis en plein air"
+          },
+          {
+            "src": "/images/yali/dialogue-atelier.webp",
+            "alt": "Atelier en plein air animé avec les participants"
+          },
+          {
+            "src": "/images/yali/dialogue-fresque.webp",
+            "alt": "Peinture d'une fresque participative aux empreintes de mains"
+          }
+        ]
+      }
+    ]
   }
 }

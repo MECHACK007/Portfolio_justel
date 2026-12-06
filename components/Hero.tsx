@@ -131,7 +131,7 @@ export default function Hero() {
                   priority
                   sizes="(min-width: 1024px) 34rem, 90vw"
                   className="object-cover"
-                  style={{ objectPosition: "64% 38%" }}
+                  style={{ objectPosition: "50% 20%" }}
                 />
               </div>
 

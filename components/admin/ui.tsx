@@ -165,7 +165,12 @@ export const initials = (nom: string) =>
     .map((w) => w[0]?.toUpperCase())
     .join("");
 
-export function Avatar({ name, muted = false }: { name: string; muted?: boolean }) {
+export function Avatar({ name, muted = false, photo }: { name: string; muted?: boolean; photo?: string }) {
+  if (photo)
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- miniature de l'admin
+      <img src={photo} alt="" className={`h-12 w-12 shrink-0 rounded-2xl object-cover ${muted ? "opacity-60 grayscale" : ""}`} />
+    );
   return (
     <span
       aria-hidden="true"

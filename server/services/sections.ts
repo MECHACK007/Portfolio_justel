@@ -12,6 +12,7 @@ import formations from "@/data/formations.json";
 import programmes from "@/data/programmes.json";
 import journey from "@/data/journey.json";
 import universes from "@/data/universes.json";
+import initiatives from "@/data/initiatives.json";
 import conferences from "@/data/conferences.json";
 import map from "@/data/map.json";
 import ambassadrices from "@/data/ambassadrices.json";
@@ -30,6 +31,7 @@ export const SECTION_FILES: Record<string, unknown[]> = {
   programmes: programmes.items,
   journey: journey.items,
   universes: universes.items,
+  initiatives: initiatives.items,
   ambassadrices: ambassadrices.items,
   albums: albums.items,
   themes: conferences.themes,

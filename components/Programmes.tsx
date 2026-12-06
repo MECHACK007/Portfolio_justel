@@ -1,17 +1,45 @@
-import Image from "next/image";
 import data from "@/data/programmes.json";
 import { getSectionItems } from "@/server/services/sections";
 import ScrollReveal from "./ScrollReveal";
-
-/** Teintes aubergine : chaque carte est un peu plus claire que la précédente. */
-const tones = ["#1c0f24", "#26112f", "#301339", "#3a1544", "#44174f"];
+import ProgrammeGallery from "./ProgrammeGallery";
 
 /**
- * Programmes WomanCode : cartes collantes (position: sticky) qui s'empilent au défilement.
- * CSS pur, aucune animation JS. Sous lg, les cartes restent empilées normalement.
+ * Une identité de couleur par programme (fond sombre teinté + couleur d'accent) pour bien les distinguer,
+ * même avec beaucoup de photos. Attribuée selon la position : les programmes ajoutés plus tard en héritent.
+ */
+const themes = [
+  { bg: "#1f1028", acc: "#ee5a96" }, // prune / rose
+  { bg: "#0e1d3a", acc: "#ffc83d" }, // bleu nuit / jaune (couleurs de l'affiche Elengue Mwassi)
+  { bg: "#0d2a1b", acc: "#9be15d" }, // vert forêt / citron vert
+  { bg: "#34112c", acc: "#ff7a59" }, // magenta sombre / corail
+  { bg: "#2c1807", acc: "#f6a823" }, // brun / ambre
+  { bg: "#1e1442", acc: "#c4a8ff" }, // indigo / lavande
+  { bg: "#082a2b", acc: "#3fe0c5" }, // pétrole / turquoise
+];
+
+type Programme = {
+  name: string;
+  tagline?: string;
+  img: string;
+  pos: string;
+  logo?: string;
+  poster?: string;
+  photos?: string[];
+  meta: string[][];
+};
+
+/** « 800+ jeunes filles sensibilisées » -> chiffre clé « 800+ » + légende. */
+function impactBadge(meta: string[][]) {
+  const m = meta.find(([k]) => k === "Impact")?.[1].match(/^(\d[\d\s  ]*\+?)\s+(.+)$/);
+  return m ? { big: m[1].trim(), label: m[2] } : null;
+}
+
+/**
+ * Programmes WomanCode : une liste, sans photo sur la page. Chaque ligne a sa couleur, son chiffre clé
+ * et un bouton qui ouvre la galerie de CE programme (voir ProgrammeGallery).
  */
 export default async function Programmes() {
-  const items = await getSectionItems<(typeof data.items)[number]>("programmes");
+  const items = await getSectionItems<Programme>("programmes");
   return (
     <section id="programmes" aria-labelledby="programmes-title" className="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-6xl">
@@ -23,42 +51,58 @@ export default async function Programmes() {
           <p className="mt-5 text-lg leading-relaxed text-plum/75">{data.intro}</p>
         </ScrollReveal>
 
-        <ol className="space-y-5 lg:space-y-0">
-          {items.map((p, i) => (
-            <li key={p.name} className="lg:sticky" style={{ top: `${6 + i * 1.1}rem` }}>
-              <article
-                className="rounded-[2rem] p-5 text-blush shadow-2xl shadow-plum/30 sm:p-8 lg:mb-10"
-                style={{ background: tones[i % tones.length] }}
-              >
-                <header className="flex items-baseline gap-4">
-                  <span className="text-sm font-bold tabular-nums text-blush/60">
-                    {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-                  </span>
-                  <h3 className="font-display text-2xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">{p.name}</h3>
-                </header>
+        <ol className="space-y-4">
+          {items.map((p, i) => {
+            const badge = impactBadge(p.meta);
+            const th = themes[i % themes.length];
+            return (
+              <li key={p.name}>
+                <ScrollReveal delay={(i % 4) * 0.05}>
+                  <article
+                    className="group relative grid items-center gap-5 overflow-hidden rounded-[1.75rem] py-6 pl-7 pr-5 text-blush shadow-xl transition-transform duration-300 hover:-translate-y-1 sm:gap-6 sm:py-7 sm:pl-9 sm:pr-8 lg:grid-cols-[auto_minmax(0,1fr)_auto_auto]"
+                    style={{ background: th.bg, boxShadow: `0 18px 45px -22px ${th.acc}66` }}
+                  >
+                    {/* Repère de couleur du programme */}
+                    <span aria-hidden="true" className="absolute inset-y-0 left-0 w-2" style={{ background: th.acc }} />
+                    <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full opacity-20 blur-3xl" style={{ background: th.acc }} />
 
-                <div className="relative mt-5 aspect-[16/8] lg:aspect-[16/6.5] overflow-hidden rounded-2xl bg-plum sm:mt-6">
-                  <Image
-                    src={p.img.startsWith("/") ? p.img : `/images/justel/${p.img}`}
-                    alt={`Programme ${p.name}`}
-                    fill
-                    sizes="(min-width: 1152px) 1050px, 92vw"
-                    className="object-cover"
-                    style={{ objectPosition: p.pos }}
-                  />
-                </div>
+                    <span className="relative font-display text-5xl font-extrabold leading-none tabular-nums sm:text-6xl" style={{ color: th.acc }} aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
 
-                <dl className="mt-5 grid gap-5 border-t border-blush/15 pt-5 text-sm sm:grid-cols-3 sm:mt-6">
-                  {p.meta.map(([k, v]) => (
-                    <div key={k}>
-                      <dt className="text-xs font-semibold uppercase tracking-widest text-blush/55">{k}</dt>
-                      <dd className="mt-1 text-base font-semibold leading-snug">{v}</dd>
+                    <div className="relative min-w-0">
+                      <h3 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">{p.name}</h3>
+                      {p.tagline && (
+                        <p className="mt-1.5 text-base font-medium text-blush/80 sm:text-lg">{p.tagline}</p>
+                      )}
                     </div>
-                  ))}
-                </dl>
-              </article>
-            </li>
-          ))}
+
+                    {badge ? (
+                      <p className="relative lg:text-right">
+                        <span className="block font-display text-3xl font-extrabold leading-none sm:text-4xl" style={{ color: th.acc }}>
+                          {badge.big}
+                        </span>
+                        <span className="mt-1 block max-w-[11rem] text-[0.7rem] font-bold uppercase leading-tight tracking-wider text-blush/70 lg:ml-auto">{badge.label}</span>
+                      </p>
+                    ) : (
+                      <span aria-hidden="true" className="hidden lg:block" />
+                    )}
+
+                    <div className="relative">
+                      <ProgrammeGallery
+                        name={p.name}
+                        cover={p.img.startsWith("/") ? p.img : `/images/justel/${p.img}`}
+                        poster={p.poster}
+                        photos={p.photos ?? []}
+                        accent={th.acc}
+                        bg={th.bg}
+                      />
+                    </div>
+                  </article>
+                </ScrollReveal>
+              </li>
+            );
+          })}
         </ol>
 
         <ScrollReveal className="mt-6">

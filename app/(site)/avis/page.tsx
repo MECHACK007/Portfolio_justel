@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import testimonials from "@/data/testimonials.json";
 import PageHeader from "@/components/PageHeader";
@@ -54,9 +55,13 @@ export default async function AvisPage() {
                     <Stars value={r.rating} className="text-xl" />
                     <blockquote className="mt-3 flex-1 leading-relaxed">« {r.message} »</blockquote>
                     <figcaption className="mt-5 flex items-center gap-3 border-t border-rose-soft/30 pt-4 text-sm">
-                      <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-petal font-bold text-rose-deep">
-                        {r.name.charAt(0)}
-                      </span>
+                      {r.photo ? (
+                        <Image src={r.photo} alt={`Portrait de ${r.name}`} width={96} height={96} className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-rose-soft/60" />
+                      ) : (
+                        <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-petal font-bold text-rose-deep">
+                          {r.name.charAt(0)}
+                        </span>
+                      )}
                       <span>
                         <span className="block font-semibold">{r.name}</span>
                         {r.role && <span className="text-plum/70">{r.role}</span>}

@@ -1,44 +1,276 @@
 {
   "eyebrow": "Programmes WomanCode",
   "title": "Des programmes qui changent des vies",
-  "intro": "Fondée en 2019 et présidée par Do-Justel PIANDA, WomanCode est devenue une référence nationale de l'inclusion numérique. Voici ses programmes phares.",
+  "intro": "Fondée en 2019 et présidée par Do-Justel PIANDA, WomanCode est devenue une référence nationale de l'inclusion numérique. Voici ses programmes phares : former, inspirer, connecter, transformer.",
   "items": [
     {
       "name": "WomenCode Academy",
-      "img": "academie-atelier.jpg",
-      "pos": "50% 50%",
-      "meta": [["Depuis", "2019"], ["Format", "Programme de formation phare"], ["Domaines", "Marketing digital · Community Management · IA · Graphisme · Leadership · Entrepreneuriat"]]
+      "tagline": "Le programme de formation principal de WomanCode",
+      "img": "/images/programmes/academy/academy-01.webp",
+      "pos": "50% 30%",
+      "meta": [
+        [
+          "Depuis",
+          "2019"
+        ],
+        [
+          "Objectif",
+          "Développer les compétences numériques des femmes et des jeunes filles"
+        ],
+        [
+          "Domaines",
+          "Marketing digital · Community Management · Intelligence artificielle · Graphisme · Communication digitale · Développement personnel · Leadership · Entrepreneuriat numérique"
+        ]
+      ],
+      "photos": [
+        "/images/programmes/academy/academy-01.webp",
+        "/images/programmes/academy/academy-02.webp",
+        "/images/programmes/academy/academy-03.webp",
+        "/images/programmes/academy/academy-04.webp",
+        "/images/programmes/academy/academy-05.webp",
+        "/images/programmes/academy/academy-06.webp",
+        "/images/programmes/academy/academy-07.webp",
+        "/images/programmes/academy/academy-08.webp",
+        "/images/programmes/academy/academy-09.webp",
+        "/images/programmes/academy/academy-10.webp",
+        "/images/programmes/academy/academy-11.webp",
+        "/images/programmes/academy/academy-12.webp",
+        "/images/programmes/academy/academy-13.webp",
+        "/images/programmes/academy/academy-14.webp",
+        "/images/programmes/academy/academy-15.webp",
+        "/images/programmes/academy/academy-16.webp",
+        "/images/programmes/academy/academy-17.webp",
+        "/images/programmes/academy/academy-18.webp",
+        "/images/programmes/academy/academy-19.webp",
+        "/images/programmes/academy/academy-20.webp"
+      ]
     },
     {
-      "name": "Elingui Mosi Connect",
+      "name": "Elengue Mwassi Connekt",
+      "tagline": "Connecter les jeunes filles aux opportunités du numérique",
       "img": "womancode-break.jpg",
       "pos": "50% 50%",
-      "meta": [["Impact", "1 000+ jeunes filles"], ["Partenaires", "PNUD · Ministère de la Jeunesse"], ["Objectif", "Insertion, employabilité, leadership et entrepreneuriat des jeunes filles"]]
+      "poster": "/images/programmes/elengue/affiche-elengue-mwassi-connekt-2023.webp",
+      "meta": [
+        [
+          "Impact",
+          "1 000+ jeunes filles formées en 2 ans"
+        ],
+        [
+          "Partenaires",
+          "PNUD · Ministère de la Jeunesse"
+        ],
+        [
+          "Édition 2023",
+          "30 jours dans 6 localités : Ouesso · Pokola · Owando · Oyo · Djambala · Gamboma"
+        ],
+        [
+          "Formations",
+          "Développement web · Réseaux et systèmes · Marketing digital e-commerce · Initiation à l'informatique"
+        ]
+      ]
     },
     {
       "name": "Digi'Elle",
+      "tagline": "Le programme d'élite de WomanCode",
       "img": "digielles.jpg",
       "pos": "50% 40%",
-      "meta": [["Impact", "200+ ambassadrices"], ["Niveau", "Programme d'élite"], ["Développe", "Leadership · prise de parole · gestion de projets · innovation"]]
+      "meta": [
+        [
+          "Impact",
+          "200+ jeunes femmes formées"
+        ],
+        [
+          "Objectif",
+          "Identifier, former et accompagner les futures ambassadrices WomanCode"
+        ],
+        [
+          "Développe",
+          "Leadership féminin · prise de parole · gestion de projets · innovation · engagement citoyen · compétences numériques avancées"
+        ]
+      ],
+      "photos": [
+        "/images/programmes/digielle/affiche-01.webp",
+        "/images/programmes/digielle/affiche-02.webp",
+        "/images/programmes/digielle/affiche-03.webp",
+        "/images/programmes/digielle/affiche-04.webp",
+        "/images/programmes/digielle/affiche-05.webp"
+      ]
     },
     {
       "name": "Nana Digital Tour",
-      "img": "justel-podium.jpg",
-      "pos": "62% 35%",
-      "meta": [["Impact", "800+ jeunes filles"], ["Villes", "Brazzaville · Pointe-Noire · Nkayi · Dolisie · Oyo · Ouesso"], ["Format", "Tournée nationale de conférences et d'ateliers"]]
+      "tagline": "Connecter les jeunes filles aux métiers du numérique",
+      "img": "/images/programmes/nana/nana-01.webp",
+      "pos": "50% 55%",
+      "logo": "/images/programmes/nana/logo-nana-digitale-tour.webp",
+      "photos": [
+        "/images/programmes/nana/nana-01.webp",
+        "/images/programmes/nana/nana-02.webp",
+        "/images/programmes/nana/nana-03.webp",
+        "/images/programmes/nana/nana-04.webp",
+        "/images/programmes/nana/nana-05.webp",
+        "/images/programmes/nana/nana-06.webp",
+        "/images/programmes/nana/nana-07.webp",
+        "/images/programmes/nana/nana-08.webp",
+        "/images/programmes/nana/nana-09.webp",
+        "/images/programmes/nana/nana-10.webp",
+        "/images/programmes/nana/nana-11.webp",
+        "/images/programmes/nana/nana-12.webp",
+        "/images/programmes/nana/nana-13.webp",
+        "/images/programmes/nana/nana-14.webp",
+        "/images/programmes/nana/nana-15.webp",
+        "/images/programmes/nana/nana-16.webp",
+        "/images/programmes/nana/nana-17.webp",
+        "/images/programmes/nana/nana-18.webp",
+        "/images/programmes/nana/nana-19.webp",
+        "/images/programmes/nana/nana-20.webp",
+        "/images/programmes/nana/nana-21.webp",
+        "/images/gallery/kinkala-01.webp",
+        "/images/gallery/kinkala-02.webp",
+        "/images/gallery/kinkala-03.webp",
+        "/images/gallery/kinkala-04.webp",
+        "/images/gallery/kinkala-05.webp",
+        "/images/gallery/kinkala-06.webp",
+        "/images/gallery/kinkala-07.webp",
+        "/images/gallery/kinkala-08.webp",
+        "/images/gallery/kinkala-09.webp",
+        "/images/gallery/kinkala-10.webp",
+        "/images/gallery/kinkala-11.webp",
+        "/images/gallery/kinkala-12.webp",
+        "/images/gallery/kinkala-13.webp",
+        "/images/gallery/kinkala-14.webp",
+        "/images/gallery/kinkala-15.webp",
+        "/images/gallery/kinkala-16.webp",
+        "/images/gallery/kinkala-17.webp",
+        "/images/gallery/kinkala-18.webp",
+        "/images/gallery/kinkala-19.webp",
+        "/images/gallery/kinkala-20.webp",
+        "/images/gallery/kinkala-21.webp"
+      ],
+      "meta": [
+        [
+          "Impact",
+          "800+ jeunes filles sensibilisées"
+        ],
+        [
+          "Villes",
+          "Brazzaville · Pointe-Noire · Nkayi · Dolisie · Oyo · Ouesso"
+        ],
+        [
+          "Format",
+          "Tournée nationale de conférences, rencontres d'inspiration, panels et ateliers"
+        ]
+      ]
     },
     {
-      "name": "Femme Élite & Ouverture Afrique",
-      "img": "wtm-ambassador.jpg",
-      "pos": "50% 30%",
-      "meta": [["Portée", "Régionale · Togo"], ["Ambition", "Réseau africain d'ambassadrices"], ["Leviers", "Femmes leaders · partenariats régionaux · échanges de compétences"]]
+      "name": "On arrive chez vous",
+      "tagline": "Une initiative de proximité",
+      "img": "/images/programmes/arrive/arrive-01.webp",
+      "pos": "50% 60%",
+      "photos": [
+        "/images/programmes/arrive/arrive-01.webp",
+        "/images/programmes/arrive/arrive-02.webp",
+        "/images/programmes/arrive/arrive-03.webp",
+        "/images/programmes/arrive/arrive-04.webp",
+        "/images/programmes/arrive/arrive-05.webp",
+        "/images/programmes/arrive/arrive-06.webp",
+        "/images/programmes/arrive/arrive-07.webp",
+        "/images/programmes/arrive/arrive-08.webp",
+        "/images/programmes/arrive/arrive-09.webp",
+        "/images/programmes/arrive/arrive-10.webp",
+        "/images/programmes/arrive/arrive-11.webp",
+        "/images/programmes/arrive/arrive-12.webp",
+        "/images/programmes/arrive/arrive-13.webp",
+        "/images/programmes/arrive/arrive-14.webp",
+        "/images/programmes/arrive/arrive-15.webp",
+        "/images/programmes/arrive/arrive-16.webp",
+        "/images/programmes/arrive/arrive-17.webp",
+        "/images/programmes/arrive/arrive-18.webp",
+        "/images/programmes/arrive/arrive-19.webp",
+        "/images/programmes/arrive/arrive-20.webp",
+        "/images/programmes/arrive/arrive-21.webp",
+        "/images/programmes/arrive/arrive-22.webp",
+        "/images/programmes/arrive/arrive-23.webp",
+        "/images/programmes/arrive/arrive-24.webp",
+        "/images/programmes/arrive/arrive-25.webp"
+      ],
+      "meta": [
+        [
+          "Principe",
+          "Aller vers les populations, directement dans leurs communautés"
+        ],
+        [
+          "Actions",
+          "Sensibilisation · formation · accompagnement"
+        ],
+        [
+          "Terrain",
+          "Séances de formation, rencontres et photos de groupe : à découvrir dans la galerie"
+        ]
+      ]
+    },
+    {
+      "name": "Femme Élite",
+      "tagline": "Un leadership qui entreprend",
+      "img": "justel-portrait.jpg",
+      "pos": "50% 27%",
+      "meta": [
+        [
+          "Public",
+          "Les femmes"
+        ],
+        [
+          "Accompagne",
+          "Leadership · compétences professionnelles · capacité d'entreprendre"
+        ],
+        [
+          "Ambition",
+          "Une nouvelle génération de femmes leaders, actrices du développement économique et social"
+        ]
+      ]
+    },
+    {
+      "name": "WomanCode s'ouvre à l'Afrique",
+      "tagline": "Un réseau africain de femmes engagées dans le numérique",
+      "img": "justel-podium.jpg",
+      "pos": "62% 35%",
+      "meta": [
+        [
+          "Portée",
+          "Régionale · premières ambassadrices au Togo"
+        ],
+        [
+          "Permet de",
+          "Nouer des partenariats régionaux · échanger les compétences · créer un réseau d'ambassadrices · promouvoir les talents féminins africains"
+        ],
+        [
+          "Ambition",
+          "S'étendre progressivement à d'autres pays du continent"
+        ]
+      ]
     }
   ],
   "figures": [
-    ["2019", "Création"],
-    ["2 500+", "Formées"],
-    ["5 000+", "Sensibilisées"],
-    ["10+", "Localités"],
-    ["Togo", "À l'international"]
-  ]
+    [
+      "2019",
+      "Création"
+    ],
+    [
+      "2 500+",
+      "Formées"
+    ],
+    [
+      "5 000+",
+      "Sensibilisées"
+    ],
+    [
+      "10+",
+      "Localités"
+    ],
+    [
+      "Togo",
+      "À l'international"
+    ]
+  ],
+  "_note": "Programmes du document « Les Programmes Phare de WomanCode ». Photos : public/images/programmes. Champs facultatifs : tagline (sous-titre), logo, poster (affiche portrait), photos (galerie ouverte au clic)."
 }

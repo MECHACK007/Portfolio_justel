@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Images envoyées depuis l'admin (stockage local)
 /uploads/
+
+# Sauvegardes locales (dumps, anciennes lignes avant migration)
+/backups/

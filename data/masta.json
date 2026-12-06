@@ -1,0 +1,92 @@
+{
+  "_note": "Texte issu du « Corporate Profile 2026 » de MASTA (PDF). Images : public/images/masta (affiches et écrans de l'application).",
+  "eyebrow": "AgriTech · République du Congo",
+  "title": "MASTA",
+  "tagline": "Connecter la terre au marché.",
+  "intro": [
+    "MASTA est une infrastructure numérique intégrée dédiée à la chaîne de valeur agricole. Elle connecte producteurs, coopératives, fournisseurs, acheteurs et transporteurs au sein d'un même écosystème, en intégrant la production, la commercialisation, le paiement, la logistique et la donnée.",
+    "MASTA facilite ainsi l'accès au marché, fluidifie les transactions agricoles et accompagne les produits, de la production jusqu'à la livraison, afin de transformer chaque récolte en opportunité économique."
+  ],
+  "badges": ["République du Congo · marché de lancement", "Afrique centrale · ambition régionale", "Marketplace · Logistique · Paiement"],
+  "challenge": {
+    "num": "01",
+    "title": "Le défi",
+    "lead": "Produire ne suffit pas. Encore faut-il accéder au marché. La chaîne de valeur agricole reste fragmentée :",
+    "text": "le producteur doit trouver un débouché, l'acheteur doit identifier une offre fiable, le transport doit être organisé et la transaction doit inspirer confiance. MASTA concentre ces enjeux dans une même infrastructure numérique.",
+    "items": [
+      ["Producteurs", "Visibilité limitée, accès irrégulier aux acheteurs, difficulté à écouler rapidement les récoltes."],
+      ["Acheteurs", "Recherche dispersée de produits, disponibilité incertaine, manque de traçabilité de la transaction."],
+      ["Logistique", "Transport à coordonner entre zones de production et marchés, avec besoin de suivi et de preuve de livraison."],
+      ["Confiance", "Besoin de profils vérifiés, de paiements sécurisés, de règles claires et d'un traitement structuré des incidents."]
+    ],
+    "quote": "Le problème agricole ne se limite pas à la production. Il concerne aussi la capacité à connecter efficacement la production au marché."
+  },
+  "solution": {
+    "num": "02",
+    "title": "La solution",
+    "lead": "Une infrastructure numérique agricole intégrée",
+    "text": "MASTA organise progressivement le parcours entre l'offre agricole et sa livraison à l'acheteur. L'objectif n'est pas seulement de mettre en relation : il s'agit de structurer la transaction de bout en bout.",
+    "modules": [
+      ["MASTA Market", "Catalogue, mise en vente, commande et suivi des produits agricoles."],
+      ["MASTA Transport", "Réseau de transporteurs vérifiés, collecte, livraison et preuve de réception."],
+      ["MASTA Pay", "Paiement sécurisé via des prestataires autorisés et règles de libération des fonds."],
+      ["MASTA Agents", "Onboarding, vérification, accompagnement et animation territoriale des utilisateurs."]
+    ],
+    "chain": ["Produire", "Référencer", "Vendre", "Payer", "Transporter", "Livrer"]
+  },
+  "app": {
+    "title": "L'application",
+    "text": "Vendez vos produits, trouvez des acheteurs, organisez vos livraisons, avec des paiements sécurisés et une traçabilité de bout en bout.",
+    "screens": [
+      ["/images/masta/app-1.webp", "Écran d'accueil de l'application MASTA : Connecter. Valoriser. Transformer."],
+      ["/images/masta/app-2.webp", "Valorisez vos productions : enregistrez votre exploitation et publiez une offre"],
+      ["/images/masta/app-3.webp", "Achetez en direct, sans intermédiaire, et payez en toute sécurité"],
+      ["/images/masta/app-4.webp", "Suivez chaque livraison, de l'enlèvement à la réception confirmée"]
+    ]
+  },
+  "model": {
+    "num": "03",
+    "title": "Modèle économique & impact",
+    "lead": "Un modèle transactionnel conçu pour grandir avec l'écosystème",
+    "figures": [
+      ["3 %", "Commission marketplace"],
+      ["2 %", "Commission transport"],
+      ["4", "Acteurs connectés : producteurs, acheteurs, fournisseurs, transporteurs"]
+    ],
+    "valueTitle": "Création de valeur recherchée",
+    "value": [
+      ["Producteurs", "Plus de visibilité, davantage de débouchés et meilleure capacité de commercialisation."],
+      ["Acheteurs", "Accès simplifié à l'offre agricole, comparaison et parcours de commande structuré."],
+      ["Transporteurs", "Nouvelles missions et intégration plus fluide dans la chaîne de valeur agricole."],
+      ["Territoires", "Inclusion numérique, activité économique locale et meilleure circulation des productions."]
+    ],
+    "market": "Marché de lancement : République du Congo. Ambition : déploiement progressif dans la CEMAC et en Afrique centrale, en adaptant les opérations, partenariats et exigences réglementaires à chaque marché."
+  },
+  "roadmap": {
+    "num": "04",
+    "title": "Vision & feuille de route",
+    "lead": "Du marché au financement, puis à la transformation du producteur",
+    "steps": [
+      ["MASTA Market", "Connecter la production au marché : commercialisation, transaction, transport et livraison."],
+      ["MASTA Invest", "À terme, faciliter l'accès à des opportunités de financement via des partenaires et institutions autorisés, dans le respect du cadre réglementaire."],
+      ["Fermier 2.0", "Professionnaliser et digitaliser les producteurs : outils, accompagnement, gestion, information et développement commercial."]
+    ],
+    "prioritiesTitle": "Priorités produit",
+    "priorities": ["Confiance", "Transaction", "Logistique", "Données", "Intelligence", "Financement"],
+    "zones": "République du Congo · CEMAC · Afrique centrale"
+  },
+  "reach": {
+    "num": "05",
+    "title": "Rayonnement & partenariats",
+    "lead": "Une innovation congolaise qui se prépare à l'international",
+    "text": "En 2026, MASTA a franchi une étape importante à travers les Journées de l'Innovation au Bassin du Congo (JIBC 2026). Le projet a été sélectionné parmi les 10 lauréats appelés à poursuivre le parcours à Station F, à Paris. Cette étape doit permettre de renforcer le modèle, développer le réseau de partenaires, rencontrer des acteurs de l'écosystème entrepreneurial et financier et accroître la visibilité d'une innovation née en République du Congo.",
+    "seekTitle": "MASTA recherche des collaborations avec",
+    "seek": ["Entreprises", "Institutions", "Investisseurs", "Banques", "Opérateurs télécoms", "Acteurs agricoles", "Partenaires technologiques", "Programmes d'innovation"],
+    "closing": "Nous construisons une infrastructure numérique qui connecte celui qui produit, celui qui achète et celui qui transporte."
+  },
+  "posters": [
+    ["/images/masta/affiche-3.webp", "Affiche MASTA : Connecter la terre au marché"],
+    ["/images/masta/affiche-2.webp", "Affiche MASTA : une solution numérique pour rapprocher les acteurs de la chaîne de valeur agricole"],
+    ["/images/masta/affiche-1.webp", "Affiche MASTA : nous croyons qu'une récolte ne devrait jamais rester sans débouché"]
+  ]
+}

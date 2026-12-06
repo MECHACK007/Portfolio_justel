@@ -12,7 +12,8 @@ import { profile } from "@/shared/profile";
  */
 export default function Navbar({ logo }: { logo: React.ReactNode }) {
   // Sur les sous-pages, les ancres pointent vers l'accueil (/#section)
-  const base = usePathname() === "/" ? "" : "/";
+  const isHome = usePathname() === "/";
+  const base = isHome ? "" : "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -48,11 +49,11 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-40">
-        {/* Fond : on anime uniquement son opacité */}
+        {/* Fond blanc : toujours visible sur les sous-pages (en-têtes sombres), au défilement sur l'accueil */}
         <div
           aria-hidden="true"
-          className={`absolute inset-0 border-b border-rose-soft/30 bg-blush/90 backdrop-blur-md transition-opacity duration-300 ${
-            scrolled ? "opacity-100" : "opacity-0"
+          className={`absolute inset-0 border-b border-plum/10 bg-white/95 shadow-sm backdrop-blur-md transition-opacity duration-300 ${
+            scrolled || !isHome ? "opacity-100" : "opacity-0"
           }`}
         />
         <nav aria-label="Navigation principale" className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8">

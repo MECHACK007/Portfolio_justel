@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import ActionForm, { Submit } from "@/components/admin/ActionForm";
-import { btnDangerCls, btnGhostCls, inputCls } from "@/components/admin/styles";
+import { btnDangerCls, btnGhostCls, inputCls, thumbUrl } from "@/components/admin/styles";
 import Icon from "@/components/admin/Icon";
 import { paginate, pageHref } from "@/components/admin/paginate";
 import { Avatar, Card, EmptyState, FilterTabs, PageHeader, Pagination, Pill, cardCls } from "@/components/admin/ui";
@@ -70,6 +70,36 @@ function Fields({ r }: { r?: TestimonialRow }) {
         </span>
         <textarea name="texte" required rows={4} maxLength={1500} defaultValue={r?.texte} className={inputCls} />
       </label>
+      <div>
+        <span className="mb-1.5 block text-sm font-semibold">
+          Photo <span className="font-normal text-plum/50">(facultatif)</span>
+        </span>
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl bg-blush/50 p-3">
+          <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-plum/10">
+            {r?.photo ? (
+              // eslint-disable-next-line @next/next/no-img-element -- aperçu dans l'admin
+              <img src={thumbUrl(r.photo, 128)} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <Icon name="image" className="h-6 w-6 text-plum/25" />
+            )}
+          </span>
+          <div className="grid min-w-0 flex-1 gap-1.5">
+            <input
+              type="file"
+              name="photo__file"
+              accept="image/*,.heic,.heif,.avif"
+              aria-label="Photo : choisir une image"
+              className="block w-full text-sm file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-rose-deep file:px-4 file:py-2 file:text-sm file:font-bold file:text-white hover:file:bg-plum"
+            />
+            <span className="text-xs text-plum/50">Tous formats d&apos;image · 20 Mo max{r?.photo ? " · laissez vide pour garder la photo actuelle" : " · sans photo, l'avis s'affiche avec l'initiale"}</span>
+            {r?.photo && (
+              <label className="flex items-center gap-2 text-xs font-semibold text-plum/60">
+                <input type="checkbox" name="photo__remove" className="h-3.5 w-3.5 accent-rose-deep" /> Retirer la photo
+              </label>
+            )}
+          </div>
+        </div>
+      </div>
       <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold">
         <input type="checkbox" name="publie" defaultChecked={r ? r.publie : true} className="h-4 w-4 accent-rose-deep" /> Visible sur le site
       </label>
@@ -126,7 +156,7 @@ export default async function TestimonialsAdmin({ searchParams }: { searchParams
             <li key={r.id} className={`${cardCls} overflow-hidden`}>
               <details className="group">
                 <summary className="flex cursor-pointer list-none items-start gap-4 p-5 [&::-webkit-details-marker]:hidden">
-                  <Avatar name={r.nom} muted={!r.publie} />
+                  <Avatar name={r.nom} muted={!r.publie} photo={r.photo ? thumbUrl(r.photo, 128) : undefined} />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <span className="font-display text-lg font-extrabold group-hover:text-rose-deep">{r.nom}</span>
@@ -136,7 +166,7 @@ export default async function TestimonialsAdmin({ searchParams }: { searchParams
                     </span>
                     {r.organisation && <span className="block text-sm text-plum/55">{r.organisation}</span>}
                     <span className="mt-1 block text-xs text-plum/50">
-                      {r.consentAt ? `✓ ${r.nom} a accepté la publication de son avis (nom et fonction) le ${DATE_FR(r.consentAt)}.` : "Ajouté par l'administratrice : pas de consentement en ligne enregistré."}
+                      {r.consentAt ? `✓ ${r.nom} a accepté la publication de son avis (nom, fonction et photo éventuelle) le ${DATE_FR(r.consentAt)}.` : "Ajouté par l'administratrice : pas de consentement en ligne enregistré."}
                     </span>
                     <span className="mt-2 block line-clamp-2 text-[0.95rem] italic leading-relaxed text-plum/75 group-open:hidden">« {r.texte} »</span>
                   </span>

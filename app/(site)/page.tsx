@@ -36,11 +36,11 @@ export default function Home() {
       <Hero />
       <About />
       <Journey />
-      <Leadership />
       <Techmakers />
       <Expertise />
       <Realisations />
       <Universes />
+      <Leadership />
       <Ambassadrices id="ambassadrices-accueil" />
       <Conferences />
       <Distinctions />

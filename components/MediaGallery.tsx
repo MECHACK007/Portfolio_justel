@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 
 export type Photo = { src: string; alt: string; w: number; h: number; span: string; blur?: string; pos?: string; cat?: string };
+const PAGE_SIZE = 12;
 export type Category = { id: string; label: string };
 export type Video = { title: string; poster: string; youtubeId: string; src: string; /** Lien externe (Vimeo, Facebook…) : ouvert dans un nouvel onglet. */ href?: string };
 type Current = { kind: "photo"; item: Photo } | { kind: "video"; item: Video } | null;
@@ -29,6 +30,8 @@ export default function MediaGallery({
   const [current, setCurrent] = useState<Current>(null);
   const [tab, setTab] = useState<"photos" | "videos">("photos");
   const [cat, setCat] = useState<string>("all");
+  const [page, setPage] = useState(1);
+  const top = useRef<HTMLDivElement>(null);
 
   const open = (c: NonNullable<Current>) => {
     setCurrent(c);
@@ -37,6 +40,14 @@ export default function MediaGallery({
 
   const preview = layout === "preview";
   const list = preview ? photos.slice(0, 3) : cat === "all" ? photos : photos.filter((p) => p.cat === cat);
+  // Pagination (page « full » uniquement) : PAGE_SIZE photos par page
+  const pages = preview ? 1 : Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const cur = Math.min(page, pages);
+  const shown = preview ? list : list.slice((cur - 1) * PAGE_SIZE, cur * PAGE_SIZE);
+  const goTo = (n: number) => {
+    setPage(n);
+    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const labelOf = (id?: string) => categories.find((c) => c.id === id)?.label;
 
   // Navigation précédente / suivante dans la visionneuse (photos de la sélection courante)
@@ -49,7 +60,7 @@ export default function MediaGallery({
 
   const photoGrid = preview ? (
     <ul className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:auto-rows-[15rem] lg:grid-cols-3">
-      {list.map((it, i) => (
+      {shown.map((it, i) => (
         <li key={it.src} className={i === 0 ? "col-span-2 row-span-2" : ""}>
           <button
             type="button"
@@ -74,7 +85,7 @@ export default function MediaGallery({
     </ul>
   ) : (
     <ul className="columns-2 gap-3 sm:gap-4 lg:columns-3 [&>li]:mb-3 sm:[&>li]:mb-4">
-      {list.map((it) => (
+      {shown.map((it) => (
         <li key={it.src} className="break-inside-avoid">
           <button
             type="button"
@@ -150,7 +161,10 @@ export default function MediaGallery({
                 key={c.id}
                 type="button"
                 aria-pressed={cat === c.id}
-                onClick={() => setCat(c.id)}
+                onClick={() => {
+                  setCat(c.id);
+                  setPage(1);
+                }}
                 className={`rounded-full border px-5 py-2 text-sm font-semibold transition-colors ${cat === c.id ? "border-transparent bg-plum text-blush shadow" : "border-plum/20 bg-white/40 text-plum hover:border-rose-deep hover:text-rose-deep"}`}
               >
                 {c.label} <span className={cat === c.id ? "text-gold" : "text-plum/50"}>{n}</span>
@@ -160,7 +174,38 @@ export default function MediaGallery({
         </div>
       )}
 
+      <div ref={top} className="scroll-mt-24" />
       <div role={preview ? undefined : "tabpanel"}>{preview || tab === "photos" ? photoGrid : videoGrid}</div>
+
+      {!preview && tab === "photos" && pages > 1 && (
+        <nav aria-label="Pagination de la galerie" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" onClick={() => goTo(cur - 1)} disabled={cur === 1} aria-label="Page précédente" className="rounded-full border border-plum/20 bg-white/40 px-4 py-2 text-sm font-semibold text-plum transition-colors hover:border-rose-deep hover:text-rose-deep disabled:pointer-events-none disabled:opacity-40">
+            ← <span className="hidden sm:inline">Précédent</span>
+          </button>
+          {Array.from({ length: pages }, (_, i) => i + 1)
+            .filter((n) => n === 1 || n === pages || Math.abs(n - cur) <= 1)
+            .map((n, i, arr) => (
+              <span key={n} className="flex items-center gap-2">
+                {i > 0 && n - arr[i - 1] > 1 && <span aria-hidden="true" className="px-1 text-plum/50">…</span>}
+                <button
+                  type="button"
+                  onClick={() => goTo(n)}
+                  aria-label={`Page ${n}`}
+                  aria-current={n === cur ? "page" : undefined}
+                  className={`grid h-10 min-w-10 place-items-center rounded-full px-3 text-sm font-bold transition-colors ${n === cur ? "bg-plum text-blush shadow" : "border border-plum/20 bg-white/40 text-plum hover:border-rose-deep hover:text-rose-deep"}`}
+                >
+                  {n}
+                </button>
+              </span>
+            ))}
+          <button type="button" onClick={() => goTo(cur + 1)} disabled={cur === pages} aria-label="Page suivante" className="rounded-full border border-plum/20 bg-white/40 px-4 py-2 text-sm font-semibold text-plum transition-colors hover:border-rose-deep hover:text-rose-deep disabled:pointer-events-none disabled:opacity-40">
+            <span className="hidden sm:inline">Suivant</span> →
+          </button>
+          <p className="basis-full text-center text-sm text-plum/60" aria-live="polite">
+            Photos {(cur - 1) * PAGE_SIZE + 1}–{Math.min(cur * PAGE_SIZE, list.length)} sur {list.length}
+          </p>
+        </nav>
+      )}
 
       <dialog
         ref={dialog}

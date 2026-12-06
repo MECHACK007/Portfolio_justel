@@ -1,8 +1,9 @@
 import data from "@/data/leadership.json";
 import ScrollReveal from "./ScrollReveal";
 import SectionHead from "./SectionHead";
+import YaliJourney from "./YaliJourney";
 
-/** Leadership & engagement citoyen : intro, 8 engagements, programme « On arrive chez vous ». */
+/** Leadership & engagement citoyen : intro, 8 engagements, programme « On arrive chez vous », parcours YALI. */
 export default function Leadership() {
   const f = data.featured;
   return (
@@ -43,6 +44,8 @@ export default function Leadership() {
             </li>
           ))}
         </ul>
+
+        <YaliJourney data={data.yali} />
       </div>
     </section>
   );

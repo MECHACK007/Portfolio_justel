@@ -28,10 +28,6 @@
       "href": "#parcours"
     },
     {
-      "label": "Leadership & Engagement",
-      "href": "#leadership"
-    },
-    {
       "label": "Domaines d'expertise",
       "href": "#expertise"
     },
@@ -50,6 +46,10 @@
     {
       "label": "Académie Digitale",
       "href": "#academie"
+    },
+    {
+      "label": "Leadership & Engagement",
+      "href": "#leadership"
     },
     {
       "label": "Ambassadrices WomanCode",
@@ -76,7 +76,7 @@
     "primaryCta": "Me contacter",
     "secondaryCta": "Découvrir mon parcours",
     "secondaryHref": "#parcours",
-    "photo": "/images/justel/justel-podium.jpg",
+    "photo": "/images/justel/justel-portrait.jpg",
     "photoAlt": "Portrait de Do-Justel PIANDA",
     "badge": "Conférencière internationale · Brazzaville · ",
     "chips": [
@@ -171,8 +171,8 @@
     ],
     "moreLabel": "Lire la suite",
     "lessLabel": "Réduire",
-    "photo": "/images/justel/justel-podium.jpg",
-    "photoAlt": "Do-Justel PIANDA",
+    "photo": "/images/justel/justel-citation.jpg",
+    "photoAlt": "Do-Justel PIANDA en chemise WomanCode, avec sa citation : « L’impact que nous créons dans la vie des autres est la plus belle preuve de notre engagement. »",
     "badge": {
       "value": "2 500+",
       "label": "femmes formées"

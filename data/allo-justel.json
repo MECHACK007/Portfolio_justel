@@ -1,0 +1,41 @@
+{
+  "_note": "Texte issu du Word « ALLO JUSTEL.docx ». Projet en phase de conception.",
+  "eyebrow": "Mobilité urbaine",
+  "title": "ALLO JUSTEL",
+  "tagline": "Votre trajet quotidien, notre engagement.",
+  "status": "Projet en phase de conception",
+  "conceptTitle": "Présentation du concept",
+  "concept": [
+    "ALLO JUSTEL est un concept innovant de mobilité urbaine qui propose un service de transport en voitures particulières, destiné aux élèves, aux étudiants et aux professionnels.",
+    "Grâce à un système de réservation et d'abonnement flexible, ALLO JUSTEL facilite les déplacements quotidiens entre le domicile, les établissements scolaires, les universités et les lieux de travail."
+  ],
+  "valueTitle": "Notre proposition de valeur",
+  "value": [
+    "ALLO JUSTEL rend le transport quotidien plus simple, confortable, sécurisé et accessible, grâce à des voitures particulières adaptées aux besoins de chacun.",
+    "Notre objectif est de permettre aux utilisateurs de se rendre à leurs destinations sans stress, avec un service ponctuel, organisé et personnalisé."
+  ],
+  "servicesTitle": "Nos services",
+  "services": [
+    ["Transport scolaire", "Prise en charge des élèves à domicile et retour après les cours."],
+    ["Transport universitaire", "Déplacements réguliers des étudiants vers leurs établissements."],
+    ["Transport professionnel", "Trajets domicile-travail pour les salariés et autres professionnels."]
+  ],
+  "plansTitle": "Nos formules",
+  "plans": [
+    ["Pass Journalier", "Pour les déplacements ponctuels."],
+    ["Pass Hebdomadaire", "Pour les trajets réguliers sur une semaine."],
+    ["Pass Mensuel", "Pour les déplacements quotidiens."]
+  ],
+  "plansNote": "Aller simple ou aller-retour : selon les besoins de chaque client.",
+  "perksTitle": "Nos avantages",
+  "perks": [
+    "Confort des voitures particulières",
+    "Sécurité et chauffeurs vérifiés",
+    "Ponctualité et trajets planifiés",
+    "Tarifs et abonnements flexibles",
+    "Réservation simple et pratique"
+  ],
+  "visionTitle": "Notre vision",
+  "vision": "Réinventer la mobilité quotidienne au Congo en proposant une alternative pratique et fiable aux transports traditionnels, avec des voitures particulières et des solutions adaptées au rythme de vie de chacun.",
+  "slogan": "Votre voiture, votre trajet, votre tranquillité."
+}

@@ -462,3 +462,29 @@ html.pre-wait .word {
 html.menu-open {
   overflow: hidden;
 }
+
+/* Parcours YALI : barre de progression des chapitres (7 s, voir YaliJourney) et entrée des photos */
+@keyframes yali-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.yali-progress {
+  animation: yali-progress 7s linear both;
+}
+@keyframes yali-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.yali-in {
+  animation: yali-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
