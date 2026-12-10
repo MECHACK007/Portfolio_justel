@@ -27,7 +27,7 @@ export default function Footer() {
           <nav aria-label="Pied de page">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-gold">Navigation</p>
             <ul className="columns-1 gap-8 space-y-2 sm:columns-2 [&>li]:break-inside-avoid">
-              {[...profile.nav.map((l) => ({ ...l, href: "/" + l.href })), { label: "Conférences & formations", href: "/conferences-formations" }, { label: "Galerie photos & vidéos", href: "/galerie" }, { label: "Avis des visiteurs", href: "/avis" }, { label: "Laisser un avis", href: "/laisser-un-avis" }, ...(cv ? [{ label: "Demander mon CV", href: cv }] : [])].map((l) => (
+              {[...profile.nav.map((l) => ({ ...l, href: "/" + l.href })), { label: "Conférences & formations", href: "/conferences-formations" }, { label: "Galerie photos & vidéos", href: "/galerie" }, ...(cv ? [{ label: "Demander mon CV", href: cv }] : [])].map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="hover:text-gold">{l.label}</a>
                 </li>

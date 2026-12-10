@@ -17,16 +17,13 @@ export type ContentCount = { total: number; hidden: number };
 export async function getDashboardCounts() {
   const db = getDb();
   const g = t.galleryItems;
-  const [photosAll, photosPub, videosAll, videosPub, confs, testiAll, testiPub, cvPending, testiPending] = await Promise.all([
+  const [photosAll, photosPub, videosAll, videosPub, confs, cvPending] = await Promise.all([
     count(db.select({ n }).from(g).where(eq(g.type, "photo"))),
     count(db.select({ n }).from(g).where(and(eq(g.type, "photo"), eq(g.publie, true)))),
     count(db.select({ n }).from(g).where(eq(g.type, "video"))),
     count(db.select({ n }).from(g).where(and(eq(g.type, "video"), eq(g.publie, true)))),
     count(db.select({ n }).from(t.conferences)),
-    count(db.select({ n }).from(t.testimonials)),
-    count(db.select({ n }).from(t.testimonials).where(eq(t.testimonials.publie, true))),
     count(db.select({ n }).from(t.cvRequests).where(eq(t.cvRequests.statut, "en_attente"))),
-    count(db.select({ n }).from(t.testimonials).where(eq(t.testimonials.enAttente, true))),
   ]);
 
   const sections = await sectionCounts();
@@ -36,9 +33,7 @@ export async function getDashboardCounts() {
     photos: part(photosAll, photosPub),
     videos: part(videosAll, videosPub),
     conferences: part(confs, confs),
-    testimonials: part(testiAll, testiPub),
     cvPending,
-    testimonialsPending: testiPending,
     /** Rubriques du site (base, ou fichiers d'origine si une rubrique n'a pas encore été importée). */
     sections: sections.map((c) => ({ label: c.label, value: c.total, href: `/admin/rubriques/${c.id}` })),
     /** Partie Conférences du site : thèmes, institutions, lieux de la carte. */

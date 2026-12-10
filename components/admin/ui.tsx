@@ -87,9 +87,9 @@ export function Card({
     <section id={id} aria-labelledby={hid} className={`${cardCls} p-5 sm:p-6 ${className}`}>
       {title && (
         <div className="mb-5 flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
+          <div className="flex min-w-0 flex-1 items-start gap-3">
             {icon && <IconBadge name={icon} size="sm" />}
-            <div>
+            <div className="min-w-0 flex-1">
               <h2 id={hid} className="font-display text-lg font-extrabold normal-case leading-tight tracking-normal">{title}</h2>
               {description && <p className="mt-0.5 text-sm text-plum/60">{description}</p>}
             </div>

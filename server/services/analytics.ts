@@ -77,7 +77,6 @@ export function pageLabel(path: string) {
     "/": "Accueil",
     "/conferences-formations": "Conférences & formations",
     "/galerie": "Galerie",
-    "/avis": "Avis",
     "/womancode": "WomanCode",
     "/lamuka": "Lamuka",
     "/academie": "Académie",
