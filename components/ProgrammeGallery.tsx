@@ -29,6 +29,7 @@ export default function ProgrammeGallery({
   const [isOpen, setIsOpen] = useState(false);
   const [view, setView] = useState<"grid" | "viewer">("grid");
   const [cur, setCur] = useState(0);
+  const touchX = useRef<number | null>(null); // départ d'un balayage (téléphone)
 
   const all = [...(poster ? [poster] : []), ...(photos.length > 0 ? photos : [cover])];
   const grid = all.length > 1; // grille de vignettes ; une seule image : visionneuse directe
@@ -76,7 +77,7 @@ export default function ProgrammeGallery({
         onClose={() => setIsOpen(false)}
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
         style={{ background: bg, border: `2px solid ${accent}66` }}
-        className="m-auto max-h-[94vh] w-[min(96vw,74rem)] overflow-hidden rounded-3xl p-0 text-blush shadow-2xl backdrop:bg-plum/90 open:flex open:flex-col"
+        className="m-auto h-[94dvh] max-h-[94dvh] w-[min(96vw,74rem)] overflow-hidden sm:h-auto rounded-3xl p-0 text-blush shadow-2xl backdrop:bg-plum/90 open:flex open:flex-col"
       >
         {isOpen && (
           <>
@@ -94,7 +95,7 @@ export default function ProgrammeGallery({
                 <h3 className="truncate font-display text-lg font-extrabold text-white sm:text-2xl">{name}</h3>
               </div>
               <div className="flex shrink-0 items-center gap-3">
-                <span className={`hidden text-sm font-semibold tabular-nums text-blush/60 ${grid ? "sm:block" : ""}`}>
+                <span className={`text-sm font-semibold tabular-nums text-blush/60 ${view === "viewer" ? "" : "hidden sm:block"}`}>
                   {view === "viewer" ? `${cur + 1} / ${all.length}` : `${all.length} photos`}
                 </span>
                 <button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Fermer la galerie" className="grid h-10 w-10 place-items-center rounded-full bg-blush text-plum shadow-lg hover:bg-white">
@@ -123,10 +124,19 @@ export default function ProgrammeGallery({
                 ))}
               </ul>
             ) : (
-              <div className="relative flex min-h-0 flex-1 items-center justify-center bg-black/30 p-2 sm:p-4">
+              <div
+                className="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center bg-black/30 p-2 sm:p-4"
+                onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+                onTouchEnd={(e) => {
+                  if (touchX.current === null) return;
+                  const dx = e.changedTouches[0].clientX - touchX.current;
+                  touchX.current = null;
+                  if (Math.abs(dx) > 50 && all.length > 1) step(dx < 0 ? 1 : -1);
+                }}
+              >
                 {/* Une seule image chargée à la fois */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={all[cur]} alt={alt(cur)} className="max-h-[76vh] w-auto max-w-full rounded-xl object-contain" />
+                <img src={all[cur]} alt={alt(cur)} className="h-full w-full rounded-xl object-contain sm:h-auto sm:max-h-[76vh] sm:w-auto sm:max-w-full" />
                 {all.length > 1 && (
                   <>
                     <button type="button" onClick={() => step(-1)} aria-label="Photo précédente" className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-blush/90 text-xl text-plum shadow-lg hover:bg-white">

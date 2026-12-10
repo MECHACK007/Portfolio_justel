@@ -60,7 +60,7 @@ export default async function Partenaires() {
                 <Badge name={p.name} logo={p.logo} wide={p.logoWide} />
                 <div className="relative min-w-0">
                   <h3 className="font-display text-lg font-extrabold leading-snug">{p.name}</h3>
-                  <p className="mt-0.5 text-sm leading-snug text-plum/70">{p.relation}</p>
+                  {p.relation && <p className="mt-0.5 text-sm leading-snug text-plum/70">{p.relation}</p>}
                 </div>
               </div>
             </li>

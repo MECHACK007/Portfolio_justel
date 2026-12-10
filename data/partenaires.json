@@ -53,46 +53,46 @@
     },
     {
       "name": "Plan Afrika",
-      "relation": "Partenaire",
+      "relation": "",
       "logo": "/images/partenaires/plan-afrika.webp",
       "logoWide": true
     },
     {
       "name": "Association Maison du Cœur – Amis du Congo",
-      "relation": "Partenaire",
+      "relation": "",
       "logo": "/images/partenaires/maison-du-coeur.webp"
     },
     {
       "name": "LM Development",
-      "relation": "Partenaire",
+      "relation": "",
       "logo": "/images/partenaires/lm-development.webp",
       "logoWide": true
     },
     {
       "name": "AIC",
-      "relation": "Partenaire",
+      "relation": "",
       "logo": "/images/partenaires/aic.webp",
       "logoWide": true
     },
     {
       "name": "Betsaleel Digital Agency",
-      "relation": "Partenaire",
+      "relation": "",
       "logo": "/images/partenaires/betsaleel-digital.webp"
     },
     {
       "name": "IOM Africa",
-      "relation": "Partenaire",
+      "relation": "",
       "logo": "/images/partenaires/iom-africa.webp"
     },
     {
       "name": "Green Lab 100",
-      "relation": "Partenaire",
+      "relation": "",
       "logo": "/images/partenaires/green-lab-100.webp",
       "logoWide": true
     },
     {
       "name": "Gad Digital",
-      "relation": "Partenaire",
+      "relation": "",
       "logo": "/images/partenaires/gad-digital.webp"
     }
   ]
