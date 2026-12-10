@@ -10,7 +10,6 @@ import Techmakers from "@/components/Techmakers";
 import Conferences from "@/components/Conferences";
 import Distinctions from "@/components/Distinctions";
 import Partenaires from "@/components/Partenaires";
-import Testimonials from "@/components/Testimonials";
 import Gallery from "@/components/Gallery";
 import Contact from "@/components/Contact";
 import ScrollJump from "@/components/ScrollJump";
@@ -45,7 +44,6 @@ export default function Home() {
       <Conferences />
       <Distinctions />
       <Partenaires />
-      <Testimonials />
       <Gallery />
       <Contact />
       <ScrollJump />

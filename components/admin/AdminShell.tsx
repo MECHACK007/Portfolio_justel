@@ -50,7 +50,6 @@ export default function AdminShell({
       items: [
         { href: "/admin/galerie", label: "Galerie", icon: "image" },
         { href: "/admin/conferences", label: "Conférences", icon: "mic" },
-        { href: "/admin/temoignages", label: "Témoignages", icon: "quote", badge: badges["/admin/temoignages"] },
         { href: "/admin/rubriques", label: "Rubriques du site", icon: "layers" },
       ],
     },

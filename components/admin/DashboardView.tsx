@@ -54,7 +54,6 @@ export default function DashboardView({ days, counts, pending, log, audience }: 
       icon: "mic",
       note: `${counts.conferences.total} datée${counts.conferences.total > 1 ? "s" : ""} · ${cp.themes} thèmes · ${cp.lieux} lieux · ${cp.institutions} institutions`,
     },
-    { label: "Témoignages", value: counts.testimonials, href: "/admin/temoignages", icon: "quote" },
   ];
 
   return (

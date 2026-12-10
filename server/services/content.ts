@@ -1,7 +1,6 @@
 import "server-only";
 import { asc, desc, eq } from "drizzle-orm";
 import gallery from "@/data/gallery.json";
-import testimonials from "@/data/testimonials.json";
 import conferences from "@/data/conferences.json";
 import type { Photo, Video } from "@/components/MediaGallery";
 import { dbConfigured, getDb, t } from "@/server/db";
@@ -44,12 +43,6 @@ export async function getGallery() {
       return { title: r.legende || "Vidéo", poster: v?.youtubeId ? youtubeThumb(v.youtubeId) : "/images/gallery/video-1.svg", youtubeId: v?.youtubeId ?? "", src: "", href: v && !v.youtubeId ? v.url : undefined };
     });
   return { ...gallery, photos, videos };
-}
-
-export async function getTestimonials() {
-  const rows = await fromDb(() => getDb().select().from(t.testimonials).where(eq(t.testimonials.publie, true)).orderBy(desc(t.testimonials.createdAt)));
-  if (!rows) return testimonials;
-  return { ...testimonials, items: rows.map((r) => ({ quote: r.texte, name: r.nom, role: r.organisation, rating: r.rating, photo: r.photo ?? undefined })) };
 }
 
 export async function getConferenceEvents() {

@@ -6,7 +6,6 @@ import ScrollReveal from "./ScrollReveal";
 export default function Contact() {
   const secondary = [
     { label: `Appeler ${links.phoneDisplay}`, href: links.phoneHref },
-    { label: "Email", href: `mailto:${links.email}` },
     { label: "LinkedIn", href: links.linkedin, external: true },
     { label: "Facebook", href: links.facebook, external: true },
   ];

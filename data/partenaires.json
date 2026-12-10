@@ -50,6 +50,50 @@
       "relation": "Formation et Hack4Work",
       "logo": "/images/partenaires/yekolab-logo.png",
       "logoWide": true
+    },
+    {
+      "name": "Plan Afrika",
+      "relation": "Partenaire",
+      "logo": "/images/partenaires/plan-afrika.webp",
+      "logoWide": true
+    },
+    {
+      "name": "Association Maison du Cœur – Amis du Congo",
+      "relation": "Partenaire",
+      "logo": "/images/partenaires/maison-du-coeur.webp"
+    },
+    {
+      "name": "LM Development",
+      "relation": "Partenaire",
+      "logo": "/images/partenaires/lm-development.webp",
+      "logoWide": true
+    },
+    {
+      "name": "AIC",
+      "relation": "Partenaire",
+      "logo": "/images/partenaires/aic.webp",
+      "logoWide": true
+    },
+    {
+      "name": "Betsaleel Digital Agency",
+      "relation": "Partenaire",
+      "logo": "/images/partenaires/betsaleel-digital.webp"
+    },
+    {
+      "name": "IOM Africa",
+      "relation": "Partenaire",
+      "logo": "/images/partenaires/iom-africa.webp"
+    },
+    {
+      "name": "Green Lab 100",
+      "relation": "Partenaire",
+      "logo": "/images/partenaires/green-lab-100.webp",
+      "logoWide": true
+    },
+    {
+      "name": "Gad Digital",
+      "relation": "Partenaire",
+      "logo": "/images/partenaires/gad-digital.webp"
     }
   ]
 }

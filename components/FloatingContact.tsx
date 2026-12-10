@@ -32,12 +32,6 @@ const PhoneIcon = (p: IconProps) => (
     <path d="M5 4h3.5l1.7 4.2-2.2 1.4a11 11 0 0 0 5.4 5.4l1.4-2.2L19 14.5V18a2 2 0 0 1-2 2A14 14 0 0 1 3 6a2 2 0 0 1 2-2Z" />
   </svg>
 );
-const MailIcon = (p: IconProps) => (
-  <svg {...svg(p)}>
-    <rect x="3" y="5" width="18" height="14" rx="2.5" />
-    <path d="m4 7.5 8 6 8-6" />
-  </svg>
-);
 const FormIcon = (p: IconProps) => (
   <svg {...svg(p)}>
     <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" />
@@ -50,8 +44,6 @@ const LinkedInIcon = (p: IconProps) => (
   </svg>
 );
 
-/** Une adresse d'exemple (« exemple.com ») ne doit pas devenir un lien mailto cassé. */
-const isRealEmail = (e: string) => /@/.test(e) && !/exemple|example/i.test(e);
 
 /**
  * Bouton flottant (bas droite) + menu animé : WhatsApp, appel, message (formulaire), email, LinkedIn.
@@ -97,7 +89,6 @@ export default function FloatingContact() {
   const rows: Row[] = [
     { key: "call", label: ui.menuCall, icon: <PhoneIcon />, href: links.phoneHref },
     { key: "form", label: ui.menuMessage, icon: <FormIcon />, href: "/#contact", internal: true },
-    ...(isRealEmail(links.email) ? [{ key: "mail", label: ui.menuEmail, icon: <MailIcon />, href: `mailto:${links.email}` }] : []),
     ...(links.linkedin ? [{ key: "in", label: ui.menuLinkedin, icon: <LinkedInIcon />, href: links.linkedin, external: true }] : []),
   ];
 
