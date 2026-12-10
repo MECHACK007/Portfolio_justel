@@ -34,11 +34,6 @@ export default async function Partenaires() {
     getSectionItems<{ name: string; logo?: string }>("institutions"),
   ]);
   const partners = [...rows] as { name: string; relation: string; logo?: string; logoWide?: boolean }[];
-  // APERÇU LOCAL TEMPORAIRE : en développement, montre les partenaires du fichier pas encore en base
-  if (process.env.NODE_ENV !== "production") {
-    const have = new Set(partners.map((p) => p.name.trim().toLowerCase()));
-    for (const p of data.items as typeof partners) if (!have.has(p.name.trim().toLowerCase())) partners.push(p);
-  }
   // Les institutions (rubrique admin « Institutions ») s'ajoutent aux partenaires, sans doublon de nom
   const known = new Set(partners.map((p) => p.name.trim().toLowerCase()));
   const extra = insts
